@@ -1,0 +1,147 @@
+id: mini
+judul: Skenario Mini untuk Tes
+industri: Ritel
+tingkat: 1
+durasiMenit: 30
+pembuka:
+  cerita: Penjualan turun dan pimpinan butuh jawaban.
+  peran: Kamu analis data baru.
+tokoh:
+  - { id: bos, nama: Ibu Bos, jabatan: Direktur }
+  - { id: rekan, nama: Rekan Kerja, jabatan: Analis Senior }
+lampiran:
+  penjualan: { nama: penjualan_q3.xlsx, jenis: tabel, berkas: data/penjualan.csv }
+pesan:
+  - id: p1
+    menit: 0
+    kanal: email
+    dari: bos
+    judul: Mulai dari mana?
+    isi: Apa yang harus kita jawab dulu?
+    interaksi:
+      jenis: pilih
+      pilihan:
+        - { id: A, teks: Urutkan gerai, hasil: { poin: { MI: 0 }, kepercayaan: -5 } }
+        - { id: B, teks: Cek angkanya dulu, hasil: { poin: { MI: 3 }, kepercayaan: 10, balasan: Tepat. } }
+        - { id: C, teks: Hitung biaya, hasil: { poin: { MI: 1 }, kepercayaan: 0 } }
+  - id: p2
+    menit: 2
+    kanal: chat
+    dari: rekan
+    judul: Hitung penurunan
+    isi: Berapa persen penurunannya?
+    lampiran: [penjualan]
+    interaksi:
+      jenis: angka
+      benar: 4.3
+      toleransi: 0.2
+      hitung: { lampiran: penjualan, rumus: persenTurun, dari: [3, q2], ke: [3, q3] }
+      hasilBenar: { poin: { ID: 3 }, kepercayaan: 5 }
+      hasilSalah: { poin: { ID: 0 }, kepercayaan: 0, balasan: Coba lagi. }
+  - id: p3
+    menit: 5
+    kanal: email
+    dari: bos
+    judul: Grafik tren
+    isi: Grafik apa untuk tren mingguan?
+    batasMenit: 5
+    lewatBatas: { poin: {}, kepercayaan: -10, balasan: Saya putuskan sendiri. }
+    interaksi:
+      jenis: grafik
+      pilihan:
+        - { id: A, teks: Garis, grafik: { tipe: garis, data: [1, 2, 3] }, hasil: { poin: { RD: 3 }, kepercayaan: 5 } }
+        - { id: B, teks: Pie, grafik: { tipe: pie, data: [1, 2, 3] }, hasil: { poin: { RD: 0 }, kepercayaan: -5 } }
+        - { id: C, teks: Batang, grafik: { tipe: batang, data: [1, 2, 3] }, hasil: { poin: { RD: 1 }, kepercayaan: 0 } }
+  - id: p4
+    menit: 8
+    kanal: email
+    dari: rekan
+    judul: Data aneh
+    isi: Ketuk baris yang mencurigakan.
+    lampiran: [penjualan]
+    interaksi:
+      jenis: tandai
+      lampiran: penjualan
+      barisBenar: [1, 2]
+      hasilTepat: { poin: { ID: 3 }, kepercayaan: 10 }
+      hasilSebagian: { poin: { ID: 1 }, kepercayaan: 0 }
+      hasilSalah: { poin: { ID: 0 }, kepercayaan: -5 }
+  - id: p5
+    menit: 10
+    kanal: email
+    dari: bos
+    judul: Urutkan
+    isi: Urutkan poin untuk CEO.
+    interaksi:
+      jenis: urutkan
+      item:
+        - { id: a, teks: Poin A }
+        - { id: b, teks: Poin B }
+        - { id: c, teks: Poin C }
+        - { id: d, teks: Poin D }
+      urutanBenar: [b, a, d, c]
+      hasilTepat: { poin: { MI: 3 }, kepercayaan: 10 }
+      hasilDuaTeratas: { poin: { MI: 2 }, kepercayaan: 0 }
+      hasilSalah: { poin: { MI: 0 }, kepercayaan: -5 }
+  - id: p6
+    menit: 12
+    kanal: chat
+    dari: rekan
+    judul: Sumbu terpotong
+    isi: Grafiknya kelihatan anjlok?
+    interaksi:
+      jenis: pilih
+      pilihan:
+        - { id: A, teks: Perbaiki sumbu, hasil: { poin: { KV: 3 }, kepercayaan: 10, susulan: [p8] } }
+        - { id: B, teks: Biarkan, hasil: { poin: { KV: 0 }, kepercayaan: -10 } }
+  - id: p7
+    menit: 14
+    kanal: email
+    dari: bos
+    judul: Grafik 3D
+    isi: Pakai grafik 3D?
+    interaksi:
+      jenis: pilih
+      pilihan:
+        - { id: A, teks: Tidak, pakai 2D, hasil: { poin: { KV: 3 }, kepercayaan: 5 } }
+        - { id: B, teks: Ya, hasil: { poin: { KV: 0 }, kepercayaan: -5 } }
+  - id: p8
+    menit: 15
+    kanal: chat
+    dari: bos
+    judul: Terima kasih
+    isi: Bagus, lanjutkan.
+    interaksi:
+      jenis: pilih
+      pilihan:
+        - { id: A, teks: Siap, hasil: { poin: { MI: 1 }, kepercayaan: 5 } }
+        - { id: B, teks: Nanti, hasil: { poin: { MI: 0 }, kepercayaan: 0 } }
+  - id: p9
+    menit: 16
+    kanal: email
+    dari: bos
+    judul: Tentang gerai
+    isi: Kenapa kamu mau mengurutkan gerai?
+    syarat: { pesan: p1, pilihan: [A] }
+    interaksi:
+      jenis: pilih
+      pilihan:
+        - { id: A, teks: Saya ralat, hasil: { poin: { ID: 1 }, kepercayaan: 5 } }
+        - { id: B, teks: Tetap, hasil: { poin: { ID: 0 }, kepercayaan: -5 } }
+  - id: p10
+    menit: 18
+    kanal: email
+    dari: bos
+    judul: Grafik komposisi
+    isi: Grafik apa untuk 14 kategori keluhan?
+    interaksi:
+      jenis: grafik
+      pilihan:
+        - { id: A, teks: Batang horizontal urut, grafik: { tipe: batangH, data: [5, 3, 1] }, hasil: { poin: { RD: 3 }, kepercayaan: 5 } }
+        - { id: B, teks: Pie 14 irisan, grafik: { tipe: pie, data: [5, 3, 1] }, hasil: { poin: { RD: 0 }, kepercayaan: -5 } }
+akhir:
+  hebat: { dari: bos, judul: Hebat, isi: Rapat berjalan baik. }
+  cukup: { dari: bos, judul: Cukup, isi: Ada yang perlu dikoreksi. }
+  perluBelajar: { dari: bos, judul: Perlu belajar, isi: Rapat ditunda. }
+debrief:
+  - Jangan percaya dasbor mentah-mentah.
