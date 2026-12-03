@@ -1,0 +1,143 @@
+// Sesi Data Analytics Simulation: inti Briktru Play! (Sesi, timer, registri tablet) + mesin skenario.
+// Semua perubahan state lewat Sesi.act(); detik permainan dihitung saat aksi dicatat dan disimpan di args.
+
+import { randomBytes } from 'node:crypto';
+import { RegistriTablet, Sesi, TimerPermainan, type OpTimer, type ParamKiosk, type Penerap, type SessionStore } from '@briktru-play/core/server';
+import { GameError, Permainan, type HasilJawab, type Jawaban, type Laporan, type Skenario, type TampilanPemain } from '@data-analytics/engine';
+import { muatSkenarioDariFolder } from './skenario.ts';
+
+export const MAKS_PESERTA = 28;
+
+export type StatusSesi = 'LOBI' | 'MAIN' | 'SELESAI';
+
+export interface MetaSesiGame {
+  id: string;
+  status: StatusSesi;
+  skenario: string;
+  createdAt: string;
+}
+
+interface StateGame {
+  skenario: Skenario;
+  timer: TimerPermainan;
+  registri: RegistriTablet;
+  pemain: Map<string, Permainan>;
+}
+
+type ArgsDaftar = ParamKiosk & { tablet: string };
+type ArgsBaca = { tablet: string; pesan: string; detik: number };
+type ArgsJawab = ArgsBaca & { jawaban: Jawaban };
+
+function penerap(dirSkenario: string): Penerap<MetaSesiGame, StateGame> {
+  return {
+    awal: (meta) => {
+      const skenario = muatSkenarioDariFolder(dirSkenario, meta.skenario);
+      return { skenario, timer: new TimerPermainan(skenario.durasiMenit * 60), registri: new RegistriTablet(MAKS_PESERTA), pemain: new Map() };
+    },
+    terapkan(s, type, args, t) {
+      switch (type) {
+        case 'daftar': {
+          const a = args as ArgsDaftar;
+          const r = s.registri.daftar(a, t);
+          if (!r.ok) throw new GameError(r.kode, r.pesan);
+          if (!s.pemain.has(a.tablet)) s.pemain.set(a.tablet, new Permainan(s.skenario));
+          return r;
+        }
+        case 'timer':
+          s.timer.terapkan(args as OpTimer, t);
+          return null;
+        case 'baca':
+        case 'jawab': {
+          const a = args as ArgsJawab;
+          const st = s.timer.status(t);
+          if (st === 'belum') throw new GameError('BELUM_MULAI', 'Permainan belum dimulai. Tunggu aba-aba trainer.');
+          if (st === 'habis' && type === 'jawab') throw new GameError('WAKTU_HABIS', 'Waktu permainan sudah habis.');
+          const p = s.pemain.get(a.tablet);
+          if (!p) throw new GameError('TABLET_TIDAK_DIKENAL', 'Tablet ini belum terdaftar. Buka lagi dari tombol Kiosk.');
+          if (type === 'baca') return p.baca(a.pesan, a.detik);
+          return p.jawab(a.pesan, a.jawaban, a.detik);
+        }
+        default:
+          throw new GameError('AKSI_TIDAK_DIKENAL', `Aksi "${type}" tidak dikenal.`);
+      }
+    },
+  };
+}
+
+export class SesiGame {
+  private constructor(private readonly sesi: Sesi<MetaSesiGame, StateGame>) {}
+
+  static buat(store: SessionStore<MetaSesiGame>, dirSkenario: string, skenario: string, nowMs = Date.now()): SesiGame {
+    const meta: MetaSesiGame = { id: randomBytes(4).toString('hex'), status: 'LOBI', skenario, createdAt: new Date(nowMs).toISOString() };
+    // Muat dulu supaya skenario rusak/tidak ada tidak meninggalkan folder sesi kosong.
+    muatSkenarioDariFolder(dirSkenario, skenario);
+    return new SesiGame(Sesi.create(store, meta, penerap(dirSkenario), nowMs));
+  }
+
+  static pulihkan(store: SessionStore<MetaSesiGame>, dirSkenario: string, id: string) {
+    const { sesi, laporan } = Sesi.restore(store, id, penerap(dirSkenario));
+    return { sesi: new SesiGame(sesi), laporan };
+  }
+
+  get id() {
+    return this.sesi.id;
+  }
+
+  private get state() {
+    return this.sesi.state;
+  }
+
+  daftar(p: ArgsDaftar, nowMs = Date.now()) {
+    return this.sesi.act('daftar', p, 'tablet', nowMs);
+  }
+
+  timer(op: OpTimer, by: string, nowMs = Date.now()) {
+    this.sesi.act('timer', op, by, nowMs);
+    const status = this.status(nowMs);
+    if (status !== this.sesi.meta.status) {
+      this.sesi.meta = { ...this.sesi.meta, status };
+      this.sesi.simpanMeta();
+    }
+  }
+
+  baca(tablet: string, pesan: string, nowMs = Date.now()) {
+    this.sesi.act('baca', { tablet, pesan, detik: this.state.timer.detik(nowMs) }, 'tablet', nowMs);
+  }
+
+  jawab(tablet: string, pesan: string, jawaban: Jawaban, nowMs = Date.now()): HasilJawab {
+    return this.sesi.act('jawab', { tablet, pesan, jawaban, detik: this.state.timer.detik(nowMs) }, 'tablet', nowMs) as HasilJawab;
+  }
+
+  private pemain(tablet: string): Permainan {
+    const p = this.state.pemain.get(tablet);
+    if (!p) throw new GameError('TABLET_TIDAK_DIKENAL', 'Tablet ini belum terdaftar. Buka lagi dari tombol Kiosk.');
+    return p;
+  }
+
+  tampilan(tablet: string, nowMs = Date.now()): TampilanPemain {
+    return this.pemain(tablet).tampilan(this.state.timer.detik(nowMs));
+  }
+
+  laporan(tablet: string, nowMs = Date.now()): Laporan {
+    return this.pemain(tablet).laporan(this.state.timer.detik(nowMs));
+  }
+
+  status(nowMs = Date.now()): StatusSesi {
+    const s = this.state.timer.status(nowMs);
+    return s === 'belum' ? 'LOBI' : s === 'habis' ? 'SELESAI' : 'MAIN';
+  }
+
+  ringkasan(nowMs = Date.now()) {
+    return {
+      sesi: this.id,
+      status: this.status(nowMs),
+      skenario: this.sesi.meta.skenario,
+      peserta: this.state.registri.semua().length,
+      sisaDetik: this.state.timer.sisa(nowMs),
+    };
+  }
+
+  close() {
+    this.sesi.close();
+  }
+}
