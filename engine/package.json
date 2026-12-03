@@ -1,0 +1,16 @@
+{
+  "name": "@data-analytics/engine",
+  "version": "0.1.0",
+  "description": "Mesin skenario Data Analytics Simulation (murni, deterministik)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "node --import tsx --test \"test/**/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@briktru-play/core",
+  "version": "1.0.0",
+  "description": "Inti bersama Briktru Play!: Kiosk, sesi, log aksi, timer, jaringan",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "node --import tsx --test \"test/**/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "exports": {
+    "./server": "./server/index.ts"
+  }
+}

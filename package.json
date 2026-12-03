@@ -1,0 +1,17 @@
+{
+  "name": "data-analytics-simulation",
+  "version": "0.1.0",
+  "description": "Briktru Play!: Data Analytics Simulation - inti bersama, mesin skenario, server, tampilan",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/core",
+    "engine",
+    "server"
+  ],
+  "scripts": {
+    "start": "npm start -w server",
+    "test": "npm test -w packages/core && npm test -w engine && npm test -w server",
+    "typecheck": "npm run typecheck -w packages/core && npm run typecheck -w engine && npm run typecheck -w server"
+  }
+}
