@@ -1,7 +1,7 @@
 # Simulasi Data Analytics (Briktru): Ikhtisar Storyboard
 
 > **Status:** DRAF untuk ditinjau. Nama game, tokoh, perusahaan, dan data di semua storyboard adalah **fiktif dan orisinal** buatan Briktru. Kemiripan dengan perusahaan atau orang nyata tidak disengaja.
-> **Nama kerja game:** *Ruang Data* (bisa diganti).
+> **Diperbarui 3 Des 2026:** dokumen desain `docs/superpowers/specs/2026-12-03-briktru-play-data-analytics-design.md` mengganti beberapa hal di sini: judul **Briktru Play!: Data Analytics Simulation**, **4 kompetensi** (Representasi Data, Kejelasan Visual, Interpretasi Data, Membangun Insight), **30 menit** dengan 9–10 keputusan, dan laporan per peserta **boleh** diberikan ke klien. Storyboard akan direvisi di tahap M0.
 
 ## 1. Konsep singkat
 
