@@ -4,7 +4,7 @@ Game simulasi Data Analytics **satu pemain** untuk training korporat Briktru. Pe
 
 ## Status
 - **Storyboard draf** 5 skenario ada di `docs/storyboard/` (ikhtisar di `00_Ikhtisar.md`); akan direvisi di M0.
-- **Desain (draf, menunggu persetujuan):** `docs/superpowers/specs/2026-12-03-briktru-play-data-analytics-design.md`. Judul "Briktru Play!: Data Analytics Simulation", solo, 30 menit, 4 kompetensi, port 3001, inti bersama Briktru Play! di `packages/core` (sumber utama; Team Trading menerima salinan setelah overhaul-nya).
+- **Desain (disetujui):** `docs/superpowers/specs/2026-12-03-briktru-play-data-analytics-design.md`. Judul "Briktru Play!: Data Analytics Simulation", solo, 30 menit, 4 kompetensi, port 3001, inti bersama Briktru Play! di `packages/core` (sumber utama; Team Trading menerima salinan setelah overhaul-nya).
 - Belum ada kode.
 
 ## Acuan dari Team Trading

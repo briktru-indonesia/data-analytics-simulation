@@ -1,6 +1,6 @@
 # Desain: Briktru Play!: Data Analytics Simulation
 
-**Status:** DRAF untuk disetujui pemilik produk · **Tanggal:** 3 Desember 2026
+**Status:** DISETUJUI pemilik produk (3 Des 2026) · **Tanggal:** 3 Desember 2026
 **Repo:** `briktru-indonesia/data-analytics-simulation` · **Saudara:** `briktru-indonesia/team-trading-game` (Briktru Play!: Corporate Alliance Game)
 
 Tanda **[Claude]** = keputusan yang diambil Claude dan belum dibahas khusus. Silakan koreksi.
@@ -35,7 +35,7 @@ Game ini adalah anggota kedua keluarga produk **Briktru Play!**, setelah Team Tr
 ## 3. Sasaran, bukan sasaran, anti-sasaran
 
 **Sasaran**
-- Satu kelas (hingga **40 peserta** [Claude]) bermain serentak, dipandu trainer, tanpa internet.
+- Satu kelas (hingga **28 peserta**, sesuai jumlah tablet Briktru Kiosk) bermain serentak, dipandu trainer, tanpa internet.
 - Peserta merasa sedang bekerja sungguhan: pesan datang bertahap, tokoh membalas sesuai pilihan, ada tekanan waktu.
 - Setiap peserta pulang dengan laporan 4 kompetensi; trainer punya bahan debrief dan rekap kelas.
 - Tim Briktru bisa menambah atau mengubah skenario **tanpa mengubah kode**.
@@ -206,7 +206,7 @@ Storyboard 5 skenario (draf di `docs/storyboard/`) direvisi:
 - Tes mesin: skor, kepercayaan, akhir cerita, pesan bersyarat, batas waktu, putar ulang deterministik.
 - Pemeriksaan kelima skenario (lihat bagian 7).
 - Tes server: sesi, restore dari log, kunci jawaban tidak pernah terkirim sebelum menjawab, peserta terlambat, sambung ulang.
-- **Uji beban:** 40 bot WebSocket memainkan satu sesi penuh, termasuk restart server di tengah permainan.
+- **Uji beban:** 28 bot WebSocket (+ 2 tablet trainer) memainkan satu sesi penuh, termasuk restart server di tengah permainan.
 - Uji Kiosk ujung-ke-ujung: URL Kiosk → tablet peserta dan tablet trainer.
 - `npm test` harus selalu lulus.
 
@@ -221,7 +221,7 @@ Storyboard 5 skenario (draf di `docs/storyboard/`) direvisi:
 | M4 | Konsol GM + proyektor | Satu kelas uji bisa dijalankan dari GM |
 | M5 | Laporan & ekspor | PDF per peserta, Excel rekap, reset |
 | M6 | Skenario 2–5 sebagai file | Kelimanya lulus pemeriksaan dan bisa dimainkan |
-| M7 | Uji beban + roleplay internal Briktru | 40 bot lulus; masukan roleplay ditindaklanjuti |
+| M7 | Uji beban + roleplay internal Briktru | 28 bot lulus; masukan roleplay ditindaklanjuti |
 | M8 | Sinkron inti ke Team Trading | Setelah overhaul Team Trading selesai; tes kedua repo lulus |
 
 ## 13. Yang perlu dilakukan pemilik produk
