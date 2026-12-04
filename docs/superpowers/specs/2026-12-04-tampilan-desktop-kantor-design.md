@@ -59,7 +59,7 @@ dan alur permainan tidak berubah sama sekali.
 
 ### 1. Layar masuk (menggantikan Lobi)
 
-Wallpaper desktop dengan jam besar dan tanggal fiktif di kiri atas. Di tengah: kotak
+Wallpaper desktop dengan jam besar dan tanggal fiktif di kiri atas (07.55, Senin, 12 Oktober). Di tengah: kotak
 masuk akun dengan avatar inisial peserta, nama peserta, dan tulisan
 "Menunggu trainer memulai…" berkedip. Di kanan: jendela "Selamat datang di Sentosa Mart"
 berisi cerita pembuka dan peran, lalu daftar "Rekan kerjamu" dengan foto, nama, jabatan.
@@ -84,7 +84,8 @@ Saat trainer menekan Mulai, layar bergeser ke desktop (animasi singkat ≤300 ms
 - **Taskbar bawah (56 px):** kiri: lencana Sentosa Mart. Tengah: ikon **Surat**
   (lencana jumlah belum dibaca), **Chat** (lencana chat baru), **File** (lampiran yang
   sudah diterima). Kanan (baki sistem): bintang/skor, meter Kepercayaan, indikator koneksi,
-  dan jam yang menampilkan **sisa waktu** (berubah merah ≤5 menit, seperti sekarang).
+  jam kantor fiktif, dan **sisa waktu** (berubah merah ≤5 menit, seperti sekarang).
+- **Jam kantor fiktif** (keputusan pemilik): 30 menit permainan = satu hari kerja 08.00–17.00, berjalan linear. Dipakai di taskbar, layar masuk, dan sebagai jam masuk tiap surat.
 - Header lama (`Header.tsx`) dihapus; isinya pindah ke taskbar.
 
 ### 3. Jendela Surat (terbuka penuh)

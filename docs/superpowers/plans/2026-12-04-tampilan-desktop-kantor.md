@@ -108,7 +108,7 @@ assert.deepEqual(jamTaskbar(10,true), { teks: 'Dijeda', kritis: false });
 (sesuaikan format `mmss` dengan `web/src/format.ts` yang ada.)
 
 - [ ] **Step 2: Jalankan** `npm test -w web` → FAIL (modul tidak ada).
-- [ ] **Step 3: Implementasi** `desktop.ts`, ikon, `Jendela`, `Taskbar`, `Notifikasi`, `desktop.css`. Taskbar 56 px di bawah: kiri lencana "Sentosa Mart" (+ logo klien dari hash bila ada, perilaku `onError` sama seperti Header lama); tengah tombol ikon Surat/Chat/File dengan lencana oranye; kanan baki: bintang, skor, meter Kepercayaan (label "Kepercayaan Pimpinan" di `title`/`aria-label`), titik koneksi, jam sisa waktu (`aria-label="Sisa waktu"`, merah saat kritis). Wallpaper: gradien palet + pola garis halus `repeating-linear-gradient` + teks "Sentosa Mart" tipis di pojok kanan atas (CSS `::after`). Kelas akar `.desktop`.
+- [ ] **Step 3: Implementasi** `desktop.ts`, ikon, `Jendela`, `Taskbar`, `Notifikasi`, `desktop.css`. Taskbar 56 px di bawah: kiri lencana "Sentosa Mart" (+ logo klien dari hash bila ada, perilaku `onError` sama seperti Header lama); tengah tombol ikon Surat/Chat/File dengan lencana oranye; kanan baki: bintang, skor, meter Kepercayaan (label "Kepercayaan Pimpinan" di `title`/`aria-label`), titik koneksi, lalu blok jam dua baris: atas jam kantor fiktif (`jamKantor`, Task 5) + `TANGGAL_KANTOR` kecil, bawah sisa waktu "Sisa mm:ss" (`aria-label="Sisa waktu"`, merah saat kritis). Detik main = `durasiDetik - sisa` dari `state.timer`. (Task 5 mendefinisikan `jamKantor`; kerjakan fungsinya di Task 2 bersama `jamTaskbar` agar taskbar bisa memakainya, tesnya tetap seperti tertulis di Task 5.) Wallpaper: gradien palet + pola garis halus `repeating-linear-gradient` + teks "Sentosa Mart" tipis di pojok kanan atas (CSS `::after`). Kelas akar `.desktop`.
 - [ ] **Step 4: Jalankan** `npm test`, `npm run typecheck` → PASS. `npm run build` sukses.
 - [ ] **Step 5: Commit** `feat: kerangka desktop (wallpaper, taskbar, jendela, notifikasi)`.
 
@@ -126,7 +126,7 @@ Pertahankan nama kelas yang dipakai e2e: `.daftar-pesan li`, `.kolom-baca`, `.bu
 - [ ] **Step 1: Ubah `Main`** menjadi: `.desktop` > jendela Surat maksimal (di atas taskbar) berisi tiga kolom: folder (Kotak Masuk + lencana, Percakapan + lencana), `KotakMasuk` dengan `isiFolder`, `.kolom-baca`. Kosong per folder: "Belum ada surat." / "Belum ada percakapan.".
 - [ ] **Step 2: Chat baru** → `KartuChatBaru` dirender sebagai `Notifikasi` (kelas tetap `.kartu-chat`, foto, nama, jabatan, cuplikan ≤90 karakter, tombol "Balas Sekarang"). Aturan `bolehUmumkan` tidak berubah. `.chat-modal` = tirai redup + `Jendela` gaya messenger di tengah (bilah judul: foto, nama, jabatan, status "Percakapan berlangsung · mm:ss"/"Percakapan selesai"; Tutup hanya bila selesai).
 - [ ] **Step 3: `PopSkor` dan toast** tampil sebagai `Notifikasi` kanan bawah (kelas `.pop-skor`/`.toast` dipertahankan). Jeda: lapisan kunci tipis di atas desktop (ikon gembok + "Permainan dijeda. Tunggu aba-aba trainer.", kelas `.pita-jeda`), taskbar tetap terlihat.
-- [ ] **Step 4: Daftar pesan dan panel baca** memakai foto pengirim; label PENTING, status, waktu relatif tetap. `KotakMasuk` di folder Percakapan menampilkan "Percakapan dengan …" seperti sekarang.
+- [ ] **Step 4: Daftar pesan dan panel baca** memakai foto pengirim; label PENTING dan status tetap; waktu pesan tampil sebagai jam kantor fiktif saat pesan masuk (`jamKantor(munculDetik, durasi)`, mis. "09.12") menggantikan "3 mnt lalu". `KotakMasuk` di folder Percakapan menampilkan "Percakapan dengan …" seperti sekarang.
 - [ ] **Step 5: Jalankan** `npm test`, `npm run typecheck`, `npm run build` → PASS. Periksa manual dengan `npm run mulai-uji -- ritel` + browser 1280×800 bahwa alur email → jawab → chat modal → Tutup berjalan.
 - [ ] **Step 6: Commit** `feat: jendela Surat berfolder, chat sebagai notifikasi dan jendela messenger`.
 
@@ -152,11 +152,22 @@ Pertahankan nama kelas yang dipakai e2e: `.daftar-pesan li`, `.kolom-baca`, `.bu
 
 **Interfaces:**
 - Consumes: Task 1 `Avatar`, Task 2 `Jendela`, `Ikon`.
-- Produces: `jamDinding(d: Date): { jam: string; tanggal: string }` di `desktop.ts` (format `id-ID`: `08.12`, `Senin, 14 Oktober 2026`). Ruling dari spek: spek menyebut "tanggal fiktif"; dipakai jam dan tanggal perangkat karena lebih wajar dan tidak butuh data baru.
+- Produces (`desktop.ts`): `JAM_MULAI = 8 * 60`, `JAM_SELESAI = 17 * 60` (menit sejak tengah malam); `TANGGAL_KANTOR = 'Senin, 12 Oktober'`; `jamKantor(detikMain: number, durasiDetik: number): string` — jam kantor fiktif `HH.MM`: 08.00 saat detik 0, 17.00 saat detik = durasi, linear, dibatasi ke rentang itu, dibulatkan ke bawah per menit. Keputusan pemilik (4 Des 2026): jam fiktif hari kerja, bukan jam perangkat.
 
-- [ ] **Step 1: Tes** `jamDinding(new Date(2026, 9, 12, 8, 5))` → `{ jam: '08.05', tanggal: 'Senin, 12 Oktober 2026' }`.
+- [ ] **Step 1: Tes** `jamKantor`:
+
+```ts
+assert.equal(jamKantor(0, 1800), '08.00');
+assert.equal(jamKantor(900, 1800), '12.30');
+assert.equal(jamKantor(1800, 1800), '17.00');
+assert.equal(jamKantor(2400, 1800), '17.00');
+assert.equal(jamKantor(-5, 1800), '08.00');
+assert.equal(jamKantor(1, 1800), '08.00'); // 1 detik = 18 detik kantor
+assert.equal(jamKantor(10, 1800), '08.03');
+```
+
 - [ ] **Step 2: Jalankan** → FAIL.
-- [ ] **Step 3: Implementasi.** Lobi: wallpaper; kiri atas jam + tanggal (perbarui tiap detik lewat `useDetak`); tengah-kiri kartu akun (avatar inisial besar peserta, nama, "Menunggu trainer memulai…" berkedip); kanan `Jendela` "Selamat datang di Sentosa Mart" berisi judul skenario, cerita, peran, "Rekan kerjamu" dengan foto. Transisi ke desktop: fade ≤300 ms. Akhir: surat penutup dalam `Jendela` Surat (foto pengirim) + tombol "Lihat laporan saya"; laporan dalam `Jendela` dokumen berjudul "Laporan Kinerja – <nama peserta>": latar abu `#e9ecef`, halaman putih lebar maks 820 px dengan bayangan; isi laporan sama dengan sekarang. `LayarPesan` (menyambung/tidak bisa bergabung) di atas wallpaper dengan kartu tengah.
+- [ ] **Step 3: Implementasi.** Lobi: wallpaper; kiri atas jam `07.55` dan `TANGGAL_KANTOR` (jam kantor belum berjalan sebelum mulai); tengah-kiri kartu akun (avatar inisial besar peserta, nama, "Menunggu trainer memulai…" berkedip); kanan `Jendela` "Selamat datang di Sentosa Mart" berisi judul skenario, cerita, peran, "Rekan kerjamu" dengan foto. Transisi ke desktop: fade ≤300 ms. Akhir: surat penutup dalam `Jendela` Surat (foto pengirim) + tombol "Lihat laporan saya"; laporan dalam `Jendela` dokumen berjudul "Laporan Kinerja – <nama peserta>": latar abu `#e9ecef`, halaman putih lebar maks 820 px dengan bayangan; isi laporan sama dengan sekarang. `LayarPesan` (menyambung/tidak bisa bergabung) di atas wallpaper dengan kartu tengah.
 - [ ] **Step 4: Jalankan** `npm test`, `npm run typecheck`, `npm run build` → PASS.
 - [ ] **Step 5: Commit** `feat: layar masuk dan layar akhir bergaya desktop`.
 
