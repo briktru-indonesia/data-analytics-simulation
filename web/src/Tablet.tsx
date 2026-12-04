@@ -4,7 +4,6 @@ import { paramHash, paramQuery } from './format.ts';
 import { Lobi } from './layar/Lobi.tsx';
 import { Main } from './layar/Main.tsx';
 import { Akhir } from './layar/Akhir.tsx';
-import { Header } from './layar/Header.tsx';
 import { LayarPesan } from './layar/Pesan.tsx';
 import { useServer } from './server.ts';
 
@@ -30,7 +29,7 @@ export function Tablet() {
   else if (state.status === 'TANPA_SESI') isi = <LayarPesan judul={`Halo, ${nama}!`} teks="Trainer belum menyiapkan permainan. Tunggu sebentar ya." />;
   else if (state.status === 'LOBI') isi = <Lobi state={state} />;
   else if (state.status === 'MAIN')
-    isi = <Main state={state} kirim={srv.kirim} tersambung={tersambung} hasilTerakhir={srv.hasilTerakhir} header={<Header state={state} diterimaMs={srv.diterimaMs} logo={hash.logo_klien || hash.logo_briktru} namaProduk={NAMA_PRODUK} />} />;
+    isi = <Main state={state} kirim={srv.kirim} tersambung={tersambung} hasilTerakhir={srv.hasilTerakhir} diterimaMs={srv.diterimaMs} logo={hash.logo_klien || hash.logo_briktru} />;
   else isi = <Akhir state={state} />;
 
   return (

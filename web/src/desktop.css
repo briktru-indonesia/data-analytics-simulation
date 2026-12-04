@@ -1,0 +1,116 @@
+/* ---------- Desktop kantor Sentosa Mart (tablet peserta) ---------- */
+:root {
+  --wp-1: #0f3b4c;
+  --wp-2: #1d6b6a;
+  --jendela: #ffffff;
+  --jendela-judul: #eef1f4;
+  --jendela-garis: #d5dbe1;
+  --aksen: #1f5f8b;
+  --aksen-muda: #e3eef6;
+  --oranye: #e8590c;
+  --taskbar: rgba(14, 26, 33, .9);
+  --teks-desktop: #1b2329;
+  --redup-desktop: #5d6973;
+}
+
+.wallpaper {
+  position: relative;
+  background:
+    repeating-linear-gradient(115deg, rgba(255, 255, 255, .025) 0 2px, transparent 2px 46px),
+    radial-gradient(120% 90% at 85% 10%, rgba(255, 255, 255, .10), transparent 60%),
+    linear-gradient(140deg, var(--wp-1), var(--wp-2));
+  color: var(--teks-desktop);
+}
+.wallpaper::after {
+  content: 'SENTOSA MART';
+  position: absolute; right: 28px; top: 18px;
+  font-weight: 800; letter-spacing: .5em; font-size: .8rem;
+  color: rgba(255, 255, 255, .16); pointer-events: none;
+}
+
+.desktop { height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+.desktop-area { flex: 1; min-height: 0; position: relative; padding: 12px 12px 10px; display: flex; }
+.desktop-area > .jendela { flex: 1; min-width: 0; }
+
+/* Jendela */
+.jendela {
+  display: flex; flex-direction: column; min-height: 0;
+  background: var(--jendela); border-radius: 8px; overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, .25);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .4) inset, 0 12px 32px rgba(0, 0, 0, .35);
+}
+.jendela-judul {
+  display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 6px 0 12px;
+  background: var(--jendela-judul); border-bottom: 1px solid var(--jendela-garis);
+  font-size: .9rem; font-weight: 600; color: #34414b; flex: none;
+}
+.jendela-nama { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jendela-aksi { display: flex; gap: 6px; align-items: center; }
+.jendela-aksi button { min-height: 32px; padding: 4px 12px; font-size: .9rem; border-radius: 6px; }
+.jendela-isi { flex: 1; min-height: 0; overflow: auto; }
+.tombol-tutup { display: inline-flex; align-items: center; gap: 6px; background: transparent; color: #34414b; }
+.tombol-tutup:hover { background: #dfe4e9; }
+
+/* Taskbar */
+.taskbar {
+  flex: none; height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 10px;
+  background: var(--taskbar); color: #e9f0f3; backdrop-filter: blur(6px);
+  border-top: 1px solid rgba(255, 255, 255, .08);
+}
+.tb-merek { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.tb-logo-sm {
+  width: 30px; height: 30px; border-radius: 7px; display: grid; place-items: center;
+  background: linear-gradient(150deg, #2a9d8f, #1f5f8b); font-weight: 900; color: #fff; font-size: .95rem;
+}
+.tb-merek-nama { font-size: .85rem; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+.tb-logo-klien { height: 28px; max-width: 96px; object-fit: contain; background: #fff; border-radius: 5px; padding: 2px; }
+.tb-apps { display: flex; gap: 4px; margin: 0 auto; }
+.tb-app {
+  position: relative; display: flex; align-items: center; gap: 8px;
+  min-height: 46px; padding: 6px 14px; border-radius: 6px;
+  background: transparent; color: #e9f0f3; font-size: .9rem; font-weight: 600;
+}
+.tb-app:hover { background: rgba(255, 255, 255, .08); }
+.tb-app.aktif { background: rgba(255, 255, 255, .14); box-shadow: inset 0 -3px 0 #5fc4d6; }
+.tb-lencana {
+  position: absolute; top: 3px; left: 26px; min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 9px; background: var(--oranye); color: #fff; font-size: .72rem; line-height: 18px; text-align: center;
+}
+.tb-baki { display: flex; align-items: center; gap: 14px; font-size: .85rem; }
+.tb-bintang { display: flex; gap: 1px; }
+.tb-bintang .nyala { color: #f5c542; }
+.tb-bintang .redup { color: rgba(255, 255, 255, .25); }
+.tb-skor { display: grid; text-align: center; line-height: 1.05; }
+.tb-skor small { font-size: .68rem; opacity: .75; }
+.tb-skor b { font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.tb-kepercayaan { display: flex; align-items: center; gap: 6px; }
+.tb-kepercayaan .meter { width: 70px; }
+.tb-koneksi { width: 9px; height: 9px; border-radius: 50%; background: #51cf66; }
+.tb-koneksi.putus { background: #ff6b6b; }
+.tb-jam { display: grid; text-align: right; line-height: 1.15; padding-left: 10px; border-left: 1px solid rgba(255, 255, 255, .15); }
+.tb-jam-kantor b { font-size: .95rem; font-variant-numeric: tabular-nums; }
+.tb-jam-kantor small { opacity: .7; font-size: .7rem; }
+.tb-sisa { font-weight: 800; font-variant-numeric: tabular-nums; font-size: 1rem; }
+.tb-sisa.kritis { color: #ff8787; animation: kedip 1s steps(2, start) infinite; }
+
+/* Notifikasi (kanan bawah, di atas taskbar) */
+.tumpukan-notifikasi {
+  position: fixed; right: 14px; bottom: 68px; z-index: 55;
+  display: flex; flex-direction: column-reverse; gap: 10px; align-items: flex-end; pointer-events: none;
+}
+.notifikasi {
+  pointer-events: auto; width: min(380px, 92vw); display: flex; gap: 12px; padding: 14px 16px;
+  background: rgba(250, 251, 252, .98); color: var(--teks-desktop); border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, .12); box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+  animation: geser-masuk .25s ease-out;
+}
+.notifikasi-isi { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.notifikasi-judul { font-weight: 700; }
+.notifikasi-aksi { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+.notifikasi-aksi button { min-height: 44px; }
+@keyframes geser-masuk { from { transform: translateX(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.ikon { flex: none; }
+/* Di desktop, titik koneksi pindah ke baki taskbar. */
+.koneksi-titik:has(~ .desktop) { display: none; }
+.jendela-surat .main-isi { height: 100%; }

@@ -11,8 +11,10 @@ import { JendelaChat, KartuChatBaru } from './Chat.tsx';
 import { bolehUmumkan, chatBaru, chatMenunggu } from './chatBaru.ts';
 import { useDetak } from './detak.ts';
 import { KotakMasuk } from './KotakMasuk.tsx';
+import { Jendela } from '../desktop/Jendela.tsx';
+import { Taskbar, type TombolTaskbar } from '../desktop/Taskbar.tsx';
 
-export function Main(p: { state: StateTablet; kirim(m: Keluar): boolean; tersambung: boolean; header: React.ReactNode; hasilTerakhir: HasilTerakhir | null }) {
+export function Main(p: { state: StateTablet; kirim(m: Keluar): boolean; tersambung: boolean; diterimaMs: number; logo?: string; hasilTerakhir: HasilTerakhir | null }) {
   const t = p.state.tampilan!;
   const tokoh = useMemo(() => new Map<string, Tokoh>(p.state.pembuka!.tokoh.map((x) => [x.id, x])), [p.state.pembuka]);
   const [dipilih, setDipilih] = useState<string | null>(null);
@@ -22,6 +24,7 @@ export function Main(p: { state: StateTablet; kirim(m: Keluar): boolean; tersamb
   const [diumumkan, setDiumumkan] = useState<Set<string>>(() => new Set());
   const [gagalKirim, setGagalKirim] = useState(0);
   const [drafSejak, setDrafSejak] = useState<number | null>(null);
+  const [aktif, setAktif] = useState<TombolTaskbar>('surat');
   const now = useDetak();
   useEffect(() => {
     if (p.hasilTerakhir) setMenunggu(null);
@@ -53,7 +56,16 @@ export function Main(p: { state: StateTablet; kirim(m: Keluar): boolean; tersamb
   const belum = daftar.filter((m) => m.status === 'baru').length;
   const buka = t.pesan.find((m) => m.id === dipilih) ?? null;
   const calon = chatBaru(t.pesan, modal ? new Set([...diumumkan, modal]) : diumumkan);
-  const umumkan = calon && bolehUmumkan({ adaDraf: drafSejak !== null, drafSejakMs: drafSejak, chatTerbukaBelumDijawab: modalBelumDijawab, nowMs: now }) ? calon : null;
+  const umumkan =
+    calon &&
+    bolehUmumkan({
+      adaDraf: drafSejak !== null,
+      drafSejakMs: drafSejak,
+      chatTerbukaBelumDijawab: modalBelumDijawab,
+      nowMs: now,
+    })
+      ? calon
+      : null;
   const baca = (id: string) => p.kirim({ type: 'baca', pesan: id });
 
   const interaksi = (m: PesanTampil) => (
@@ -70,38 +82,39 @@ export function Main(p: { state: StateTablet; kirim(m: Keluar): boolean; tersamb
   );
 
   return (
-    <div className="main">
-      {p.header}
+    <div className="desktop wallpaper main">
       <PopSkor hasil={p.hasilTerakhir} />
       {gagalKirim > 0 && <div className="toast">Jawaban belum terkirim karena koneksi terputus. Coba lagi sebentar.</div>}
       {dijeda && <div className="pita-jeda">Permainan dijeda. Tunggu aba-aba trainer.</div>}
-      <div className="main-isi">
-        <aside className="kolom-daftar">
-          <div className="judul-daftar">
-            Kotak Masuk {belum > 0 && <span className="hitung">{belum}</span>}
+      <div className="desktop-area">
+        <Jendela judul="Surat — Sentosa Mart" ikon="surat" kelas="jendela-surat" label="Surat">
+          <div className="main-isi">
+            <aside className="kolom-daftar">
+              <div className="judul-daftar">Kotak Masuk {belum > 0 && <span className="hitung">{belum}</span>}</div>
+              <KotakMasuk pesan={daftar} tokoh={tokoh} detik={t.detik} dipilih={dipilih} onPilih={setDipilih} kosong="Belum ada pesan." />
+            </aside>
+            <section className="kolom-baca">
+              {buka?.kanal === 'chat' ? (
+                <JendelaChat key={buka.id} pesan={buka} tokoh={tokoh.get(buka.dari)} onBaca={baca} onTutup={() => setDipilih(null)}>
+                  {interaksi(buka)}
+                </JendelaChat>
+              ) : buka ? (
+                <BukaPesan pesan={buka} tokoh={tokoh} detik={t.detik} onBaca={baca}>
+                  {interaksi(buka)}
+                </BukaPesan>
+              ) : (
+                <div className="baca-kosong redup">Pilih pesan di sebelah kiri untuk membacanya.</div>
+              )}
+            </section>
+            {pesanModal && (
+              <div className="chat-modal" role="dialog" aria-modal="true" aria-label="Percakapan">
+                <JendelaChat key={pesanModal.id} pesan={pesanModal} tokoh={tokoh.get(pesanModal.dari)} onBaca={baca} onTutup={() => setModal(null)}>
+                  {interaksi(pesanModal)}
+                </JendelaChat>
+              </div>
+            )}
           </div>
-          <KotakMasuk pesan={daftar} tokoh={tokoh} detik={t.detik} dipilih={dipilih} onPilih={setDipilih} kosong="Belum ada pesan." />
-        </aside>
-        <section className="kolom-baca">
-          {buka?.kanal === 'chat' ? (
-            <JendelaChat key={buka.id} pesan={buka} tokoh={tokoh.get(buka.dari)} onBaca={baca} onTutup={() => setDipilih(null)}>
-              {interaksi(buka)}
-            </JendelaChat>
-          ) : buka ? (
-            <BukaPesan pesan={buka} tokoh={tokoh} detik={t.detik} onBaca={baca}>
-              {interaksi(buka)}
-            </BukaPesan>
-          ) : (
-            <div className="baca-kosong redup">Pilih pesan di sebelah kiri untuk membacanya.</div>
-          )}
-        </section>
-        {pesanModal && (
-          <div className="chat-modal" role="dialog" aria-modal="true" aria-label="Percakapan">
-            <JendelaChat key={pesanModal.id} pesan={pesanModal} tokoh={tokoh.get(pesanModal.dari)} onBaca={baca} onTutup={() => setModal(null)}>
-              {interaksi(pesanModal)}
-            </JendelaChat>
-          </div>
-        )}
+        </Jendela>
       </div>
       {umumkan && (
         <KartuChatBaru
@@ -115,6 +128,7 @@ export function Main(p: { state: StateTablet; kirim(m: Keluar): boolean; tersamb
           }}
         />
       )}
+      <Taskbar state={p.state} diterimaMs={p.diterimaMs} tersambung={p.tersambung} logo={p.logo} aktif={aktif} onBuka={setAktif} />
     </div>
   );
 }
