@@ -1,0 +1,353 @@
+# Skenario 1: Sentosa Mart, "Benarkah Kita Harus Menutup Gerai?"
+# Sumber isi: docs/storyboard/01_Ritel_Sentosa_Mart.md (disetujui pemilik, 4 Des 2026).
+# Semua perusahaan, tokoh, dan data fiktif buatan Briktru.
+
+id: ritel
+judul: "Sentosa Mart: Benarkah Kita Harus Menutup Gerai?"
+industri: Ritel / FMCG
+tingkat: 1
+durasiMenit: 30
+
+pembuka:
+  cerita: >-
+    Sentosa Mart adalah jaringan minimarket dengan 120 gerai di Jawa Barat, Jawa Tengah, DKI Jakarta, dan Banten.
+    Dasbor penjualan Q3 menunjukkan penjualan turun 8% dibanding Q2. CEO, Pak Bonar Situmorang, meminta usulan
+    gerai mana yang harus ditutup dalam rapat direksi sore ini.
+  peran: >-
+    Kamu Analis Data yang baru 2 minggu bergabung di Divisi Komersial. Email dan chat dari rekan kerja akan masuk
+    selama 30 menit. Jawab dengan cermat: setiap keputusanmu dinilai, dan Kepercayaan Pimpinan bisa naik atau turun.
+
+tokoh:
+  - { id: ratna, nama: Ibu Ratna Widjaja, jabatan: Direktur Komersial (atasanmu) }
+  - { id: dimas, nama: Dimas Prakoso, jabatan: Analis Senior (mentor) }
+  - { id: sari, nama: Sari Anggraeni, jabatan: "Data Engineer, Tim IT" }
+  - { id: hendra, nama: Pak Hendra Saputra, jabatan: Manajer Regional Jawa Barat }
+  - { id: ayu, nama: Ayu Lestari, jabatan: Manajer Marketing }
+  - { id: gunawan, nama: Pak Gunawan Halim, jabatan: CFO }
+  - { id: bonar, nama: Pak Bonar Situmorang, jabatan: CEO }
+
+lampiran:
+  penjualan: { nama: penjualan_q3.xlsx, jenis: tabel, berkas: data/penjualan_q3.csv }
+  wilayah: { nama: ringkasan_wilayah.xlsx, jenis: tabel, berkas: data/ringkasan_wilayah.csv }
+  promo: { nama: promo_b2g1.xlsx, jenis: tabel, berkas: data/promo_b2g1.csv }
+  mingguan:
+    nama: grafik_tren_mingguan.png
+    jenis: grafik
+    spek:
+      tipe: garis
+      judul: Penjualan Mingguan Q3
+      data: &mingguan
+        label: [M1, M2, M3, M4, M5, M6, M7, M8, M9, M10, M11, M12, M13]
+        seri:
+          - { nama: Jawa Barat, nilai: [1.21, 1.20, 1.22, 1.19, 1.21, 1.20, 1.07, 1.02, 1.01, 1.03, 1.02, 1.01, 1.03] }
+          - { nama: Jawa Tengah, nilai: [0.95, 0.94, 0.96, 0.93, 0.95, 0.94, 0.94, 0.93, 0.95, 0.94, 0.93, 0.94, 0.95] }
+          - { nama: DKI Jakarta, nilai: [1.04, 1.03, 1.05, 1.02, 1.04, 1.03, 1.03, 1.04, 1.02, 1.03, 1.04, 1.03, 1.03] }
+          - { nama: Banten, nilai: [0.55, 0.54, 0.55, 0.54, 0.55, 0.55, 0.54, 0.55, 0.54, 0.55, 0.54, 0.55, 0.55] }
+      opsi: { satuan: Rp M }
+  draf_total:
+    nama: draf_grafik_total.png
+    jenis: grafik
+    spek:
+      tipe: batang
+      judul: Total Penjualan Q2 vs Q3
+      data: { label: [Q2, Q3], seri: [{ nama: Penjualan, nilai: [49.2, 47.1] }] }
+      opsi: { sumbuMulai: 45, satuan: Rp M }
+
+pesan:
+  - id: k1
+    menit: 0
+    kanal: email
+    dari: ratna
+    judul: Selamat datang, langsung kerja ya
+    isi: >-
+      Halo! Maaf langsung serius di hari ke-14 kamu. Pak Bonar lihat dasbor: penjualan Q3 turun 8%. Beliau minta
+      daftar gerai yang ditutup untuk rapat direksi sore ini. Sebelum mengolah data, apa yang menurutmu harus kita
+      jawab dulu?
+    interaksi:
+      jenis: pilih
+      pilihan:
+        - id: A
+          teks: Saya urutkan 120 gerai dari penjualan terendah, Bu. Sepuluh terbawah jadi kandidat tutup.
+          hasil: { poin: { MI: 0 }, kepercayaan: -5, balasan: Cepat, tapi kita belum tahu apakah gerai terbawah itu memang masalahnya. }
+        - id: B
+          teks: >-
+            Pertama, apakah angka 8% itu benar? Lalu, penurunannya merata atau terpusat (wilayah, gerai), dan apa
+            penyebabnya? Baru setelah itu kita bahas tutup gerai.
+          hasil: { poin: { MI: 3 }, kepercayaan: 10, balasan: Nah, itu pertanyaan yang tepat. Silakan. }
+        - id: C
+          teks: Berapa biaya yang perlu dihemat? Dari situ kita hitung berapa gerai yang ditutup.
+          hasil: { poin: { MI: 1 }, kepercayaan: 0, balasan: Itu pertanyaan Pak Gunawan nanti. Kita perlu tahu dulu masalahnya apa. }
+
+  - id: k2
+    menit: 2
+    kanal: email
+    dari: sari
+    judul: Data penjualan per gerai
+    isi: >-
+      Ini contoh data penjualan per gerai yang diminta Bu Ratna. Tolong tandai baris yang menurutmu tidak boleh
+      langsung dipakai.
+    lampiran: [penjualan]
+    interaksi:
+      jenis: tandai
+      lampiran: penjualan
+      barisBenar: [3, 6, 11, 15, 17]
+      hasilTepat:
+        poin: { ID: 3 }
+        kepercayaan: 10
+        balasan: >-
+          Betul semua! Gerai itu baru migrasi kasir, datanya belum terunggah, totalnya 14 gerai. Duplikatnya juga dari
+          migrasi. Saya kejar ya.
+      hasilSebagian:
+        poin: { ID: 1 }
+        kepercayaan: 0
+        balasan: >-
+          Ada yang terlewat. Gerai bernilai 0 di September sebenarnya buka, datanya belum terunggah (totalnya 14 gerai),
+          dan ada baris yang kembar karena migrasi kasir.
+      hasilSalah:
+        poin: { ID: 0 }
+        kepercayaan: -5
+        balasan: >-
+          Hmm, gerai yang nol di September itu sebenarnya buka. Datanya saja yang belum masuk. Ada juga baris kembar
+          dari migrasi kasir.
+
+  - id: k3
+    menit: 5
+    kanal: chat
+    dari: dimas
+    judul: Berapa penurunan aslinya?
+    isi: >-
+      Hei analis baru 👋 Kalau September 14 gerai itu kira-kira Rp1,9 M dan duplikat Rp0,1 M, penurunan aslinya
+      berapa persen dibanding Q2 Rp49,2 M? (Dasbor Q3: Rp45,3 M)
+    interaksi:
+      jenis: angka
+      benar: 4.3
+      toleransi: 0.2
+      hitung: { lampiran: wilayah, rumus: persenTurun, dari: [4, q2], ke: [4, q3_koreksi] }
+      hasilBenar: { poin: { ID: 3 }, kepercayaan: 5, balasan: Mantap. Jadi bukan 8%, tapi sekitar 4%. Masih turun, tapi ceritanya beda. }
+      hasilSalah:
+        poin: { ID: 0 }
+        kepercayaan: 0
+        balasan: "(45,3 + 1,9 − 0,1) = 47,1. Bandingkan dengan 49,2: turun 4,3%."
+
+  - id: k4
+    menit: 8
+    kanal: email
+    dari: hendra
+    judul: Ini gara-gara kompetitor
+    isi: >-
+      Saya yakin Jabar turun karena minimarket kompetitor buka di banyak titik. Usul saya: diskon 20% se-Jawa Barat.
+    lampiran: [wilayah]
+    interaksi:
+      jenis: pilih
+      pilihan:
+        - id: A
+          teks: Setuju Pak, saya masukkan usulan diskon 20%.
+          hasil: { poin: { ID: 0 }, kepercayaan: -5, balasan: Terima kasih. }
+        - id: B
+          teks: >-
+            Pak, 67% penurunan riil berasal dari 6 gerai di koridor flyover; gerai Jabar lain stabil. Apakah kompetitor
+            juga buka di sana, atau aksesnya yang terganggu?
+          hasil:
+            poin: { ID: 3, MI: 1 }
+            kepercayaan: 10
+            balasan: >-
+              Hmm... benar, jalan di depan 6 gerai itu ditutup sejak Agustus. Saya kira pengaruhnya tidak sebesar itu.
+              Mungkin kita pasang spanduk arah dan layanan antar sementara.
+        - id: C
+          teks: Data kita tidak mencatat kompetitor, jadi saya tidak bisa menilai, Pak.
+          hasil: { poin: { ID: 1 }, kepercayaan: 0, balasan: Ya sudah. }
+
+  - id: k5
+    menit: 11
+    kanal: chat
+    dari: ayu
+    judul: Promo B2G1 sukses besar!
+    isi: >-
+      Promo B2G1 sukses besar! 🎉 Gerai yang ikut promo penjualannya 15% lebih tinggi dari gerai lain. Bantu bilang
+      ke Bu Ratna supaya promo diperluas ke semua gerai ya?
+    lampiran: [promo]
+    interaksi:
+      jenis: pilih
+      pilihan:
+        - id: A
+          teks: Keren! Saya rekomendasikan diperluas ke semua gerai.
+          hasil: { poin: { MI: 0 }, kepercayaan: -5, balasan: Yeay! }
+        - id: B
+          teks: >-
+            Gerai promo memang sudah 11% lebih ramai sebelum promo, jadi kenaikan riilnya sekitar 3–4%. Usul saya: uji
+            dulu di 20 gerai acak vs 20 gerai pembanding selama sebulan, lalu putuskan.
+          hasil: { poin: { MI: 3, ID: 1 }, kepercayaan: 10, balasan: Oh... iya, gerainya dipilih yang ramai. Oke, uji dulu masuk akal. }
+        - id: C
+          teks: Hentikan promonya, tidak berhasil.
+          hasil: { poin: { MI: 0 }, kepercayaan: 0, balasan: Kok begitu? Penjualannya naik kok! }
+
+  - id: k6
+    menit: 14
+    kanal: email
+    dari: ratna
+    judul: Grafik untuk rapat direksi
+    isi: >-
+      Tolong siapkan satu grafik: tren penjualan mingguan (13 minggu Q3) untuk 4 wilayah, untuk slide direksi.
+      Mana yang kamu pilih?
+    interaksi:
+      jenis: grafik
+      pilihan:
+        - id: A
+          teks: Grafik garis, 4 garis (satu per wilayah)
+          grafik: { tipe: garis, data: *mingguan, opsi: { satuan: Rp M } }
+          hasil: { poin: { RD: 3 }, kepercayaan: 5, balasan: Jenisnya pas. Sebentar, saya kirim catatan soal tampilannya. }
+        - id: B
+          teks: 13 diagram pie, satu per minggu
+          grafik:
+            tipe: pie
+            judul: Minggu 1 (1 dari 13 diagram)
+            data: { label: [Jawa Barat, Jawa Tengah, DKI Jakarta, Banten], nilai: [1.21, 0.95, 1.04, 0.55] }
+          hasil: { poin: { RD: 0 }, kepercayaan: -5, balasan: Direksi harus membandingkan 13 lingkaran? Trennya tidak kelihatan. }
+        - id: C
+          teks: Diagram batang bertumpuk per minggu
+          grafik: { tipe: batang, data: *mingguan, opsi: { tumpuk: true, satuan: Rp M } }
+          hasil: { poin: { RD: 1 }, kepercayaan: 0, balasan: Totalnya terlihat, tapi tren tiap wilayah susah dibandingkan. }
+
+  - id: k7
+    menit: 16
+    kanal: email
+    dari: ratna
+    judul: Direksi bingung membacanya
+    isi: >-
+      Grafik garismu sudah benar, tapi waktu saya coba tunjukkan ke Dimas, ia butuh setengah menit untuk menemukan
+      intinya. Legenda di bawah, empat warnanya mirip, judulnya "Penjualan Mingguan Q3". Apa yang kamu ubah?
+    lampiran: [mingguan]
+    interaksi:
+      jenis: pilih
+      pilihan:
+        - id: A
+          teks: >-
+            Judul berisi kesimpulan ("Jabar turun sejak minggu ke-7; wilayah lain stabil"), label wilayah langsung di
+            ujung garis, Jabar diberi warna tegas dan wilayah lain abu-abu.
+          grafik:
+            tipe: garis
+            judul: Jabar turun sejak minggu ke-7; wilayah lain stabil
+            data: *mingguan
+            opsi: { sorot: Jawa Barat, labelUjung: true, satuan: Rp M }
+          hasil: { poin: { KV: 3 }, kepercayaan: 10, balasan: Nah, sekarang dalam 3 detik orang langsung paham. }
+        - id: B
+          teks: Tambahkan efek 3D dan bayangan supaya lebih menarik.
+          hasil: { poin: { KV: 0 }, kepercayaan: -5, balasan: Menarik, tapi makin susah dibaca. }
+        - id: C
+          teks: Tampilkan label angka di semua 52 titik.
+          grafik: { tipe: garis, judul: Penjualan Mingguan Q3, data: *mingguan, opsi: { labelNilai: true, satuan: Rp M } }
+          hasil: { poin: { KV: 1 }, kepercayaan: 0, balasan: Lengkap, tapi jadi ramai sekali. }
+
+  - id: k8
+    menit: 19
+    kanal: chat
+    dari: gunawan
+    judul: Separah itu?
+    isi: Saya lihat draf grafik total penjualan kamu. Batang Q3 kelihatan anjlok setengah dari Q2. Separah itu?
+    lampiran: [draf_total]
+    interaksi:
+      jenis: pilih
+      pilihan:
+        - id: A
+          teks: Ya Pak, turunnya signifikan.
+          hasil: { poin: { KV: 0 }, kepercayaan: -10, balasan: Angka saya bilang 4%. Grafik kamu menyesatkan. }
+        - id: B
+          teks: >-
+            Tidak Pak, sumbunya terpotong mulai Rp45 M. Turunnya 4,3%. Saya perbaiki: sumbu mulai dari 0 dan beri label
+            angka.
+          grafik:
+            tipe: batang
+            judul: Penjualan turun 4,3% dari Q2 ke Q3
+            data: { label: [Q2, Q3], seri: [{ nama: Penjualan, nilai: [49.2, 47.1] }] }
+            opsi: { labelNilai: true, satuan: Rp M }
+          hasil: { poin: { KV: 3 }, kepercayaan: 10, balasan: Bagus. Direksi sering salah baca karena itu. }
+        - id: C
+          teks: Itu pengaturan otomatis Excel, Pak.
+          hasil: { poin: { KV: 0 }, kepercayaan: -5, balasan: Excel bukan alasan. }
+
+  - id: k9
+    menit: 22
+    kanal: email
+    dari: gunawan
+    judul: Dari 49,2 ke 47,1, siapa penyumbangnya?
+    isi: Saya mau satu grafik yang menunjukkan dari mana saja penurunan Rp2,1 M itu berasal.
+    interaksi:
+      jenis: grafik
+      pilihan:
+        - id: A
+          teks: Batang horizontal perubahan per kelompok, diurutkan
+          grafik:
+            tipe: batangH
+            judul: Penurunan penjualan Q2 → Q3
+            data: { label: [6 gerai koridor flyover, 114 gerai lainnya], seri: [{ nama: Penurunan, nilai: [1.4, 0.7] }] }
+            opsi: { labelNilai: true, satuan: Rp M }
+          hasil: { poin: { RD: 3 }, kepercayaan: 5, balasan: Jelas. Masalahnya terkonsentrasi. }
+        - id: B
+          teks: Tabel 120 gerai dengan kolom selisih
+          grafik:
+            tipe: tabel
+            data:
+              kolom: [Gerai, Q2, Q3, Selisih]
+              baris:
+                - [SM-003, 421, 418, -3]
+                - [SM-007, 452, 449, -3]
+                - [SM-011, 357, 355, -2]
+                - ["… 117 gerai lagi", "", "", ""]
+          hasil: { poin: { RD: 1 }, kepercayaan: 0, balasan: Saya harus menjumlah sendiri? }
+        - id: C
+          teks: Diagram pie penjualan Q3 per wilayah
+          grafik:
+            tipe: pie
+            data: { label: [Jawa Barat, Jawa Tengah, DKI Jakarta, Banten], nilai: [14.4, 12.2, 13.4, 7.1] }
+          hasil: { poin: { RD: 0 }, kepercayaan: -5, balasan: Ini komposisi, bukan perubahan. }
+
+  - id: k10
+    menit: 25
+    kanal: email
+    dari: ratna
+    judul: Rangkuman untuk Pak Bonar
+    isi: Pak Bonar hanya mau baca 3 poin. Kirim rangkumanmu.
+    penting: true
+    interaksi:
+      jenis: pilih
+      pilihan:
+        - id: A
+          teks: 12 grafik dan tabel lengkap, "silakan Bapak simpulkan".
+          hasil: { poin: { MI: 0 }, kepercayaan: -10, balasan: Pak Bonar tidak punya waktu menyimpulkan sendiri. }
+        - id: B
+          teks: >-
+            (1) Penurunan riil 4,3%, bukan 8%; selisihnya karena data 14 gerai belum masuk, sudah dikoreksi.
+            (2) Dua pertiga penurunan dari 6 gerai Jabar yang aksesnya terganggu flyover, sifatnya sementara.
+            (3) Rekomendasi: jangan tutup gerai; dukung 6 gerai selama proyek; uji promo B2G1 secara terkontrol
+            sebelum diperluas.
+          hasil: { poin: { MI: 3 }, kepercayaan: 15, balasan: Ringkas dan jelas. Saya teruskan ke Pak Bonar. }
+        - id: C
+          teks: Tutup 10 gerai dengan penjualan terendah untuk menghemat biaya.
+          hasil: { poin: { MI: 0 }, kepercayaan: -15, balasan: Dasarnya apa? Kita belum tahu gerai itu masalahnya. }
+
+akhir:
+  hebat:
+    dari: bonar
+    judul: Hasil rapat direksi
+    isi: >-
+      Rapat tadi berjalan baik. Kita tidak menutup gerai, dan saya minta kamu ikut memantau 6 gerai Jabar. Selamat
+      datang di Sentosa Mart.
+  cukup:
+    dari: bonar
+    judul: Hasil rapat direksi
+    isi: >-
+      Terima kasih. Ada beberapa angka yang harus dikoreksi di rapat, tapi arahnya benar. Ke depan, pastikan data
+      dicek sebelum dikirim.
+  perluBelajar:
+    dari: bonar
+    judul: Rapat ditunda
+    isi: >-
+      Rapat ditunda. Angka yang kami terima tidak konsisten. Tolong duduk bersama Dimas untuk mengulang analisis.
+
+debrief:
+  - "Jangan percaya dasbor mentah-mentah: angka 0 bisa berarti tidak ada penjualan, atau data belum masuk."
+  - Pecah dulu masalahnya (wilayah → gerai → minggu) sebelum menyimpulkan.
+  - "Bias seleksi: membandingkan kelompok yang sejak awal berbeda (gerai promo yang sudah ramai)."
+  - "Pilih grafik sesuai pertanyaan: tren → garis; perubahan per kelompok → batang diurutkan; komposisi bukan perubahan."
+  - Grafik yang jelas punya judul berisi kesimpulan, label langsung, dan warna yang menonjolkan satu hal.
+  - Sumbu terpotong membuat perubahan kecil tampak dramatis.
