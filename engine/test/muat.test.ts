@@ -39,3 +39,8 @@ test('teks berkoma tanpa kutip di dalam { } ditolak (kalau tidak, teks terpotong
   assert.throws(() => muatSkenario(yaml, {}), (e: GameError) => e.kode === 'SKENARIO_RUSAK' && /Baris 8/.test(e.message) && /tanda kutip/.test(e.message) && /pakai 2D/.test(e.message));
   assert.doesNotThrow(() => muatSkenario(yaml.replace('teks: Tidak, pakai 2D', 'teks: "Tidak, pakai 2D"'), {}));
 });
+
+test('sisa teks satu kata setelah koma juga ditolak ("Urutkan gerai, siap")', () => {
+  const yaml = 'id: x\njudul: X\npesan:\n  - id: p1\n    interaksi:\n      jenis: pilih\n      pilihan:\n        - { id: A, teks: Urutkan gerai, siap, hasil: { poin: {}, kepercayaan: 0 } }\n';
+  assert.throws(() => muatSkenario(yaml, {}), (e: GameError) => /Baris 8/.test(e.message) && /"siap"/.test(e.message));
+});

@@ -74,3 +74,22 @@ test('semua teks Ritel bisa diganti (karakter khusus, baris baru) dan terbaca ke
   const sama = terapkanNaskah(y, [], c);
   assert.ok('yaml' in sama && sama.yaml === y);
 });
+
+test('kunci yang sama di dua baris ditolak dengan kedua nomor baris', () => {
+  const r = terapkanNaskah(yaml, [
+    { baris: 4, kunci: 'pesan.p1.judul', lama: 'Mulai dari mana?', baru: 'X' },
+    { baris: 9, kunci: 'pesan.p1.judul', lama: 'Mulai dari mana?', baru: 'Y' },
+  ], csv);
+  assert.ok('galat' in r);
+  assert.match(r.galat.join('\n'), /Baris 9.*baris 4/);
+});
+
+test('teks yang tidak bisa ditulis apa adanya (indentasi di blok >) ditolak, bukan diubah diam-diam', () => {
+  const d = fileURLToPath(new URL('../../skenario/ritel/', import.meta.url));
+  const y = readFileSync(d + 'skenario.yaml', 'utf8');
+  const c = Object.fromEntries(readdirSync(d + 'data').map((f) => [`data/${f}`, readFileSync(`${d}data/${f}`, 'utf8')]));
+  const lama = ambilNaskah(y).find((b) => b.kunci === 'pembuka.cerita')!.teks;
+  const r = terapkanNaskah(y, [{ baris: 3, kunci: 'pembuka.cerita', lama, baru: 'Baris satu\n  menjorok dua' }], c);
+  if ('yaml' in r) assert.equal(ambilNaskah(r.yaml).find((b) => b.kunci === 'pembuka.cerita')!.teks, 'Baris satu\n  menjorok dua');
+  else assert.match(r.galat.join('\n'), /Baris 3/);
+});

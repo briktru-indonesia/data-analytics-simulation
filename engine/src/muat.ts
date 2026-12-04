@@ -99,12 +99,12 @@ function pesan(p: Mentah): Pesan {
 
 /**
  * Di dalam { } koma memisahkan pasangan, jadi `{ teks: Tidak, pakai 2D }` terbaca sebagai teks "Tidak" plus kunci
- * "pakai 2D" tanpa nilai. Tidak ada kunci skenario yang berspasi, jadi kunci seperti itu pasti teks yang terpotong.
+ * "pakai 2D" tanpa nilai. Skenario tidak memakai kunci tanpa nilai, jadi kunci seperti itu pasti teks yang terpotong.
  */
 function cekKomaTanpaKutip(sumber: string, doc: ReturnType<typeof parseDocument>) {
   visit(doc, {
     Pair(_, p) {
-      if (!isScalar(p.key) || p.value != null || !/\s/.test(String(p.key.value))) return;
+      if (!isScalar(p.key) || p.value != null) return;
       const baris = sumber.slice(0, p.key.range![0]).split('\n').length;
       throw rusak(`Baris ${baris}: teks yang mengandung koma di dalam { } harus diberi tanda kutip ("..."); bagian "${p.key.value}" terpotong.`);
     },

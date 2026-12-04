@@ -111,8 +111,15 @@ export function terapkanNaskah(yamlTeks: string, ubah: UbahNaskah[], csv: Record
   const doc = parseDocument(yamlTeks);
   const lokasi = new Map(semuaLokasi(doc).map((l) => [l.kunci, l]));
   const galat: string[] = [];
+  const barisKunci = new Map<string, number>();
   for (const u of ubah) {
     const l = lokasi.get(u.kunci);
+    const sebelum = barisKunci.get(u.kunci);
+    if (sebelum !== undefined) {
+      galat.push(`Baris ${u.baris}: teks yang sama sudah diperbaiki di baris ${sebelum}. Gabungkan perbaikannya di satu baris.`);
+      continue;
+    }
+    barisKunci.set(u.kunci, u.baris);
     if (!l) galat.push(`Baris ${u.baris}: kunci "${u.kunci}" tidak ada di file skenario. Ekspor ulang naskahnya.`);
     else if (l.teks !== u.lama) galat.push(`Baris ${u.baris}: teks di file skenario sudah berubah sejak naskah diekspor. Ekspor ulang naskahnya.`);
     else if (u.baru.trim() === '') galat.push(`Baris ${u.baris}: teks perbaikan kosong.`);
@@ -131,6 +138,13 @@ export function terapkanNaskah(yamlTeks: string, ubah: UbahNaskah[], csv: Record
     const coba = n.type === Scalar.PLAIN && baru === baru.trim() && !baru.includes('\n') ? pasang(baru) : null;
     yaml = coba && bacaUlang(coba, jalur) === baru ? coba : pasang(tulisSkalar(n, yamlTeks.slice(awal, akhir), yamlTeks, awal, baru));
   }
+  // Setiap perbaikan harus terbaca kembali persis seperti yang diketik; bila tidak, batalkan semuanya.
+  const hasil = parseDocument(yaml);
+  const salahTulis = hasil.errors.length
+    ? ganti.map(({ u }) => u)
+    : ganti.filter(({ u, jalur }) => String(hasil.getIn(jalur) ?? '').replace(/\n+$/, '') !== u.baru.replace(/\r\n?/g, '\n').replace(/\n+$/, '')).map(({ u }) => u);
+  if (salahTulis.length)
+    return { galat: salahTulis.sort((a, b) => a.baris - b.baris).map((u) => `Baris ${u.baris}: teks perbaikan tidak bisa ditulis apa adanya (mis. spasi di awal baris). Rapikan teksnya lalu impor lagi.`) };
   try {
     const masalah = cekSkenario(muatSkenario(yaml, csv));
     if (masalah.length) return { galat: masalah.map((m) => `Pemeriksaan skenario: ${m}`) };

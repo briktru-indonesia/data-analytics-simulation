@@ -53,3 +53,11 @@ test('jumlah 3 bonus = 0,3 tepat', () => {
   g.jawab('p3', { pilihan: 'A' }, 310);
   assert.equal(g.laporan(1800).bonus, 0.3);
 });
+
+test('bonus hanya untuk keputusan utama: pesan susulan tidak memberi bonus (total maks. 1,0)', () => {
+  const g = baru();
+  assert.equal(g.jawab('p6', { pilihan: 'A' }, 12 * 60 + 5).bonusCepat, 0.1); // memicu susulan p8
+  const h = g.jawab('p8', { pilihan: 'A' }, 12 * 60 + 10);
+  assert.equal(h.terbaik, true);
+  assert.equal(h.bonusCepat, 0);
+});

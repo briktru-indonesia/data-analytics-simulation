@@ -130,9 +130,13 @@ export class Permainan {
    * @param gabungDetik detik permainan saat peserta bergabung. Pesan yang muncul sebelum itu
    * menjadi pesan biasa tanpa batas waktu (peserta terlambat tidak dihukum).
    */
+  /** Bonus kecepatan hanya untuk keputusan utama, sehingga totalnya tidak melebihi jumlah keputusan × 0,1. */
+  private readonly utama: Set<string>;
+
   constructor(readonly skenario: Skenario, private readonly gabungDetik = 0) {
     for (const p of skenario.pesan) this.pesan.set(p.id, p);
     this.susulan = idSusulan(skenario);
+    this.utama = new Set(keputusanUtama(skenario).map((p) => p.id));
   }
 
   /** Detik pesan muncul pada detik `d`, atau null bila belum/tidak muncul. */
@@ -203,7 +207,7 @@ export class Permainan {
       bonusCepat: 0,
     };
     const awal = Math.max(this.muncul(p, detik) ?? 0, this.gabungDetik);
-    if (hasil.terbaik && detik - awal <= BATAS_CEPAT_DETIK) hasil.bonusCepat = BONUS_CEPAT;
+    if (hasil.terbaik && this.utama.has(p.id) && detik - awal <= BATAS_CEPAT_DETIK) hasil.bonusCepat = BONUS_CEPAT;
     this.terjawab.set(p.id, { jawaban: j, detik, hasil });
     this.dibaca.add(p.id);
     for (const s of h.susulan ?? []) if (!this.dipicu.has(s)) this.dipicu.set(s, detik);
