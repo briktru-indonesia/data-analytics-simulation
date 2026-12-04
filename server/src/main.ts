@@ -25,7 +25,7 @@ if (aktif) {
   }
 }
 
-const app = buildApp({ store, dirSkenario, sesi });
+const app = buildApp({ store, dirSkenario, sesi, webDir: join(ROOT, 'web', 'dist') });
 await app.listen({ host: '0.0.0.0', port: PORT });
 
 const ip = pickHostIp()?.address ?? '127.0.0.1';

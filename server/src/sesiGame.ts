@@ -4,8 +4,8 @@
 import { randomBytes } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { RegistriTablet, Sesi, TimerPermainan, type OpTimer, type ParamKiosk, type Penerap, type SessionStore } from '@briktru-play/core/server';
-import { GameError, Permainan, type HasilJawab, type Jawaban, type Laporan, type Skenario, type TampilanPemain } from '@data-analytics/engine';
+import { RegistriTablet, Sesi, TimerPermainan, type OpTimer, type ParamKiosk, type Penerap, type SessionStore, type StatusTimer } from '@briktru-play/core/server';
+import { GameError, Permainan, type HasilJawab, type Jawaban, type JenisAkhir, type Laporan, type Skenario, type TampilanPemain, type Tokoh } from '@data-analytics/engine';
 import { muatSkenarioDariFolder } from './skenario.ts';
 
 export const MAKS_PESERTA = 28;
@@ -136,6 +136,36 @@ export class SesiGame {
 
   laporan(tablet: string, nowMs = Date.now()): Laporan {
     return this.pemain(tablet).laporan(this.state.timer.detik(nowMs));
+  }
+
+  /** Layar pembuka skenario (teks Bahasa Indonesia). */
+  pembuka() {
+    const s = this.state.skenario;
+    return { judul: s.judul.id, industri: s.industri.id, cerita: s.pembuka.cerita.id, peran: s.pembuka.peran.id, tokoh: s.tokoh };
+  }
+
+  pemainAda(tablet: string): boolean {
+    return this.state.pemain.has(tablet);
+  }
+
+  namaPemain(tablet: string): string {
+    return this.state.registri.ambil(tablet)?.nama ?? `Tablet ${tablet}`;
+  }
+
+  statusTimer(nowMs = Date.now()): StatusTimer {
+    return this.state.timer.status(nowMs);
+  }
+
+  get durasiDetik(): number {
+    return this.state.skenario.durasiMenit * 60;
+  }
+
+  /** Email penutup sesuai akhir cerita peserta. */
+  akhirCerita(tablet: string, nowMs = Date.now()): { jenis: JenisAkhir; dari: Tokoh; judul: string; isi: string } {
+    const jenis = this.laporan(tablet, nowMs).akhir;
+    const a = this.state.skenario.akhir[jenis];
+    const dari = this.state.skenario.tokoh.find((t) => t.id === a.dari) ?? { id: a.dari, nama: a.dari, jabatan: { id: '' } };
+    return { jenis, dari, judul: a.judul.id, isi: a.isi.id };
   }
 
   status(nowMs = Date.now()): StatusSesi {
