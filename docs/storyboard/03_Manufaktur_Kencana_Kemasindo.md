@@ -43,7 +43,7 @@ Pemain berperan sebagai **Analis Data** di tim Operational Excellence.
 **Jenis cacat Oktober:** cetak buram 42%, lem lepas 31%, ukuran meleset 12%, sobek 8%, lainnya 7%.
 **Downtime:** 29 hari normal rata-rata 47 menit (median 48); dengan baris 9.999, rata-rata menjadi 379 menit.
 
-Notasi: `ID+3 ▲10` = Interpretasi Data +3 poin, Kepercayaan Pimpinan naik 10. **Tebal** = pilihan terbaik. *Chat langsung* harus dijawab dalam **1 menit**.
+Notasi: `ID+3 ▲10` = Interpretasi Data +3 poin, Kepercayaan Pimpinan naik 10. **Tebal** = pilihan terbaik. *Chat langsung* muncul di tengah layar ("Balas Sekarang"); tidak ada batas waktu, tapi skor live dan waktu jawaban terakhir (penentu seri) tetap berjalan.
 
 ---
 
@@ -75,7 +75,7 @@ Jawaban **73** (toleransi 0).
 | Hasil | Skor | Balasan Dewi |
 |---|---|---|
 | **Benar** | **ID+3 ▲5** | "Tepat. Fokus ke cetak buram dan lem lepas, tiga perempat masalah selesai." |
-| Salah / lewat 1 menit | ID+0 | "42 + 31 = 73." |
+| Salah | ID+0 | "42 + 31 = 73." |
 
 ### K4 · Menit 07 · Chat langsung · Pak Joko · **ID**
 > Joko: Saya sudah lihat datanya. Shift malam 3,36%, shift pagi 1,40%. Lebih dari dua kali lipat! Jelas kan? 📎 `shift_lini`
@@ -85,7 +85,6 @@ Jawaban **73** (toleransi 0).
 | A. "Jelas Pak, shift malam bermasalah." | ID+0 ▼15 | "Saya kirim memo ke HR." *(Teguh mengirim email protes di menit 10)* |
 | **B. "Kalau dilihat per lini, shift malam justru lebih baik di kedua lini (0,8% vs 1,0%, dan 4,0% vs 5,0%). Angka totalnya tinggi karena 80% produksi malam adalah Lini B yang memang sulit."** | **ID+3 ▲15** | "…Saya tidak sadar jadwalnya begitu. Jadi apa penyebabnya?" |
 | C. "Bedanya tidak signifikan, Pak." | ID+0 ▼5 | "Dua kali lipat tidak signifikan?" |
-| *(lewat 1 menit)* | ID+0 ▼10 | "Tidak ada bantahan, berarti saya benar." |
 
 ### K5 · Menit 10 · Email · Fajar (Maintenance): "Mesin kita sudah tua" · **ID** · *Tandai data*
 > Rata-rata downtime mesin cetak Oktober **379 menit per hari**. Itu lebih dari 6 jam! Saya usul beli mesin cetak baru Rp4 miliar. Kalau kamu ragu, tandai saja baris yang menurutmu janggal. 📎 `downtime_mesin`
@@ -113,7 +112,6 @@ Jawaban **73** (toleransi 0).
 | A. "Ganti semua tinta ke pemasok lama hari ini." | MI+1 | "Purchasing akan tanya buktinya." |
 | **B. "Uji cepat: satu mesin pakai tinta lama, satu mesin tinta baru, produk dan shift sama, selama 3 hari. Bandingkan cacat cetak buram."** | **MI+3 ▲10** | "Itu bukti yang bisa diterima semua pihak. Saya atur." |
 | C. "Kebetulan saja, tintanya pasti tidak masalah." | MI+0 ▼5 | "Hmm." |
-| *(lewat 1 menit)* | MI+0 ▼5 | "Oke, saya putuskan sendiri dengan Purchasing." |
 
 ### K8 · Menit 19 · Email · Ms. Clara Tan (klien): "Satu grafik untuk manajemen kami" · **RD** · *Pilih grafik*
 > Kami butuh penjelasan resmi dan bukti perbaikan sebelum Jumat. Tolong kirim satu grafik yang bisa saya bawa ke manajemen kami.
@@ -133,15 +131,14 @@ Jawaban **73** (toleransi 0).
 | B. Tambahkan tabel 20 minggu di bawah grafik | KV+1 | "Datanya lengkap, tapi ceritanya belum ada." |
 | C. Ubah menjadi grafik 3D dengan gradasi warna | KV+0 ▼5 | "Terlihat canggih, tapi saya tidak bisa membacanya." |
 
-### K10 · Menit 25 · Email MENDESAK · Pak Joko · **MI** · *Batas 2 menit*
-> HR menunggu konfirmasi saya soal shift malam. Jawab dalam **2 menit**: dihentikan atau tidak?
+### K10 · Menit 25 · Email PENTING · Pak Joko · **MI**
+> HR menunggu konfirmasi saya soal shift malam. Jawab sekarang: dihentikan atau tidak?
 
 | Pilihan | Skor |
 |---|---|
 | A. "Hentikan, Pak, untuk berjaga-jaga." | MI+0 ▼15 |
 | **B. "Jangan dihentikan, Pak. Per lini, shift malam lebih baik. Penyebab utama tinta pemasok baru (sedang diuji 3 hari), dan usulan mesin baru Rp4 M bisa ditunda: downtime riil 47 menit/hari."** | **MI+3 ▲15** |
 | C. "Kurangi separuh dulu, Pak." | MI+1 |
-| *(lewat 2 menit)* | MI+0 ▼15 · memo penghentian shift malam terkirim |
 
 ### Menit 29 · Email · Ms. Clara Tan · penutup
 Isi ditentukan oleh akhir cerita.
@@ -167,6 +164,7 @@ Isi ditentukan oleh akhir cerita.
 
 ## Perubahan dari draf
 
-- 12 → 10 keputusan. Dibuang: kelembapan gudang vs lem lepas (korelasi; tema serupa ada di skenario SDM), data per operator (privasi; tema serupa ada di Perbankan dan SDM), dan ringkasan direksi (digabung ke email mendesak).
+- 12 → 10 keputusan. Dibuang: kelembapan gudang vs lem lepas (korelasi; diwakili soal arah sebab-akibat di Perbankan), data per operator (privasi; bukan bagian dari 4 kompetensi yang diukur), dan ringkasan direksi (digabung ke email penting).
 - Peta kendali menjadi "perbaiki grafik ini" (KV). Grafik untuk klien dipecah: pilih jenis (RD), lalu perbaiki untuk pembaca non-teknis (KV).
-- Downtime menjadi *tandai data* murni. Batas email mendesak 3 → 2 menit.
+- Downtime menjadi *tandai data* murni.
+- Tanpa batas waktu per pesan, sesuai video referensi: email mendesak menjadi email PENTING biasa.

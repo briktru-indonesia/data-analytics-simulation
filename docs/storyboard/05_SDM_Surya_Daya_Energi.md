@@ -32,7 +32,7 @@ Pemain berperan sebagai **Analis People Analytics** yang baru bergabung di Divis
 | `exit_interview` (tabel) | 86 exit interview, alasan sudah dikodekan | Jenjang karier 38%, gaji 24%, lokasi/keluarga 21%, atasan 9%, lainnya 8% |
 | `kohort_retensi` (grafik) | Kurva retensi angkatan 2021, 2022, 2023 | Penurunan tajam di bulan 12–14 |
 
-Notasi: `ID+3 ▲10` = Interpretasi Data +3 poin, Kepercayaan Pimpinan naik 10. **Tebal** = pilihan terbaik. *Chat langsung* harus dijawab dalam **1 menit**.
+Notasi: `ID+3 ▲10` = Interpretasi Data +3 poin, Kepercayaan Pimpinan naik 10. **Tebal** = pilihan terbaik. *Chat langsung* muncul di tengah layar ("Balas Sekarang"); tidak ada batas waktu, tapi skor live dan waktu jawaban terakhir (penentu seri) tetap berjalan.
 
 ---
 
@@ -66,7 +66,7 @@ Jawaban **13** (toleransi 0).
 | Hasil | Skor | Balasan Tomi |
 |---|---|---|
 | **Benar** | **ID+3 ▲10** | "Wah iya, dua manajer senior Rp40 jt ikut terhitung. Delapan engineer lainnya di bawah pasar." |
-| Salah / lewat 1 menit | ID+0 | "Urutkan dulu, ambil nilai tengah: (13 + 13) / 2 = 13." |
+| Salah | ID+0 | "Urutkan dulu, ambil nilai tengah: (13 + 13) / 2 = 13." |
 
 ### K4 · Menit 07 · Email · Pak Yudi: slide gaji · **KV** · *Perbaiki grafik ini*
 > Saya sudah siapkan slide untuk direksi: dua batang, "Rata-rata gaji kita Rp18,4 jt" vs "Pasar Rp15 jt", sumbu mulai dari Rp14 jt supaya bedanya kelihatan. Sudah oke kan?
@@ -103,7 +103,6 @@ Jawaban **13** (toleransi 0).
 | A. "Setuju, Pak." | MI+0 ▼10 | *(Rina, menit 18: "Calon karyawan sudah mulai menolak tawaran karena ikatan dinas.")* |
 | **B. "Ikatan dinas hanya menunda. Alasan nomor satu mereka keluar adalah jenjang karier. Bagaimana kalau di bulan 10–12 ada evaluasi karier dan jalur promosi yang jelas, supaya bulan 12 jadi momen naik, bukan momen pergi?"** | **MI+3 ▲10** | "Hmm… itu lebih masuk akal daripada memaksa orang bertahan." |
 | C. "Hapus ikatan dinas." | MI+0 ▼5 | "Lalu kita rugi biaya pelatihan." |
-| *(lewat 1 menit)* | MI+0 ▼5 | "Diam berarti setuju. Saya usulkan 36 bulan." |
 
 ### K8 · Menit 19 · Email · Ibu Kartika: grafik utama presentasi · **RD** · *Pilih grafik*
 > Direksi hanya punya waktu untuk satu grafik. Yang mana?
@@ -123,15 +122,14 @@ Jawaban **13** (toleransi 0).
 | B. Tambahkan tabel angka retensi 36 bulan × 3 angkatan di bawahnya | KV+1 | "Lengkap, tapi pesannya tenggelam." |
 | C. Ganti menjadi tiga diagram pie, satu per angkatan | KV+0 ▼5 | "Pola bulan ke-12 jadi hilang." |
 
-### K10 · Menit 25 · Email MENDESAK · Ibu Kartika · **MI** · *Batas 2 menit*
-> Direksi memajukan pembahasan ke sore ini. Dalam **2 menit**, satu kalimat: apa penyebab utama engineer muda pergi, dan apa usulan kita?
+### K10 · Menit 25 · Email PENTING · Ibu Kartika · **MI**
+> Direksi memajukan pembahasan ke sore ini. Satu kalimat: apa penyebab utama engineer muda pergi, dan apa usulan kita?
 
 | Pilihan | Skor |
 |---|---|
 | A. "Anak muda sekarang kurang loyal, Bu; perpanjang ikatan dinas." | MI+0 ▼15 |
 | **B. "Mereka pergi tepat setelah ikatan dinas 12 bulan habis karena tidak melihat jenjang karier, dan gajinya di bawah pasar (median Rp13 jt vs Rp15 jt). Usulan: evaluasi dan jalur karier di bulan 10–12, penyesuaian gaji ke median pasar, dan survei pulse anonim dengan target respons ≥ 60%."** | **MI+3 ▲15** |
 | C. "Datanya masih kurang, Bu." | MI+1 ▼5 |
-| *(lewat 2 menit)* | MI+0 ▼15 |
 
 ### Menit 29 · Email · Ibu Kartika · penutup
 Isi ditentukan oleh akhir cerita.
@@ -153,9 +151,12 @@ Isi ditentukan oleh akhir cerita.
 3. **Analisis kohort** menunjukkan *kapan* orang pergi, dan "kapan" sering menunjukkan "kenapa".
 4. **Grafik yang bercerita:** judul berisi kesimpulan dan anotasi peristiwa penting (ikatan dinas berakhir).
 5. **Solusi menyentuh penyebab**, bukan memaksa orang bertahan.
+6. *(Opsional untuk klien HR)* Etika data karyawan: jangan tampilkan data kelompok < 5 orang, dan jangan memakai prediksi per individu untuk memanggil orang satu per satu.
 
 ## Perubahan dari draf
 
-- 13 → 10 keputusan. Dibuang: tabel turnover per tim (anonimitas kelompok kecil), lembur vs turnover dan jadwal rotasi Balikpapan, daftar nama "berisiko resign", dan urutan rencana retensi (digabung ke email mendesak). Tokoh Pak Samuel dihapus.
+- 13 → 10 keputusan. Dibuang: tabel turnover per tim (anonimitas kelompok kecil), lembur vs turnover dan jadwal rotasi Balikpapan, daftar nama "berisiko resign", dan urutan rencana retensi (digabung ke email penting). Tokoh Pak Samuel dihapus.
+- Tema privasi (anonimitas tim kecil, daftar nama "berisiko resign") tidak dimasukkan: bukan bagian dari 4 kompetensi yang diukur. Cocok dibahas trainer saat debrief bila kliennya HR.
 - Ditambah soal slide gaji (KV). Grafik direksi dipecah: pilih jenis (RD), lalu perbaiki (KV).
-- Batas email mendesak 3 → 2 menit.
+-
+- Tanpa batas waktu per pesan, sesuai video referensi: email mendesak menjadi email PENTING biasa.

@@ -37,7 +37,7 @@ Pemain berperan sebagai **Analis Data** di kantor pusat Jakarta, tim Network Pla
 
 **Distribusi lama kirim Oktober:** 1 hari 31%, 2 hari 38%, 3 hari 12%, 4–5 hari 7%, 6–7 hari 8%, > 7 hari 4%.
 
-Notasi: `ID+3 ▲10` = Interpretasi Data +3 poin, Kepercayaan Pimpinan naik 10. **Tebal** = pilihan terbaik. *Chat langsung* harus dijawab dalam **1 menit**.
+Notasi: `ID+3 ▲10` = Interpretasi Data +3 poin, Kepercayaan Pimpinan naik 10. **Tebal** = pilihan terbaik. *Chat langsung* muncul di tengah layar ("Balas Sekarang"); tidak ada batas waktu, tapi skor live dan waktu jawaban terakhir (penentu seri) tetap berjalan.
 
 ---
 
@@ -60,7 +60,6 @@ Notasi: `ID+3 ▲10` = Interpretasi Data +3 poin, Kepercayaan Pimpinan naik 10. 
 | **A. Histogram lama kirim (1, 2, 3, 4–5, 6–7, > 7 hari)** | **RD+3 ▲10** | "Oh. Ekornya panjang sekali." |
 | B. Satu kartu angka besar "2,1 hari" | RD+0 ▼5 | "Itu yang saya sudah tahu." |
 | C. Diagram pie lama kirim | RD+1 | "Hmm, susah lihat urutannya." |
-| *(lewat 1 menit)* | RD+0 ▼5 | "Ya sudah, nanti saja." |
 
 ### K3 · Menit 04 · Email · Kevin · **ID** · *Isi angka*
 > Bu Maya minta satu angka untuk slide: berapa persen kiriman Oktober yang butuh **lebih dari 5 hari**? 📎 `waktu_kirim_okt`
@@ -124,7 +123,6 @@ Lampiran: minggu ini Jayapura hanya mengirim **4 paket** (penerbangan kargo diba
 | A. "Setuju, luar biasa!" | KV+0 ▼5 | — |
 | **B. "Jangan dulu. Tampilkan jumlah kiriman di samping persentasenya, dan beri tanda hub dengan kiriman sangat sedikit. 100% dari 4 paket belum berarti apa-apa; sisanya justru tertahan di Makassar."** | **KV+3 ID+1 ▲10** | "Oh iya, penerbangannya batal. Untung kamu cek." |
 | C. "Hapus Jayapura dari grafik." | KV+0 | "Lho, nanti malah hilang masalahnya." |
-| *(lewat 1 menit)* | KV+0 ▼5 | "Oke, saya masukkan ke slide ya." |
 
 ### K9 · Menit 22 · Email · Pak Bambang (Finance): kargo udara · **MI**
 > Usulan Bu Maya: semua kiriman ke Papua & Maluku pakai kargo udara. Biaya tambahan **Rp2,4 M/bulan**. Pendapatan rute itu **Rp1,1 M/bulan**. Pendapatmu?
@@ -135,15 +133,14 @@ Lampiran: minggu ini Jayapura hanya mengirim **4 paket** (penerbangan kargo diba
 | **B. "Jangan untuk semua. Tawarkan opsi 'Ekspres Udara' berbayar untuk yang butuh cepat; kiriman reguler tetap laut, tapi estimasi tiba di aplikasi dibuat jujur sesuai rute."** | **MI+3 ▲10** | "Ini yang saya suka: pelanggan memilih, kita tidak rugi." |
 | C. "Hentikan layanan ke Papua." | MI+0 ▼15 | "Itu melanggar komitmen ke mitra e-commerce." |
 
-### K10 · Menit 25 · Email MENDESAK · Ibu Maya: telepon investor · **MI** · *Batas 2 menit*
-> Investor menelepon dalam **2 menit**. Satu kalimat: apa yang terjadi dengan on-time kita, dan jadi beli 50 truk atau tidak?
+### K10 · Menit 25 · Email PENTING · Ibu Maya: telepon investor · **MI**
+> Investor akan menelepon sebentar lagi. Satu kalimat: apa yang terjadi dengan on-time kita, dan jadi beli 50 truk atau tidak?
 
 | Pilihan | Skor |
 |---|---|
 | A. "On-time turun ke 86% karena kurang armada; kita beli 50 truk." | MI+0 ▼15 |
 | **B. "Sebagian penurunan adalah kesalahan pencatatan zona waktu yang sudah dikoreksi (riilnya 89%); sisanya dari berkurangnya penerbangan kargo ke Indonesia Timur. Untuk Harbolnas kita sewa armada dan tenaga sortir harian, bukan beli 50 truk, plus opsi Ekspres Udara."** | **MI+3 ▲15** |
 | C. "Kami sedang menyelidikinya." | MI+1 ▼5 |
-| *(lewat 2 menit)* | MI+0 ▼15 |
 
 ### Menit 29 · Email · Ibu Maya · penutup
 Isi ditentukan oleh akhir cerita.
@@ -170,6 +167,7 @@ Isi ditentukan oleh akhir cerita.
 
 ## Perubahan dari draf
 
-- 13 → 10 keputusan. Dibuang: standar waktu UTC (digabung ke balasan Andre), 20 unggahan viral (bias "suara keras"; tema serupa ada di survei SDM), "butuh 50 truk?" dan rencana tertulis (keduanya digabung ke email mendesak). Tokoh Intan (CX) dihapus.
+- 13 → 10 keputusan. Dibuang: standar waktu UTC (digabung ke balasan Andre), 20 unggahan viral (bias "suara keras"; tema serupa ada di survei SDM), "butuh 50 truk?" dan rencana tertulis (keduanya digabung ke email penting). Tokoh Intan (CX) dihapus.
 - Peta dipecah: pilih jenis (RD) lalu perbaiki warnanya (KV). Jayapura 4 paket menjadi soal tampilan jumlah data (KV + ID).
-- Batas email mendesak 3 → 2 menit.
+-
+- Tanpa batas waktu per pesan, sesuai video referensi: email mendesak menjadi email PENTING biasa.

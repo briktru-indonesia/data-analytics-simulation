@@ -21,7 +21,6 @@ Pemain berperan sebagai **Analis Data** di Divisi Digital Banking.
 | **Pak Arif Nugroho** | VP Digital Banking (atasan) | Sibuk, butuh jawaban ya/tidak |
 | **Bayu Pratama** | Analis Senior | Membantu, tahu sejarah dasbor |
 | **Melati Kusuma** | Product Manager aplikasi | Bersemangat, terburu-buru |
-| **Ibu Lina Hartono** | Kepala Kepatuhan & Risiko | Formal, tegas soal data nasabah |
 | **Rizky Ramadhan** | Lead Customer Service | Ramah, membawa suara nasabah |
 
 ## Data lampiran
@@ -30,10 +29,11 @@ Pemain berperan sebagai **Analis Data** di Divisi Digital Banking.
 |---|---|---|
 | `mau_24bulan` (tabel) | MAU bulanan 2 tahun, dua kolom definisi (login & transaksi) | Dasbor memakai kolom berbeda sebelum dan sesudah Mei |
 | `ab_transfer_cepat` (tabel) | Uji A/B fitur "Transfer Cepat" | Hanya **50 pengguna per varian**; selisih konversi = 1 orang |
+| `pengguna_transfer_cepat` (tabel) | Saldo rata-rata pengguna vs bukan pengguna fitur, sebelum & sesudah rilis | Fitur hanya untuk nasabah lama; saldonya sudah besar sejak awal |
 | `keluhan_mei` (grafik pie) | 14 kategori keluhan CS | Terlalu banyak irisan |
 | `onboarding_mei` (tabel) | Unduh 100.000 → Registrasi 72.000 → Verifikasi e-KYC 43.000 → Transaksi pertama 38.000 | Kehilangan terbesar di langkah e-KYC (**40%**) |
 
-Notasi: `ID+3 ▲10` = Interpretasi Data +3 poin, Kepercayaan Pimpinan naik 10. **Tebal** = pilihan terbaik. *Chat langsung* harus dijawab dalam **1 menit**.
+Notasi: `ID+3 ▲10` = Interpretasi Data +3 poin, Kepercayaan Pimpinan naik 10. **Tebal** = pilihan terbaik. *Chat langsung* muncul di tengah layar ("Balas Sekarang"); tidak ada batas waktu, tapi skor live dan waktu jawaban terakhir (penentu seri) tetap berjalan.
 
 ---
 
@@ -56,7 +56,6 @@ Notasi: `ID+3 ▲10` = Interpretasi Data +3 poin, Kepercayaan Pimpinan naik 10. 
 | A. "Tidak masalah, tren tetap tren." | ID+0 ▼5 | "Hmm, bukan begitu…" |
 | **B. "Wah, berarti April dan Mei tidak bisa dibandingkan. Ada data Mei dengan definisi lama?"** | **ID+3 ▲10** | "Ada! Dengan definisi login, Mei 1,9 juta, jadi turunnya 5%, bukan 20%. Saya kirim file 24 bulan." 📎 `mau_24bulan` |
 | C. "Kalau begitu angka Mei salah, saya abaikan." | ID+1 | "Angkanya benar, definisinya yang beda. Ini file dua definisi." 📎 `mau_24bulan` |
-| *(lewat 1 menit)* | ID+0 ▼5 | "Sibuk ya? Saya taruh filenya di sini." 📎 `mau_24bulan` |
 
 ### K3 · Menit 05 · Email · Pak Arif: "Wajar atau tidak?" · **RD** · *Pilih grafik*
 > Turun 5% pun tetap turun. Tunjukkan ke saya apakah ini wajar. Satu grafik saja.
@@ -78,15 +77,16 @@ Lampiran: 50 pengguna per varian. B = 6 konversi, A = 5 konversi.
 | **B. "Selisihnya hanya 1 orang dari 50. Itu belum bisa dibedakan dari kebetulan. Lanjutkan uji sampai ribuan pengguna per varian sebelum memutuskan."** | **ID+3 ▲10** | "Duh, iya ya. Saya perpanjang ujinya." |
 | C. "Uji A/B tidak berguna, kita pakai intuisi saja." | ID+0 ▼5 | "…" |
 
-### K5 · Menit 11 · Chat langsung · Melati: permintaan data nasabah · **ID**
-> Melati: Satu lagi, vendor survei butuh daftar 500 nasabah yang berhenti pakai aplikasi: nama, no HP, dan saldo. Kirim ke WA vendornya ya, biar cepat.
+### K5 · Menit 11 · Chat langsung · Melati: "Transfer Cepat bikin nasabah rajin menabung" · **ID**
+> Melati: Satu lagi! Nasabah yang memakai Transfer Cepat saldonya rata-rata **2× lebih besar** dari yang tidak memakai. Jadi fitur ini bikin nasabah menabung lebih banyak. Boleh saya tulis begitu di laporan ke Direksi? 📎 `pengguna_transfer_cepat`
 
-| Pilihan | Skor | Balasan |
+Isi lampiran: fitur hanya muncul untuk nasabah yang sudah **lebih dari 6 bulan** memakai aplikasi; saldo pengguna fitur sudah 2× lebih besar **sebelum** fitur dirilis.
+
+| Pilihan | Skor | Balasan Melati |
 |---|---|---|
-| A. Kirim saja, vendor sudah kontrak | ID+0 ▼15 | Ibu Lina (email, menit 13): "Saya menerima laporan data nasabah dikirim lewat WhatsApp. Ini pelanggaran serius." |
-| **B. "Tidak lewat WA ya. Saya ajukan ke Ibu Lina (Kepatuhan) dulu. Vendor cukup dapat ID survei dan no HP lewat jalur resmi; saldo tidak perlu."** | **ID+3 ▲10** | Ibu Lina (email, menit 13): "Terima kasih sudah melibatkan kami. Saya setujui versi tanpa saldo melalui SFTP resmi." |
-| C. Kirim lewat email pribadi, lebih aman dari WA | ID+0 ▼10 | Ibu Lina: "Email pribadi juga bukan jalur resmi." |
-| *(lewat 1 menit)* | ID+0 ▼5 | Melati: "Ya sudah, saya minta tim lain saja." |
+| A. "Boleh, angkanya jelas." | ID+0 ▼10 | "Siap!" *(Bayu kemudian: "Direksi bisa salah ambil kesimpulan.")* |
+| **B. "Jangan dulu. Fitur ini hanya muncul untuk nasabah lama, dan saldo mereka sudah 2× lebih besar sebelum fiturnya ada. Bisa jadi nasabah bersaldo besar yang lebih sering memakai fitur, bukan sebaliknya. Tulis saja 'pengguna fitur cenderung bersaldo lebih besar'."** | **ID+3 ▲10** | "Hmm, iya juga. Saya ubah kalimatnya." |
+| C. "Data saldo itu rahasia, jangan dipakai." | ID+1 | "Ini data agregat kok, bukan per nasabah." |
 
 ### K6 · Menit 14 · Email · Rizky (CS): grafik keluhan · **KV** · *Perbaiki grafik ini*
 > Keluhan Mei naik 35%. Saya sudah buat grafik untuk rapat, tapi kok rasanya susah dibaca ya? 📎 `keluhan_mei` (pie 14 irisan, warna acak, legenda di samping)
@@ -114,17 +114,15 @@ Lampiran: 50 pengguna per varian. B = 6 konversi, A = 5 konversi.
 | A. "Iya, judulnya sudah pas." | KV+0 ▼5 | "Oke…" |
 | **B. "Ganti judulnya: 'Gagal verifikasi naik dari 5% ke 8% (+3 poin persen, 60% lebih banyak nasabah gagal)'. Itu besar."** | **KV+3 ID+1 ▲5** | "Wah, pantas antrean CS saya penuh." |
 | C. "Tulis saja 'naik 8%'." | KV+0 ▼5 | "Hah? Bukannya jadi 8%?" |
-| *(lewat 1 menit)* | KV+0 | "Ya sudah, saya kirim apa adanya." |
 
-### K9 · Menit 23 · Email MENDESAK · Pak Arif: rapat dimajukan · **MI** · *Batas 2 menit*
-> Rapat dimajukan ke SEKARANG. Saya butuh satu kalimat dalam **2 menit**: rollback atau tidak?
+### K9 · Menit 23 · Email PENTING · Pak Arif: rapat dimajukan · **MI**
+> Rapat dimajukan ke SEKARANG. Saya butuh satu kalimat: rollback atau tidak?
 
 | Pilihan | Skor |
 |---|---|
 | A. "Rollback, Pak. MAU turun 20%." | MI+0 ▼15 |
 | **B. "Jangan rollback, Pak. Penurunan sebenarnya ±5% dan mirip pola pasca-Lebaran tahun lalu. Masalah nyata v5.0 ada di modul kamera e-KYC (gagal verifikasi naik 5%→8%); perbaiki modul itu saja."** | **MI+3 ▲15** |
 | C. "Belum bisa disimpulkan, Pak, perlu waktu seminggu lagi." | MI+1 ▼5 |
-| *(lewat 2 menit)* | MI+0 ▼15 · Arif: "Saya putuskan tanpa analisismu." |
 
 ### K10 · Menit 26 · Email · Pak Arif: ringkasan untuk Direksi · **MI** · *Urutkan*
 > Direksi minta ringkasan tertulis. Urutkan poin-poin berikut dari yang paling penting.
@@ -160,11 +158,12 @@ Isi ditentukan oleh akhir cerita.
 2. **Musiman:** selalu bandingkan dengan periode yang sama tahun lalu (Lebaran, akhir tahun, gajian).
 3. **Ukuran sampel:** selisih 1 orang dari 50 bukan bukti.
 4. **Poin persentase vs persen:** 5% → 8% = naik 3 poin = naik 60%. Tulis keduanya di judul.
-5. **Privasi data nasabah:** jalur resmi, data seminimal mungkin, libatkan Kepatuhan (UU PDP).
+5. **Arah sebab-akibat:** pengguna fitur bersaldo besar belum tentu karena fiturnya; bisa jadi nasabah bersaldo besar yang memakai fitur. Cek kondisi sebelum fitur ada.
 6. **Pie dengan banyak irisan** sulit dibaca; batang diurutkan lebih cepat dipahami. Untuk langkah berurutan (funnel), tunjukkan di mana yang hilang.
 
 ## Perubahan dari draf
 
 - 12 → 10 keputusan. Dibuang: hitung ulang 5% (angkanya kini disebut Bayu) dan usulan perbaikan dasbor (digabung ke poin 3 ringkasan).
+- Permintaan data nasabah lewat WA (privasi) diganti soal arah sebab-akibat, karena privasi bukan bagian dari 4 kompetensi yang diukur. Tokoh Ibu Lina dihapus.
 - Grafik keluhan menjadi "perbaiki grafik ini" (KV). Funnel menjadi "pilih grafik" (RD). Poin persen menjadi soal judul slide (KV + ID).
-- Batas email mendesak 3 → 2 menit, menyesuaikan durasi 30 menit.
+- Tanpa batas waktu per pesan, sesuai video referensi: email mendesak menjadi email PENTING biasa.

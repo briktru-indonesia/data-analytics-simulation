@@ -1,6 +1,6 @@
 # Briktru Play!: Data Analytics Simulation: Ikhtisar Storyboard
 
-> **Status:** REVISI M0, menunggu tinjauan pemilik produk. Sudah disesuaikan dengan desain yang disetujui (`docs/superpowers/specs/2026-12-03-briktru-play-data-analytics-design.md`): 4 kompetensi, 30 menit, 10 keputusan per skenario.
+> **Status:** REVISI M0 kedua, sudah memuat keputusan pemilik produk (4 Desember 2026), menunggu persetujuan akhir. Sudah disesuaikan dengan desain yang disetujui (`docs/superpowers/specs/2026-12-03-briktru-play-data-analytics-design.md`): 4 kompetensi, 30 menit, 10 keputusan per skenario.
 > Nama perusahaan, tokoh, dan data di semua storyboard adalah **fiktif dan orisinal** buatan Briktru. Kemiripan dengan perusahaan atau orang nyata tidak disengaja.
 
 ## 1. Konsep singkat
@@ -24,7 +24,7 @@ Setiap keputusan memengaruhi **skor kompetensi** dan **Kepercayaan Pimpinan**. D
 |---|---|---|
 | **RD** | Representasi Data | Memilih jenis grafik yang sesuai pertanyaan: tren → garis, perbandingan → batang diurutkan, distribusi → histogram, langkah berurutan → funnel, wilayah → peta |
 | **KV** | Kejelasan Visual | Membuat grafik mudah dibaca dan jujur: sumbu tidak terpotong, tanpa 3D, warna bermakna, label langsung, judul berisi kesimpulan, menampilkan jumlah data |
-| **ID** | Interpretasi Data | Membaca data dengan benar: data hilang/duplikat, outlier, definisi metrik, rata-rata vs median, bias seleksi, ukuran sampel, paradoks Simpson, musiman, privasi data |
+| **ID** | Interpretasi Data | Membaca data dengan benar: data hilang/duplikat, outlier, definisi metrik, rata-rata vs median, bias seleksi, ukuran sampel, paradoks Simpson, musiman, arah sebab-akibat |
 | **MI** | Membangun Insight | Merumuskan pertanyaan yang tepat di awal, mengusulkan uji kecil, merangkum untuk pimpinan, dan memberi rekomendasi yang bisa dijalankan |
 
 ## 4. Jenis interaksi
@@ -38,7 +38,10 @@ Setiap keputusan memengaruhi **skor kompetensi** dan **Kepercayaan Pimpinan**. D
 | **Tandai data** | Mengetuk baris yang bermasalah di tabel lampiran (tepat / sebagian / salah) |
 | **Urutkan** | Mengurutkan poin ringkasan (tepat / dua teratas tepat / salah) |
 
-**Batas waktu:** chat langsung harus dijawab dalam **1 menit**; email MENDESAK dalam **2 menit**. Bila lewat, poin 0 dan Kepercayaan turun; tokoh membalas sesuai.
+**Waktu (mengikuti video referensi):** tidak ada batas waktu per pesan. Satu-satunya batas adalah timer permainan 30 menit; pesan yang belum dijawab saat waktu habis bernilai 0.
+- **Email** masuk ke kotak masuk; yang belum dibalas diberi tanda *menunggu*. Email PENTING hanya ditandai di daftar, tanpa hitung mundur.
+- **Chat langsung** muncul di tengah layar ("Percakapan Baru · Balas Sekarang"). Selama percakapan, tablet menampilkan lama percakapan yang berjalan naik, bukan hitung mundur.
+- Tekanan waktu datang dari timer 30 menit, pesan yang terus berdatangan, dan papan peringkat (waktu jawaban terakhir menjadi penentu seri).
 
 ## 5. Skor
 
@@ -56,7 +59,7 @@ Notasi: `ID+3 ▲10` = Interpretasi Data +3 poin, Kepercayaan naik 10.
 | # | File | Industri | Perusahaan fiktif | Masalah | Tingkat | Jebakan utama |
 |---|---|---|---|---|---|---|
 | 1 | `01_Ritel_Sentosa_Mart.md` | Ritel / FMCG | Sentosa Mart (120 gerai) | Penjualan Q3 "turun 8%", CEO ingin menutup gerai | ★☆☆ Dasar | Data hilang & duplikat, bias seleksi promo, sumbu terpotong |
-| 2 | `02_Perbankan_Bank_Arunika.md` | Perbankan digital | Bank Arunika | Pengguna aktif "turun 20%" setelah update aplikasi | ★★☆ Menengah | Definisi metrik berubah, musiman Lebaran, sampel kecil, poin persen, privasi nasabah |
+| 2 | `02_Perbankan_Bank_Arunika.md` | Perbankan digital | Bank Arunika | Pengguna aktif "turun 20%" setelah update aplikasi | ★★☆ Menengah | Definisi metrik berubah, musiman Lebaran, sampel kecil, arah sebab-akibat, poin persen |
 | 3 | `03_Manufaktur_Kencana_Kemasindo.md` | Manufaktur | PT Kencana Kemasindo | Cacat produk naik, klien besar mengancam pindah | ★★☆ Menengah | Paradoks Simpson, outlier sensor, Pareto, variasi wajar vs penyebab khusus |
 | 4 | `04_Logistik_Nusa_Antar.md` | Logistik / e-commerce | Nusa Antar Logistik | Ketepatan kirim turun jelang Harbolnas | ★★★ Lanjut | Rata-rata menyembunyikan ekor, zona waktu WIB/WITA/WIT, prakiraan musiman, persen dari data sedikit |
 | 5 | `05_SDM_Surya_Daya_Energi.md` | SDM (HR Analytics) | PT Surya Daya Energi | Engineer muda banyak resign | ★★★ Lanjut | Bias responden survei, rata-rata gaji terdistorsi, analisis kohort |
@@ -67,7 +70,7 @@ Jumlah keputusan per kompetensi utama, dan poin maksimum (termasuk bonus).
 
 | Storyboard | RD | KV | ID | MI | Poin maks. |
 |---|---|---|---|---|---|
-| 1 Ritel | 2 (6) | 2 (6) | 4 (12) | 2 (7) | 31 |
+| 1 Ritel | 2 (6) | 2 (6) | 3 (10) | 3 (10) | 32 |
 | 2 Perbankan | 2 (6) | 2 (6) | 3 (10) | 3 (9) | 31 |
 | 3 Manufaktur | 2 (6) | 2 (6) | 3 (9) | 3 (9) | 30 |
 | 4 Logistik | 2 (6) | 2 (6) | 3 (10) | 3 (10) | 32 |
@@ -85,8 +88,8 @@ Setiap skenario: 10 keputusan antara menit 0 dan 26, email penutup di menit 29, 
 6. **Bahan debrief trainer**.
 7. **Perubahan dari draf**: apa yang dibuang atau dipecah.
 
-## 8. Pertanyaan untuk pemilik produk
+## 8. Keputusan pemilik produk (4 Desember 2026)
 
-1. **Tema yang dibuang.** Untuk mencapai 10 keputusan, beberapa tema dibuang (dicatat di bagian "Perubahan dari draf" tiap file). Yang paling layak dipertimbangkan kembali: *anonimitas tim kecil* dan *daftar nama "berisiko resign"* di SDM, karena relevan untuk klien HR. Bila ingin, salah satunya bisa menggantikan soal slide gaji (KV) di SDM, tapi KV lalu harus diambil dari pesan lain.
-2. **Ritel lebih berat ke ID** (4 keputusan) karena skenario dasar fokus pada membaca data. Bila ingin seimbang, pesan promo bisa diubah menjadi MI.
-3. **Batas waktu** chat 1 menit dan email mendesak 2 menit. Sudah pas untuk kelas Anda?
+1. **Isi disesuaikan dengan relevansi untuk sesi training.** Yang diukur hanya 4 kompetensi analitik, jadi soal privasi (data nasabah lewat WA, anonimitas tim kecil, daftar nama "berisiko resign") tidak dijadikan keputusan bernilai. Di Perbankan, soal privasi diganti soal arah sebab-akibat. Etika data karyawan tetap ada sebagai bahan debrief opsional di SDM.
+2. **Ritel diseimbangkan** dengan kriteria yang sama: soal promo kini Membangun Insight (mengusulkan uji terkontrol). Kelima skenario kini RD 2 · KV 2 · ID 3 · MI 3.
+3. **Waktu mengikuti video referensi:** tanpa batas per pesan (lihat bagian 4).

@@ -23,6 +23,8 @@ Game ini adalah anggota kedua keluarga produk **Briktru Play!**, setelah Team Tr
 | Tema | Data Analytics, untuk klien korporat | Pemilik |
 | Kompetensi | 4, mengikuti video: **Representasi Data, Kejelasan Visual, Interpretasi Data, Membangun Insight** | Pemilik |
 | Durasi | **30 menit** | Pemilik |
+| Batas waktu per pesan | **Tidak ada**, mengikuti video referensi; hanya timer 30 menit (4 Des) | Pemilik |
+| Isi skenario | Hanya yang relevan dengan 4 kompetensi; soal privasi tidak dinilai; keempat kompetensi seimbang (RD 2 · KV 2 · ID 3 · MI 3) (4 Des) | Pemilik |
 | Bahasa | Bahasa Indonesia dulu; format siap untuk bahasa kedua | Pemilik |
 | Laporan per peserta | **Boleh diberikan ke klien** (HR klien) | Pemilik |
 | Skenario | 5 storyboard (Ritel, Perbankan, Manufaktur, Logistik, SDM), direvisi ke 4 kompetensi & 30 menit | Pemilik (draf disetujui untuk dilanjutkan) |
@@ -129,7 +131,7 @@ Deterministik: data yang sama selalu memberi hasil yang sama. Dipakai untuk memu
 - **Semua perubahan state lewat `act()`** dan dicatat ke `actions.jsonl` sebelum hasilnya dikirim. Server restart = putar ulang log.
 - **Kunci jawaban hanya di server.** Tablet menerima isi pesan dan teks pilihan saja. Poin dan balasan tokoh dikirim **setelah** peserta menjawab.
 - Satu jawaban per keputusan, tidak bisa diubah.
-- **Peserta terlambat** [Claude]: bergabung dengan sisa waktu kelas; pesan yang sudah lewat langsung muncul di kotak masuk. Chat langsung yang sudah lewat menjadi pesan biasa tanpa batas 60 detik.
+- **Peserta terlambat** [Claude]: bergabung dengan sisa waktu kelas; pesan yang sudah lewat langsung muncul di kotak masuk.
 - **Tablet mati/terputus:** membuka ulang tombol Kiosk memulihkan peserta ke keadaannya (dikenali dari `{TABLET}`). Timer tetap berjalan di server.
 - `{GRUP}` **boleh kosong** (beda dengan Team Trading). Jika terisi, dipakai untuk rata-rata grup di proyektor.
 - Mode `trainer` → konsol GM (PIN admin Kiosk, sama dengan Team Trading).
@@ -155,7 +157,7 @@ Rute: `/` tablet peserta, `/gm` konsol GM, `/proyektor` proyektor.
 - **Layar pembukaan:** cerita perusahaan, peran pemain, bagan tokoh, cara bermain (sebelum MAIN dimulai).
 - **Kepala** selalu tampil: timer, bintang, Kepercayaan Pimpinan, skor. Setelah menjawab muncul tanda `+3` dan perubahan kepercayaan.
 - **Pembaca pesan:** isi pesan, lampiran (tabel interaktif, grafik), lalu area interaksi.
-- **Interaksi:** pilih balasan, pilih grafik, isi angka, tandai data (ketuk baris), urutkan, chat langsung (muncul di tengah layar, 60 detik).
+- **Interaksi:** pilih balasan, pilih grafik, isi angka, tandai data (ketuk baris), urutkan, chat langsung (muncul di tengah layar, "Balas Sekarang"; lama percakapan berjalan naik). Tanpa batas waktu per pesan, mengikuti video referensi; batasnya hanya timer 30 menit.
 - **Email mendesak:** hitung mundur di daftar dan di pesan.
 - **Grafik digambar dari data** (SVG buatan sendiri), bukan file gambar. Skenario cukup menulis datanya.
 - **Layar akhir:** email penutup sesuai akhir cerita, lalu laporan 4 kompetensi.

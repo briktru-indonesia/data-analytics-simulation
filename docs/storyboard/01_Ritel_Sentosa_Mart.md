@@ -1,7 +1,7 @@
 # Storyboard 1: Sentosa Mart, "Benarkah Kita Harus Menutup Gerai?"
 
 **Industri:** Ritel / FMCG · **Tingkat:** ★☆☆ Dasar · **Durasi:** 30 menit · **Keputusan:** 10
-**Kompetensi (keputusan utama):** RD 2 · KV 2 · ID 4 · MI 2
+**Kompetensi (keputusan utama):** RD 2 · KV 2 · ID 3 · MI 3
 
 ## Ringkasan
 
@@ -33,7 +33,7 @@ Pemain berperan sebagai **Analis Data** yang baru 2 minggu bergabung di Divisi K
 
 Angka kunci: Q2 = **Rp49,2 M**. Q3 di dasbor = **Rp45,3 M** (−7,9%). Q3 setelah data September dilengkapi (+Rp1,9 M) dan duplikat dibuang (−Rp0,1 M) = **Rp47,1 M** (**−4,3%**). Penurunan riil Rp2,1 M: **Rp1,4 M (67%)** dari 6 gerai flyover, Rp0,7 M dari 114 gerai lain.
 
-Notasi: `ID+3 ▲10` = Interpretasi Data +3 poin, Kepercayaan Pimpinan naik 10. **Tebal** = pilihan terbaik. *Chat langsung* harus dijawab dalam **1 menit**.
+Notasi: `ID+3 ▲10` = Interpretasi Data +3 poin, Kepercayaan Pimpinan naik 10. **Tebal** = pilihan terbaik. *Chat langsung* muncul di tengah layar ("Balas Sekarang"); tidak ada batas waktu, tapi skor live dan waktu jawaban terakhir (penentu seri) tetap berjalan.
 
 ---
 
@@ -65,7 +65,7 @@ Jawaban **4,3** (toleransi ±0,2).
 | Hasil | Skor | Balasan Dimas |
 |---|---|---|
 | **Benar** | **ID+3 ▲5** | "Mantap. Jadi bukan 8%, tapi sekitar 4%. Masih turun, tapi ceritanya beda." |
-| Salah / lewat 1 menit | ID+0 | "(45,3 + 1,9 − 0,1) = 47,1. Bandingkan dengan 49,2: turun 4,3%." |
+| Salah | ID+0 | "(45,3 + 1,9 − 0,1) = 47,1. Bandingkan dengan 49,2: turun 4,3%." |
 
 ### K4 · Menit 08 · Email · Pak Hendra (Jabar): "Ini gara-gara kompetitor" · **ID**
 > Saya yakin Jabar turun karena minimarket kompetitor buka di banyak titik. Usul saya: diskon 20% se-Jawa Barat. 📎 `ringkasan_wilayah`
@@ -76,17 +76,16 @@ Jawaban **4,3** (toleransi ±0,2).
 | **B. "Pak, 67% penurunan riil berasal dari 6 gerai di koridor flyover; gerai Jabar lain stabil. Apakah kompetitor juga buka di sana, atau aksesnya yang terganggu?"** | **ID+3 MI+1 ▲10** | "Hmm... benar, jalan di depan 6 gerai itu ditutup sejak Agustus. Saya kira pengaruhnya tidak sebesar itu. Mungkin kita pasang spanduk arah dan layanan antar sementara." |
 | C. "Data kita tidak mencatat kompetitor, jadi saya tidak bisa menilai, Pak." | ID+1 | "Ya sudah." |
 
-### K5 · Menit 11 · Chat langsung · Ayu (Marketing) · **ID**
+### K5 · Menit 11 · Chat langsung · Ayu (Marketing) · **MI**
 > Ayu: Promo B2G1 sukses besar! 🎉 Gerai yang ikut promo penjualannya 15% lebih tinggi dari gerai lain. Bantu bilang ke Bu Ratna supaya promo diperluas ke semua gerai ya? 📎 `promo_b2g1`
 
 Isi lampiran: gerai promo Rp152 jt/bulan vs lainnya Rp132 jt. **Sebelum promo**, gerai promo sudah Rp148 jt vs Rp133 jt.
 
 | Pilihan | Skor | Balasan Ayu |
 |---|---|---|
-| A. "Keren! Saya rekomendasikan diperluas." | ID+0 ▼5 | "Yeay!" *(Gunawan kemudian mempertanyakan biaya promo)* |
-| **B. "Gerai promo memang sudah 11% lebih ramai sebelum promo. Kenaikan riilnya sekitar 3–4%. Bagaimana kalau diuji dulu di 20 gerai acak vs 20 gerai pembanding?"** | **ID+3 ▲10** | "Oh... iya, gerainya dipilih yang ramai. Oke, uji dulu masuk akal." |
-| C. "Promonya tidak berhasil." | ID+0 | "Kok begitu? Penjualannya naik kok!" |
-| *(lewat 1 menit)* | ID+0 ▼5 | "Ya sudah, saya langsung kirim ke Bu Ratna saja." |
+| A. "Keren! Saya rekomendasikan diperluas ke semua gerai." | MI+0 ▼5 | "Yeay!" *(Gunawan kemudian mempertanyakan biaya promo)* |
+| **B. "Gerai promo memang sudah 11% lebih ramai sebelum promo, jadi kenaikan riilnya sekitar 3–4%. Usul saya: uji dulu di 20 gerai acak vs 20 gerai pembanding selama sebulan, lalu putuskan."** | **MI+3 ID+1 ▲10** | "Oh... iya, gerainya dipilih yang ramai. Oke, uji dulu masuk akal." |
+| C. "Hentikan promonya, tidak berhasil." | MI+0 | "Kok begitu? Penjualannya naik kok!" |
 
 ### K6 · Menit 14 · Email · Ibu Ratna: grafik untuk rapat · **RD** · *Pilih grafik*
 > Tolong siapkan satu grafik: tren penjualan **mingguan** (13 minggu Q3) untuk **4 wilayah**, untuk slide direksi.
@@ -118,7 +117,6 @@ Draf grafik memakai sumbu Y yang dimulai dari Rp45 M.
 | A. "Ya Pak, turunnya signifikan." | KV+0 ▼10 | "Angka saya bilang 4%. Grafik kamu menyesatkan." |
 | **B. "Tidak Pak, sumbunya terpotong mulai Rp45 M. Turunnya 4,3%. Saya perbaiki: sumbu mulai dari 0 dan beri label angka."** | **KV+3 ▲10** | "Bagus. Direksi sering salah baca karena itu." |
 | C. "Itu pengaturan otomatis Excel, Pak." | KV+0 ▼5 | "Excel bukan alasan." |
-| *(lewat 1 menit)* | KV+0 ▼5 | "Saya anggap kamu belum cek grafikmu sendiri." |
 
 ### K9 · Menit 22 · Email · Pak Gunawan: "Dari 49,2 ke 47,1, siapa penyumbangnya?" · **RD** · *Pilih grafik*
 > Saya mau satu grafik yang menunjukkan dari mana saja penurunan Rp2,1 M itu berasal.
@@ -162,6 +160,8 @@ Isi ditentukan oleh akhir cerita. Tidak ada keputusan.
 
 ## Perubahan dari draf
 
-- 12 → 10 keputusan. Dibuang: pesan "tambah karyawan" (korelasi ≠ sebab; sudah ada di skenario lain) dan "seberapa yakin" (digabung ke rangkuman). Email koreksi angka digabung ke poin (1) rangkuman.
+- 12 → 10 keputusan. Dibuang: pesan "tambah karyawan" (korelasi ≠ sebab; diwakili di Perbankan) dan "seberapa yakin" (digabung ke rangkuman). Email koreksi angka digabung ke poin (1) rangkuman.
 - Pesan grafik dipecah: pilih jenis grafik (RD) lalu perbaiki tampilannya (KV). Ditambah grafik "penyumbang penurunan" (RD).
+- Pesan promo kini dinilai sebagai Membangun Insight (mengusulkan uji terkontrol), supaya keempat kompetensi seimbang di laporan peserta.
+- Tanpa batas waktu per pesan, sesuai video referensi.
 - Tandai data kini dinilai dari baris yang ditandai saja (tepat / sebagian / salah), sesuai mesin.
