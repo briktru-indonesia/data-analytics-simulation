@@ -26,11 +26,39 @@ export interface Hasil {
   susulan?: string[];
 }
 
+export type TipeGrafik = 'garis' | 'batang' | 'batangH' | 'pie' | 'sebar' | 'histogram' | 'pareto' | 'peta' | 'kartu' | 'tabel';
+/** Tipe yang sudah bisa digambar tablet. */
+export const TIPE_DIGAMBAR: readonly TipeGrafik[] = ['garis', 'batang', 'batangH', 'pie', 'kartu', 'tabel'];
+
+/** garis, batang, batangH */
+export interface DataSeri { label: string[]; seri: { nama: string; nilai: number[] }[] }
+/** pie */
+export interface DataPie { label: string[]; nilai: number[] }
+/** kartu */
+export interface DataKartu { nilai: string; keterangan?: string }
+/** tabel */
+export interface DataTabel { kolom: string[]; baris: (string | number)[][] }
+
+export interface OpsiGrafik {
+  /** Nilai awal sumbu Y (untuk menunjukkan sumbu terpotong). */
+  sumbuMulai?: number;
+  /** Batang bertumpuk. */
+  tumpuk?: boolean;
+  /** Nama seri yang diberi warna tegas; seri lain abu-abu. */
+  sorot?: string;
+  /** Label seri di ujung garis, tanpa legenda. */
+  labelUjung?: boolean;
+  /** Label angka di setiap titik/batang. */
+  labelNilai?: boolean;
+  /** Satuan, mis. "Rp M". */
+  satuan?: string;
+}
+
 export interface SpekGrafik {
-  tipe: 'garis' | 'batang' | 'batangH' | 'pie' | 'sebar' | 'histogram' | 'pareto' | 'peta' | 'kartu' | 'tabel';
+  tipe: TipeGrafik;
   judul?: Teks;
-  data: unknown;
-  opsi?: Record<string, unknown>;
+  data: DataSeri | DataPie | DataKartu | DataTabel | unknown;
+  opsi?: OpsiGrafik;
 }
 
 export interface Pilihan {
@@ -69,6 +97,8 @@ export interface Pesan {
   judul: Teks;
   isi: Teks;
   lampiran?: string[];
+  /** Ditandai PENTING di kotak masuk (tanpa hitung mundur). */
+  penting?: boolean;
   interaksi?: Interaksi;
   /** Batas menjawab (menit sejak pesan muncul). */
   batasMenit?: number;

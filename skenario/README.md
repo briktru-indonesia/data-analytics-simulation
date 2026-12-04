@@ -49,8 +49,7 @@ debrief:
   dari: ratna
   judul: Selamat datang
   isi: Apa yang harus kita jawab dulu?
-  batasMenit: 3         # opsional
-  lewatBatas: { poin: {}, kepercayaan: -15, balasan: Saya putuskan tanpa analisismu. }
+  penting: true         # opsional: ditandai PENTING di kotak masuk (tanpa hitung mundur)
   interaksi:
     jenis: pilih
     pilihan:
@@ -93,8 +92,45 @@ debrief:
       - { id: c, teks: Satu definisi MAU }
     urutanBenar: [b, a, c]
     hasilTepat: { poin: { MI: 3 }, kepercayaan: 10 }
-    hasilDuaTeratas: { poin: { MI: 2 }, kepercayaan: 0 }
+    hasilDuaTeratas: { poin: { MI: 1 }, kepercayaan: 0 }
     hasilSalah: { poin: { MI: 0 }, kepercayaan: -5 }
 ```
+
+**Batas waktu per pesan** (`batasMenit`, `lewatBatas`) didukung mesin tetapi tidak dipakai di skenario Briktru (keputusan pemilik, 4 Des 2026): satu-satunya batas adalah timer 30 menit.
+
+## Bentuk data grafik
+
+Grafik dipakai di pilihan (`grafik:` pada `jenis: grafik`, atau pratinjau di `jenis: pilih`) dan sebagai lampiran (`jenis: grafik`, isi di `spek:`). Tipe yang bisa digambar tablet: `garis`, `batang`, `batangH`, `pie`, `kartu`, `tabel`.
+
+```yaml
+# garis / batang / batangH: setiap seri berisi angka sebanyak label
+grafik:
+  tipe: garis
+  judul: Jawa Barat turun sejak minggu ke-7
+  data:
+    label: [M1, M2, M3]
+    seri:
+      - { nama: Jawa Barat, nilai: [4.1, 4.0, 3.6] }
+      - { nama: DKI Jakarta, nilai: [3.2, 3.3, 3.2] }
+  opsi: { sorot: Jawa Barat, labelUjung: true, satuan: Rp M }
+
+# pie: jumlah label = jumlah nilai, nilai >= 0
+grafik: { tipe: pie, data: { label: [Jabar, DKI], nilai: [60, 40] } }
+
+# kartu: satu angka besar
+grafik: { tipe: kartu, data: { nilai: "2,1 hari", keterangan: Rata-rata lama kirim } }
+
+# tabel kecil
+grafik: { tipe: tabel, data: { kolom: [Wilayah, Q2], baris: [[Jabar, 14.1], [DKI, 13.0]] } }
+
+# lampiran grafik
+lampiran:
+  draf_total:
+    nama: draf_grafik_total.png
+    jenis: grafik
+    spek: { tipe: batang, data: { label: [Q2, Q3], seri: [{ nama: Penjualan, nilai: [49.2, 47.1] }] }, opsi: { sumbuMulai: 45 } }
+```
+
+`opsi` (semua opsional): `sumbuMulai` (sumbu Y tidak mulai dari 0, untuk menunjukkan sumbu terpotong), `tumpuk` (batang bertumpuk), `sorot` (nama seri yang diberi warna tegas, lainnya abu-abu), `labelUjung` (nama seri di ujung garis, tanpa legenda), `labelNilai` (angka di setiap titik/batang), `satuan`.
 
 **Pesan bersyarat:** `syarat: { pesan: b9, pilihan: [B] }` → hanya muncul bila b9 dijawab B. Pesan bersyarat dan pesan susulan tidak menambah skor maksimum.

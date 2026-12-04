@@ -1,7 +1,7 @@
 // Pemeriksaan skenario. Mengembalikan daftar masalah (Bahasa Indonesia); kosong = lulus.
 
 import { idSusulan, keputusanUtama, semuaHasil, totalPoin } from './struktur.ts';
-import { KOMPETENSI, NAMA_KOMPETENSI, type Hitung, type Skenario } from './types.ts';
+import { KOMPETENSI, NAMA_KOMPETENSI, TIPE_DIGAMBAR, type Hitung, type Skenario, type SpekGrafik } from './types.ts';
 
 export function nilaiHitung(s: Skenario, h: Hitung): number | null {
   const l = s.lampiran[h.lampiran];
@@ -18,6 +18,43 @@ export function nilaiHitung(s: Skenario, h: Hitung): number | null {
   return a + b;
 }
 
+const angka = (v: unknown) => typeof v === 'number' && Number.isFinite(v);
+const daftarTeks = (v: unknown): v is string[] => Array.isArray(v) && v.every((x) => typeof x === 'string');
+
+/** Memeriksa bentuk data grafik sesuai tipenya. `di` = awalan pesan masalah. */
+export function cekGrafik(g: SpekGrafik, di: string): string[] {
+  const m: string[] = [];
+  const salah = (x: string) => m.push(`${di}: data grafik ${x}.`);
+  if (!TIPE_DIGAMBAR.includes(g.tipe)) {
+    m.push(`${di}: tipe grafik "${g.tipe}" belum bisa digambar (pakai ${TIPE_DIGAMBAR.join(', ')}).`);
+    return m;
+  }
+  const d = g.data as Record<string, unknown> | null;
+  if (!d || typeof d !== 'object' || Array.isArray(d)) {
+    salah(`"${g.tipe}" harus berupa objek`);
+    return m;
+  }
+  if (g.tipe === 'garis' || g.tipe === 'batang' || g.tipe === 'batangH') {
+    const seri = d.seri as { nama?: unknown; nilai?: unknown }[] | undefined;
+    if (!daftarTeks(d.label) || !Array.isArray(seri) || seri.length === 0) salah(`"${g.tipe}" butuh label (daftar teks) dan seri (minimal 1)`);
+    else
+      for (const x of seri)
+        if (typeof x?.nama !== 'string' || !Array.isArray(x.nilai) || x.nilai.length !== d.label.length || !x.nilai.every(angka))
+          salah(`seri "${String(x?.nama)}" harus berisi ${d.label.length} angka (sama dengan jumlah label)`);
+  } else if (g.tipe === 'pie') {
+    if (!daftarTeks(d.label) || !Array.isArray(d.nilai) || !d.nilai.every((v) => angka(v) && (v as number) >= 0)) salah('"pie" butuh label (daftar teks) dan nilai (angka ≥ 0)');
+    else if (d.label.length !== d.nilai.length) salah('"pie": jumlah label dan nilai harus sama');
+  } else if (g.tipe === 'kartu') {
+    if (typeof d.nilai !== 'string') salah('"kartu" butuh nilai berupa teks');
+  } else if (g.tipe === 'tabel') {
+    const baris = d.baris as unknown[][] | undefined;
+    const kolom = d.kolom;
+    if (!daftarTeks(kolom) || !Array.isArray(baris)) salah('"tabel" butuh kolom dan baris');
+    else if (baris.some((b) => !Array.isArray(b) || b.length !== kolom.length)) salah(`"tabel": setiap baris harus berisi ${kolom.length} sel`);
+  }
+  return m;
+}
+
 export function cekSkenario(s: Skenario): string[] {
   const m: string[] = [];
   const tokoh = new Set(s.tokoh.map((t) => t.id));
@@ -27,6 +64,7 @@ export function cekSkenario(s: Skenario): string[] {
     ids.add(p.id);
   }
   const sus = idSusulan(s);
+  for (const [id, l] of Object.entries(s.lampiran)) if (l.jenis === 'grafik') m.push(...cekGrafik(l.spek, `Lampiran ${id}`));
 
   for (const p of s.pesan) {
     const di = `Pesan ${p.id}`;
@@ -40,6 +78,7 @@ export function cekSkenario(s: Skenario): string[] {
     if (!i) continue;
     for (const h of semuaHasil(i)) for (const x of h.susulan ?? []) if (!ids.has(x)) m.push(`${di}: susulan "${x}" tidak ada.`);
     if (i.jenis === 'pilih' || i.jenis === 'grafik') {
+      for (const x of i.pilihan) if (x.grafik) m.push(...cekGrafik(x.grafik, `${di} pilihan ${x.id}`));
       const maks = Math.max(...i.pilihan.map((x) => totalPoin(x.hasil)));
       if (i.pilihan.filter((x) => totalPoin(x.hasil) === maks).length !== 1) m.push(`${di}: harus ada tepat satu pilihan terbaik.`);
     } else if (i.jenis === 'angka' && i.hitung) {

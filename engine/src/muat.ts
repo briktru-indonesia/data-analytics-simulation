@@ -77,7 +77,7 @@ function pecahBaris(l: string): string[] {
 }
 
 function lampiran(id: string, l: Mentah, csv: Record<string, string>): Lampiran {
-  if (l.jenis === 'grafik') return { id, nama: String(l.nama), jenis: 'grafik', spek: l.spek };
+  if (l.jenis === 'grafik') return { id, nama: String(l.nama), jenis: 'grafik', spek: { ...l.spek, ...(l.spek?.judul != null ? { judul: teks(l.spek.judul) } : {}) } };
   if (l.berkas) {
     const isi = csv[l.berkas];
     if (isi == null) throw rusak(`Berkas lampiran ${l.berkas} tidak ditemukan.`);
@@ -89,6 +89,7 @@ function lampiran(id: string, l: Mentah, csv: Record<string, string>): Lampiran 
 function pesan(p: Mentah): Pesan {
   const r: Pesan = { id: String(p.id), menit: Number(p.menit), kanal: p.kanal, dari: String(p.dari), judul: teks(p.judul), isi: teks(p.isi) };
   if (p.lampiran) r.lampiran = [...p.lampiran];
+  if (p.penting === true) r.penting = true;
   if (p.interaksi) r.interaksi = interaksi(p.interaksi);
   if (p.batasMenit != null) r.batasMenit = Number(p.batasMenit);
   if (p.syarat) r.syarat = { pesan: String(p.syarat.pesan), pilihan: [...p.syarat.pilihan] };

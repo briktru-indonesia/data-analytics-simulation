@@ -18,6 +18,7 @@ pesan:
     dari: bos
     judul: Mulai dari mana?
     isi: Apa yang harus kita jawab dulu?
+    penting: true
     interaksi:
       jenis: pilih
       pilihan:
@@ -49,9 +50,9 @@ pesan:
     interaksi:
       jenis: grafik
       pilihan:
-        - { id: A, teks: Garis, grafik: { tipe: garis, data: [1, 2, 3] }, hasil: { poin: { RD: 3 }, kepercayaan: 5 } }
-        - { id: B, teks: Pie, grafik: { tipe: pie, data: [1, 2, 3] }, hasil: { poin: { RD: 0 }, kepercayaan: -5 } }
-        - { id: C, teks: Batang, grafik: { tipe: batang, data: [1, 2, 3] }, hasil: { poin: { RD: 1 }, kepercayaan: 0 } }
+        - { id: A, teks: Garis, grafik: { tipe: garis, data: { label: [Jan, Feb, Mar], seri: [{ nama: Penjualan, nilai: [1, 2, 3] }] } }, hasil: { poin: { RD: 3 }, kepercayaan: 5 } }
+        - { id: B, teks: Pie, grafik: { tipe: pie, data: { label: [Jan, Feb, Mar], nilai: [1, 2, 3] } }, hasil: { poin: { RD: 0 }, kepercayaan: -5 } }
+        - { id: C, teks: Batang, grafik: { tipe: batang, data: { label: [Jan, Feb, Mar], seri: [{ nama: Penjualan, nilai: [1, 2, 3] }] } }, hasil: { poin: { RD: 1 }, kepercayaan: 0 } }
   - id: p4
     menit: 8
     kanal: email
@@ -137,8 +138,8 @@ pesan:
     interaksi:
       jenis: grafik
       pilihan:
-        - { id: A, teks: Batang horizontal urut, grafik: { tipe: batangH, data: [5, 3, 1] }, hasil: { poin: { RD: 3 }, kepercayaan: 5 } }
-        - { id: B, teks: Pie 14 irisan, grafik: { tipe: pie, data: [5, 3, 1] }, hasil: { poin: { RD: 0 }, kepercayaan: -5 } }
+        - { id: A, teks: Batang horizontal urut, grafik: { tipe: batangH, data: { label: [A, B, C], seri: [{ nama: Keluhan, nilai: [5, 3, 1] }] } }, hasil: { poin: { RD: 3 }, kepercayaan: 5 } }
+        - { id: B, teks: Pie 14 irisan, grafik: { tipe: pie, data: { label: [A, B, C], nilai: [5, 3, 1] } }, hasil: { poin: { RD: 0 }, kepercayaan: -5 } }
 akhir:
   hebat: { dari: bos, judul: Hebat, isi: Rapat berjalan baik. }
   cukup: { dari: bos, judul: Cukup, isi: Ada yang perlu dikoreksi. }

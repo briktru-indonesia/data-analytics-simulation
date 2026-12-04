@@ -36,3 +36,21 @@ test('cek: baris tandai di luar lampiran', () =>
 test('cek: urutanBenar bukan permutasi item', () =>
   satu(ubah((s) => { const i = pesan(s, 'p5').interaksi!; if (i.jenis === 'urutkan') i.urutanBenar = ['a', 'a', 'b', 'c']; }), 'p5'));
 test('cek: id pesan ganda', () => satu(ubah((s) => (pesan(s, 'p10').id = 'p7')), 'p7'));
+
+const grafikP3 = (s: Skenario) => {
+  const i = pesan(s, 'p3').interaksi!;
+  if (i.jenis !== 'grafik') throw new Error('fixture');
+  return i.pilihan[0];
+};
+test('cek: grafik pilihan dengan data tidak sesuai tipe ditolak', () => {
+  const m = ubah((s) => (grafikP3(s).grafik = { tipe: 'garis', data: [1, 2, 3] }));
+  satu(m, 'Pesan p3');
+  assert.ok(m[0].includes('data grafik'), m[0]);
+});
+test('cek: grafik lampiran diperiksa juga', () =>
+  satu(
+    ubah((s) => (s.lampiran.kue = { id: 'kue', nama: 'kue.png', jenis: 'grafik', spek: { tipe: 'pie', data: { label: ['a', 'b', 'c'], nilai: [1, 2] } } })),
+    'jumlah label dan nilai',
+  ));
+test('cek: tipe grafik yang belum bisa digambar ditolak', () =>
+  satu(ubah((s) => (grafikP3(s).grafik = { tipe: 'peta', data: { label: ['a'], seri: [] } })), 'belum bisa digambar'));

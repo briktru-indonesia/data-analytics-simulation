@@ -164,3 +164,10 @@ test('urutkan: urutan item yang tampil tidak membocorkan urutan benar, dan selal
   assert.deepEqual([...a].sort(), ['a', 'b', 'c', 'd']);
   assert.deepEqual(urutan(new Permainan(s)), a);
 });
+
+test('tanda penting diteruskan ke tampilan', () => {
+  const t = baru().tampilan(1800);
+  const p1 = t.pesan.find((p) => p.id === 'p1')!;
+  assert.equal(p1.penting, true);
+  assert.ok(t.pesan.filter((p) => p.id !== 'p1').every((p) => !('penting' in p)));
+});

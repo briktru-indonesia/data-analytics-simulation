@@ -33,6 +33,7 @@ export interface PesanTampil {
   judul: Teks;
   isi: Teks;
   lampiran?: Lampiran[];
+  penting?: boolean;
   interaksi?: InteraksiTampil;
   status: StatusPesan;
   batasDetik?: number;
@@ -264,6 +265,7 @@ export class Permainan {
         judul: p.judul,
         isi: p.isi,
         ...(p.lampiran ? { lampiran: p.lampiran.map((l) => this.skenario.lampiran[l]) } : {}),
+        ...(p.penting ? { penting: true } : {}),
         ...(p.interaksi ? { interaksi: sanitasi(p.interaksi, p.id) } : {}),
         status: t ? 'dijawab' : lewat ? 'kedaluwarsa' : this.dibaca.has(p.id) ? 'dibaca' : 'baru',
         ...(b != null ? { batasDetik: b } : {}),
