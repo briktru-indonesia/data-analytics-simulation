@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { paramKiosk } from './format.ts';
 import { Lobi } from './layar/Lobi.tsx';
 import { Main } from './layar/Main.tsx';
+import { Akhir } from './layar/Akhir.tsx';
 import { Header } from './layar/Header.tsx';
 import { LayarPesan } from './layar/Pesan.tsx';
 import { useServer } from './server.ts';
@@ -22,7 +23,7 @@ export function Tablet() {
   else if (state.status === 'LOBI') isi = <Lobi state={state} />;
   else if (state.status === 'MAIN')
     isi = <Main state={state} kirim={srv.kirim} hasilTerakhir={srv.hasilTerakhir} header={<Header state={state} diterimaMs={srv.diterimaMs} logo={kiosk.logo_klien || kiosk.logo_briktru} namaProduk={NAMA_PRODUK} />} />;
-  else isi = <LayarPesan judul="Waktu habis" teks="Laporanmu sedang disiapkan." />;
+  else isi = <Akhir state={state} />;
 
   return (
     <>

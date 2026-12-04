@@ -162,3 +162,27 @@ tr.ditandai .kolom-no { color: var(--awas); }
 .jendela-chat { display: flex; flex-direction: column; }
 .chat-jalan { color: var(--ok); font-weight: 600; }
 .kepala-tutup { margin-left: auto; }
+
+/* ---------- akhir + laporan ---------- */
+.akhir { max-width: 860px; margin: 0 auto; padding: 28px 24px 60px; display: flex; flex-direction: column; gap: 20px; overflow-y: auto; height: 100%; }
+.akhir-waktu { text-align: center; font-weight: 700; color: var(--bahaya); font-size: 1.1rem; }
+.akhir-email { background: var(--kartu); border: 1px solid var(--garis); border-radius: 16px; padding: 24px; }
+button.besar { align-self: center; font-size: 1.2rem; padding: 14px 32px; }
+.laporan-kepala { text-align: center; display: grid; gap: 6px; }
+.bintang.besar { font-size: 3rem; color: #f59f00; }
+.bintang.besar .bintang-kosong { color: #dee2e6; }
+.laporan-akhir { font-size: 1.6rem; font-weight: 800; color: var(--utama); }
+.laporan-skor { font-size: 1.2rem; }
+.laporan-kompetensi, .laporan-bahas { background: var(--kartu); border: 1px solid var(--garis); border-radius: 16px; padding: 18px 22px; }
+.laporan h3 { margin: 0 0 12px; }
+.kompetensi-baris { display: grid; grid-template-columns: 200px 1fr 110px; align-items: center; gap: 12px; margin: 10px 0; }
+.kompetensi-batang { height: 14px; background: #eceae4; border-radius: 99px; overflow: hidden; }
+.kompetensi-batang span { display: block; height: 100%; background: var(--utama); }
+.kepercayaan-akhir span { background: var(--ok); }
+.kompetensi-angka { font-weight: 700; text-align: right; }
+.laporan-bahas ol { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+.bahas { display: flex; gap: 12px; line-height: 1.5; border-bottom: 1px solid var(--garis); padding-bottom: 12px; }
+.bahas-tanda { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; }
+.tanda-ok .bahas-tanda { background: var(--ok); }
+.tanda-sebagian .bahas-tanda { background: var(--awas); }
+.tanda-salah .bahas-tanda { background: var(--bahaya); }
