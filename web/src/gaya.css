@@ -129,3 +129,36 @@ tr.ditandai .kolom-no { color: var(--awas); }
 .pop-skor .turun { background: var(--bahaya); }
 @keyframes muncul { from { opacity: 0; transform: translate(-50%, -10px); } }
 .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--bahaya); color: #fff; padding: 14px 22px; border-radius: 12px; font-size: 1.05rem; z-index: 60; max-width: 90vw; }
+
+/* ---------- header live ---------- */
+.kepala-produk { display: flex; align-items: center; gap: 10px; font-size: .85rem; opacity: .9; min-width: 0; }
+.kepala-logo { height: 30px; max-width: 120px; object-fit: contain; background: #fff; border-radius: 6px; padding: 2px; }
+.kepala-timer { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 1px; }
+.kepala-timer.kritis { color: #ffd6d6; animation: kedip 1s steps(2, start) infinite; }
+.kepala-timer.jeda { font-size: 1.4rem; opacity: .85; }
+@keyframes kedip { to { color: #ff6b6b; } }
+.kepala-nilai { display: flex; align-items: center; gap: 18px; }
+.kepala-nilai small { display: block; font-size: .7rem; opacity: .8; font-weight: 500; }
+.bintang { color: #ffd43b; font-size: 1.3rem; letter-spacing: 1px; }
+.bintang-kosong { color: #ffffff55; }
+.kepala-skor { font-size: 1.3rem; font-weight: 700; text-align: center; }
+.kepercayaan { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 8px; }
+.kepercayaan small { grid-column: 1 / 3; }
+.meter { width: 110px; height: 10px; background: #ffffff40; border-radius: 99px; overflow: hidden; }
+.meter-isi { display: block; height: 100%; background: #8ce99a; transition: width .6s; }
+.meter-isi.rendah { background: #ff8787; }
+
+/* ---------- tab + chat ---------- */
+.tab { display: flex; border-bottom: 1px solid var(--garis); position: sticky; top: 0; background: var(--kartu); z-index: 2; }
+.tab button { flex: 1; background: none; color: var(--redup); border-radius: 0; border-bottom: 3px solid transparent; padding: 12px 8px; }
+.tab button.aktif { color: var(--utama); border-bottom-color: var(--utama); }
+.hitung { display: inline-block; min-width: 22px; padding: 1px 6px; margin-left: 6px; border-radius: 99px; background: var(--bahaya); color: #fff; font-size: .8rem; }
+.lapisan { position: fixed; inset: 0; background: #0006; display: grid; place-items: center; z-index: 50; }
+.kartu-chat { background: var(--kartu); border-radius: 20px; padding: 28px 32px; width: min(440px, 90vw); display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; box-shadow: 0 10px 40px #0004; animation: naik .25s ease-out; }
+@keyframes naik { from { transform: translateY(20px); opacity: 0; } }
+.kartu-chat-judul { font-size: 1.25rem; font-weight: 800; }
+.kartu-chat-potong { font-style: italic; margin: 6px 0 10px; }
+.kartu-chat-tombol { display: flex; gap: 12px; }
+.jendela-chat { display: flex; flex-direction: column; }
+.chat-jalan { color: var(--ok); font-weight: 600; }
+.kepala-tutup { margin-left: auto; }
