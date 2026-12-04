@@ -50,6 +50,8 @@ th { background: #f7f5ef; font-weight: 600; }
 .tokoh { display: flex; gap: 12px; align-items: center; background: var(--kartu); border-radius: 12px; padding: 10px 14px; }
 .avatar { width: 44px; height: 44px; border-radius: 50%; color: #fff; display: grid; place-items: center; font-weight: 700; flex: none; }
 .avatar.besar { width: 84px; height: 84px; font-size: 1.8rem; }
+.avatar.kecil { width: 32px; height: 32px; font-size: .8rem; }
+.avatar-foto { object-fit: cover; background: #d9dee3; display: block; }
 @media (max-width: 800px) { .lobi { grid-template-columns: 1fr; } }
 
 /* ---------- permainan ---------- */

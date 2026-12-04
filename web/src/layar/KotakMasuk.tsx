@@ -20,7 +20,7 @@ export function KotakMasuk(p: { pesan: PesanTampil[]; tokoh: Map<string, Tokoh>;
         const chat = m.kanal === 'chat';
         return (
           <li key={m.id} className={`${m.id === p.dipilih ? 'dipilih' : ''}${m.status === 'baru' ? ' belum-dibaca' : ''}`} onClick={() => p.onPilih(m.id)}>
-            <Avatar nama={t?.nama ?? m.dari} />
+            <Avatar nama={t?.nama ?? m.dari} foto={t?.foto} />
             <div className="daftar-isi">
               <div className="daftar-baris">
                 <b className="daftar-nama">{t?.nama ?? m.dari}</b>

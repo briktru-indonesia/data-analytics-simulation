@@ -18,13 +18,13 @@ pembuka:
     selama 30 menit. Jawab dengan cermat: setiap keputusanmu dinilai, dan Kepercayaan Pimpinan bisa naik atau turun.
 
 tokoh:
-  - { id: ratna, nama: Ibu Ratna Widjaja, jabatan: Direktur Komersial (atasanmu) }
-  - { id: dimas, nama: Dimas Prakoso, jabatan: Analis Senior (mentor) }
-  - { id: sari, nama: Sari Anggraeni, jabatan: "Data Engineer, Tim IT" }
-  - { id: hendra, nama: Pak Hendra Saputra, jabatan: Manajer Regional Jawa Barat }
-  - { id: ayu, nama: Ayu Lestari, jabatan: Manajer Marketing }
-  - { id: gunawan, nama: Pak Gunawan Halim, jabatan: CFO }
-  - { id: bonar, nama: Pak Bonar Situmorang, jabatan: CEO }
+  - { id: ratna, nama: Ibu Ratna Widjaja, jabatan: Direktur Komersial (atasanmu), foto: foto/ritel/ratna.jpg }
+  - { id: dimas, nama: Dimas Prakoso, jabatan: Analis Senior (mentor), foto: foto/ritel/dimas.jpg }
+  - { id: sari, nama: Sari Anggraeni, jabatan: "Data Engineer, Tim IT", foto: foto/ritel/sari.jpg }
+  - { id: hendra, nama: Pak Hendra Saputra, jabatan: Manajer Regional Jawa Barat, foto: foto/ritel/hendra.jpg }
+  - { id: ayu, nama: Ayu Lestari, jabatan: Manajer Marketing, foto: foto/ritel/ayu.jpg }
+  - { id: gunawan, nama: Pak Gunawan Halim, jabatan: CFO, foto: foto/ritel/gunawan.jpg }
+  - { id: bonar, nama: Pak Bonar Situmorang, jabatan: CEO, foto: foto/ritel/bonar.jpg }
 
 lampiran:
   penjualan: { nama: penjualan_q3.xlsx, jenis: tabel, berkas: data/penjualan_q3.csv }

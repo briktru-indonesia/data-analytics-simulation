@@ -20,7 +20,7 @@ export function Lobi({ state }: { state: StateTablet }) {
         <h2>Rekan kerjamu</h2>
         {p.tokoh.map((t) => (
           <div key={t.id} className="tokoh">
-            <Avatar nama={t.nama} />
+            <Avatar nama={t.nama} foto={t.foto} />
             <div>
               <b>{t.nama}</b>
               <div className="redup">{t.jabatan.id}</div>

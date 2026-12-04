@@ -21,7 +21,7 @@ export function BukaPesan(p: { pesan: PesanTampil; tokoh: Map<string, Tokoh>; de
   return (
     <article className="buka-pesan">
       <header className="buka-kepala">
-        <Avatar nama={t?.nama ?? m.dari} />
+        <Avatar nama={t?.nama ?? m.dari} foto={t?.foto} />
         <div>
           <b>{t?.nama ?? m.dari}</b> <span className="redup">· {t?.jabatan.id}</span>
           <div className="redup kecil">

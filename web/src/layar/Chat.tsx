@@ -13,7 +13,7 @@ export function KartuChatBaru(p: { pesan: PesanTampil; tokoh?: Tokoh; onBalas():
   return (
     <div className="lapisan">
       <div className="kartu-chat" role="dialog" aria-label="Percakapan Baru">
-        <Avatar nama={nama} besar />
+        <Avatar nama={nama} foto={p.tokoh?.foto} besar />
         <div className="kartu-chat-judul">Percakapan Baru · {nama}</div>
         {p.tokoh && <div className="redup">{p.tokoh.jabatan.id}</div>}
         <div className="kartu-chat-potong">“{p.pesan.isi.id.length > 90 ? p.pesan.isi.id.slice(0, 90) + '…' : p.pesan.isi.id}”</div>
@@ -42,7 +42,7 @@ export function JendelaChat(p: { pesan: PesanTampil; tokoh?: Tokoh; onBaca(id: s
   return (
     <article className="jendela-chat">
       <header className="buka-kepala">
-        <Avatar nama={nama} />
+        <Avatar nama={nama} foto={p.tokoh?.foto} />
         <div>
           <b>{nama}</b> <span className="redup">· {p.tokoh?.jabatan.id}</span>
           <div className={`kecil ${selesai ? 'redup' : 'chat-jalan'}`}>{selesai ? 'Percakapan selesai' : `Percakapan berlangsung · ${mmss((now - mulai) / 1000)}`}</div>

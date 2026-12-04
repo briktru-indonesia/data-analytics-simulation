@@ -22,7 +22,7 @@ pembuka:
   cerita: Sentosa Mart adalah jaringan minimarket ...
   peran: Kamu Analis Data yang baru 2 minggu bergabung ...
 tokoh:
-  - { id: ratna, nama: Ibu Ratna Widjaja, jabatan: Direktur Komersial }
+  - { id: ratna, nama: Ibu Ratna Widjaja, jabatan: Direktur Komersial, foto: foto/ritel/ratna.jpg }   # foto opsional
 lampiran:
   penjualan: { nama: penjualan_q3.xlsx, jenis: tabel, berkas: data/penjualan.csv }
 pesan: [ ... ]
@@ -37,6 +37,10 @@ debrief:
 **Kompetensi:** `RD` Representasi Data, `KV` Kejelasan Visual, `ID` Interpretasi Data, `MI` Membangun Insight. Setiap kompetensi minimal 2 keputusan.
 
 **Hasil** setiap jawaban: `poin` (terbaik 3, cukup 1, keliru 0), `kepercayaan` (perubahan Kepercayaan Pimpinan), `balasan` (opsional), `susulan` (opsional: id pesan yang langsung muncul).
+
+## Foto tokoh
+
+`foto` (opsional) adalah path di `web/public/`, mis. `foto/ritel/ratna.jpg` (JPEG 256×256, wajah dan bahu). Tanpa foto, atau bila berkas gagal dimuat, tablet menampilkan inisial. Catat sumber dan lisensi setiap foto di `web/public/foto/KREDIT.md`. `npm test` memeriksa bahwa setiap foto yang disebut ada.
 
 ## Menyunting teks lewat Excel
 Untuk proofreading, tidak perlu membuka file ini: `npm run naskah -- ekspor <id>` membuat `naskah/<id>.xlsx`, lalu `npm run naskah -- impor <id>` menerapkan kolom "Teks perbaikan" (lihat README utama). Kunci baris memakai id (`pesan.k1.judul`, `pesan.k1.pilihan.B.teks`), jadi **jangan mengganti id** pesan, pilihan, atau item di antara ekspor dan impor.

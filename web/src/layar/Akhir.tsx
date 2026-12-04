@@ -19,7 +19,7 @@ export function Akhir({ state }: { state: StateTablet }) {
         <div className="akhir-waktu">Waktu habis. Semua jawaban sudah dikunci.</div>
         <article className="buka-pesan akhir-email">
           <header className="buka-kepala">
-            <Avatar nama={a.dari.nama} besar />
+            <Avatar nama={a.dari.nama} foto={a.dari.foto} besar />
             <div>
               <b>{a.dari.nama}</b> <span className="redup">· {a.dari.jabatan.id}</span>
               <div className="redup kecil">Email</div>
