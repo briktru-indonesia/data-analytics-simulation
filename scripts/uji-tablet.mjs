@@ -91,8 +91,8 @@ try {
 
   const t1 = await halaman('?tablet=1&nama_lengkap=Uji%20Satu');
   const t2 = await halaman('?tablet=2&nama_lengkap=Uji%20Dua');
-  await t1.locator('.lobi').waitFor();
-  await t2.locator('.lobi').waitFor();
+  await t1.locator('.layar-masuk').waitFor();
+  await t2.locator('.layar-masuk').waitFor();
   await foto(t1, '01-lobi');
   await konsol.locator('.gm-tabel tbody tr').nth(1).waitFor();
   await foto(konsol, '10-gm-persiapan');

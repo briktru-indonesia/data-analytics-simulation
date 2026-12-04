@@ -221,3 +221,34 @@
 .berkas-nama { font-weight: 700; }
 .tumpukan-notifikasi.atas { top: 54px; bottom: auto; flex-direction: column; }
 .tumpukan-notifikasi.atas .notifikasi.pop-skor { pointer-events: none; }
+
+/* ---------- Layar masuk ---------- */
+.layar-masuk { height: 100%; display: grid; grid-template-columns: minmax(280px, 1fr) minmax(420px, 560px); grid-template-rows: auto 1fr; gap: 20px 32px; padding: 28px 32px 32px; overflow: hidden; color: #fff; }
+.masuk-jam { grid-column: 1; text-shadow: 0 2px 12px rgba(0, 0, 0, .3); }
+.masuk-jam-angka { font-size: 4.6rem; font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.masuk-tanggal { font-size: 1.2rem; opacity: .85; margin-top: 6px; }
+.masuk-akun { grid-column: 1; align-self: center; justify-self: center; display: grid; justify-items: center; gap: 8px; text-align: center; padding-bottom: 40px; }
+.masuk-akun .avatar.besar { width: 112px; height: 112px; font-size: 2.4rem; box-shadow: 0 0 0 4px rgba(255, 255, 255, .25); }
+.masuk-nama { font-size: 1.6rem; font-weight: 700; }
+.masuk-peran { opacity: .8; }
+.masuk-tunggu { margin-top: 14px; padding: 10px 18px; border-radius: 99px; background: rgba(255, 255, 255, .14); font-weight: 600; }
+.jendela-sambutan { grid-column: 2; grid-row: 1 / span 2; min-height: 0; color: var(--teks-desktop); }
+.sambutan { padding: 20px 24px 26px; }
+.sambutan h1 { font-size: 1.45rem; margin: 6px 0 2px; }
+.sambutan h2 { font-size: 1rem; margin: 18px 0 8px; }
+.sambutan .lobi-cerita { font-size: 1.02rem; }
+.sambutan .lobi-peran { background: var(--aksen-muda); border-radius: 6px; padding: 10px 12px; font-size: .98rem; }
+.sambutan .lobi-tokoh { grid-template-columns: 1fr 1fr; gap: 8px; }
+.sambutan .tokoh { background: #f5f7f9; border-radius: 6px; padding: 8px 10px; }
+@media (max-width: 900px) { .layar-masuk { grid-template-columns: 1fr; overflow: auto; } .jendela-sambutan { grid-column: 1; grid-row: auto; } }
+
+.layar-tengah.wallpaper { height: 100%; }
+
+/* ---------- Akhir ---------- */
+.tb-akhir { margin-left: auto; }
+.jendela-akhir .akhir { max-width: 860px; }
+.akhir-waktu { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.jendela-dokumen .jendela-isi { background: #e9ecef; }
+.dokumen-latar { padding: 24px 16px 40px; }
+.dokumen-halaman.akhir { height: auto; overflow: visible; max-width: 820px; background: #fff; padding: 44px 52px 56px; box-shadow: 0 2px 14px rgba(0, 0, 0, .18); border-radius: 2px; }
+.dokumen-halaman .laporan-kompetensi, .dokumen-halaman .laporan-bahas { border-radius: 4px; }
