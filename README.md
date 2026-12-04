@@ -13,7 +13,8 @@ Bagian dari keluarga produk **Briktru Play!** bersama Team Trading (`briktru-ind
 | M1: inti bersama + server dasar (port 3001, file Kiosk, sesi, pemulihan) | Selesai |
 | M2: mesin skenario (format YAML, pemeriksaan, permainan, skor, laporan) + skenario Ritel | Selesai |
 | M3: tablet peserta (lobi, kotak masuk, chat langsung, 4 jenis interaksi, grafik, laporan akhir) | Selesai |
-| M4–M8: konsol GM + proyektor, laporan & ekspor, skenario 2–5, uji beban, sinkron ke Team Trading | Belum |
+| M4: konsol GM (`/gm`), layar proyektor (`/proyektor`), chat modal, bonus kecepatan, naskah Excel | Selesai |
+| M5–M8: laporan & ekspor, skenario 2–5, uji beban, sinkron ke Team Trading | Belum |
 
 ## Cara menjalankan
 
@@ -27,25 +28,24 @@ npm start         # server di 0.0.0.0:3001
 
 Di Laptop Server (Windows): jalankan `setup-firewall.bat` **sekali** sebagai Administrator (membuka port 3001), lalu klik dua kali `start.bat`. `start.bat` memasang dependensi bila perlu, menyiapkan tampilan tablet (`web/dist`, tanpa internet, sekitar setengah menit setelah pembaruan), lalu menyalakan server. Server menulis file tombol Kiosk `kiosk/6. Data Analytics.txt` dengan alamat IP yang benar.
 
-### Kelas uji (sebelum konsol GM tersedia di M4)
+### Menjalankan kelas
 
-1. Klik dua kali `start.bat` dan biarkan jendelanya terbuka.
-2. Di terminal lain, buat sesi:
-   ```bash
-   npm run mulai-uji -- ritel
-   ```
-3. Peserta mengetuk tombol Kiosk **Data Analytics** di tablet; layar lobi tampil dengan cerita dan tokoh.
-4. Mulai permainan (timer 30 menit berjalan serentak):
-   ```bash
-   npm run mulai-uji -- ritel mulai
-   ```
-5. Aksi lain: `jeda`, `lanjut`, `akhiri` (laporan langsung tampil di tablet), `reset` (hapus sesi). PIN GM bawaan `2468`; ubah lewat variabel lingkungan `GM_PIN`.
+1. Laptop Server: klik dua kali `start.bat` dan biarkan jendelanya terbuka.
+2. **Konsol GM:** ketuk tombol Kiosk **Data Analytics** di tablet trainer (mode trainer langsung membuka konsol), atau buka `http://192.168.137.1:3001/gm` di laptop. Masukkan PIN admin Kiosk (bawaan `2468`; ubah lewat variabel lingkungan `GM_PIN`).
+3. **Proyektor:** di Laptop Presentasi buka `http://192.168.137.1:3001/proyektor`, lalu tekan **F11** untuk layar penuh. Proyektor hanya menampilkan papan skor (tanpa PIN dan tanpa tombol): jumlah peserta saat lobi, papan skor dengan timer kecil saat bermain, lalu podium dan rata-rata kelas per kompetensi.
+4. Di konsol: pilih skenario → **Siapkan sesi**. Peserta mengetuk tombol Kiosk **Data Analytics**; nama mereka muncul di konsol dan hitungan `n/28` di proyektor.
+5. **Mulai permainan.** Selama bermain tersedia **Jeda/Lanjutkan**, **+1 menit** (hanya sebelum waktu habis), **Akhiri** (laporan langsung tampil di tablet), serta sakelar proyektor **10 besar / Semua nama**.
+6. Setelah selesai: **Reset sesi** (konfirmasi dua langkah; hasil peserta terhapus; ekspor hadir di M5).
+
+Papan skor memakai skor + **bonus kecepatan** kecil: +0,1 per keputusan bila jawabannya terbaik dan dikirim dalam 2 menit sejak pesan muncul (maks. +1,0). Bonus hanya untuk papan skor; laporan kompetensi, bintang, dan akhir cerita tidak berubah.
+
+Cadangan tanpa konsol (terminal): `npm run mulai-uji -- ritel` lalu `npm run mulai-uji -- ritel mulai|jeda|lanjut|akhiri|reset`.
 
 Uji di browser laptop tanpa tablet: buka `http://127.0.0.1:3001/?tablet=1&nama_lengkap=Peserta%20Uji`.
 
 ### Uji ujung-ke-ujung (pengembang)
 
-`node scripts/uji-tablet.mjs` (butuh Playwright terpasang dan `npm run build`) memainkan Ritel di dua tablet maya dengan jam dipercepat (satu jawaban terbaik, satu terburuk) dan menyimpan tangkapan layar di `uji-tablet/`.
+`node scripts/uji-tablet.mjs` (butuh Playwright terpasang dan `npm run build`) menjalankan kelas dari konsol GM dengan proyektor terbuka, memainkan Ritel di dua tablet maya dengan jam dipercepat (satu jawaban terbaik, satu terburuk), dan menyimpan tangkapan layar tablet, konsol, dan proyektor di `uji-tablet/`.
 
 ## Menyunting teks skenario lewat Excel (QC dan proofreading)
 Tim bisa memperbaiki semua teks skenario (email, chat, pilihan, balasan, email penutup, pembahasan) tanpa menyentuh file YAML.

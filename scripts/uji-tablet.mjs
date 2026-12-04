@@ -1,5 +1,6 @@
 // Uji ujung-ke-ujung tablet (Playwright; tidak ikut npm test).
-// Menyalakan server di dalam proses dengan jam palsu, memainkan Ritel lewat UI di 2 tablet
+// Menyalakan server di dalam proses dengan jam palsu. Kelas dijalankan dari konsol GM (/gm) dengan proyektor (/proyektor)
+// terbuka; Ritel dimainkan lewat UI di 2 tablet
 // (tablet 1 jawaban terbaik, tablet 2 jawaban terburuk; chat dijawab lewat kartu "Balas Sekarang"), lalu menyimpan tangkapan layar di uji-tablet/.
 // Pakai: npm run build, lalu node scripts/uji-tablet.mjs
 
@@ -39,11 +40,6 @@ const dataDir = mkdtempSync(join(tmpdir(), 'uji-tablet-'));
 const app = buildApp({ store: new SessionStore(dataDir), dirSkenario: join(ROOT, 'skenario'), webDir: WEB, gmPin: PIN, jam: () => now, siaranMs: 150 });
 await app.listen({ port: 0, host: '127.0.0.1' });
 const BASE = `http://127.0.0.1:${app.server.address().port}`;
-const gm = async (path, body = {}) => {
-  const r = await fetch(BASE + path, { method: 'POST', headers: { 'content-type': 'application/json', 'x-pin': PIN }, body: JSON.stringify(body) });
-  if (!r.ok) throw new Error(`${path}: HTTP ${r.status} ${await r.text()}`);
-  return r.json();
-};
 
 const sk = muatSkenarioDariFolder(join(ROOT, 'skenario'), 'ritel');
 const tokoh = new Map(sk.tokoh.map((t) => [t.id, t.nama]));
@@ -54,8 +50,9 @@ mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch();
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 });
 const galat = [];
-const halaman = async (query) => {
-  const p = await ctx.newPage();
+const ctxProyektor = await browser.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+const halaman = async (query, c = ctx) => {
+  const p = await c.newPage();
   p.on('pageerror', (e) => galat.push(`${query}: ${e.message}`));
   await p.goto(`${BASE}/${query}`);
   return p;
@@ -82,13 +79,30 @@ try {
   await foto(kosong, '00-tanpa-parameter');
   await kosong.close();
 
-  await gm('/api/gm/sesi', { skenario: 'ritel' });
+  // Konsol GM (tablet trainer / laptop) dengan logo dari hash Kiosk, dan proyektor di laptop presentasi.
+  const logo = 'data:image/svg+xml;base64,' + Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="120" height="40"><rect width="120" height="40" fill="#1f5f8b"/><text x="60" y="26" font-size="16" fill="#fff" text-anchor="middle" font-family="sans-serif">Briktru</text></svg>').toString('base64');
+  const konsol = await halaman(`gm#logo_briktru=${encodeURIComponent(logo)}`);
+  const proyektor = await halaman('proyektor', ctxProyektor);
+  await konsol.locator('input[aria-label=PIN]').fill(PIN);
+  await konsol.getByRole('button', { name: 'Masuk' }).click();
+  await konsol.locator('button.pilihan', { hasText: 'Sentosa Mart' }).click();
+  await konsol.getByRole('button', { name: 'Siapkan sesi' }).click();
+  await konsol.locator('.gm-label', { hasText: 'Sesi disiapkan' }).waitFor();
+
   const t1 = await halaman('?tablet=1&nama_lengkap=Uji%20Satu');
   const t2 = await halaman('?tablet=2&nama_lengkap=Uji%20Dua');
   await t1.locator('.lobi').waitFor();
   await t2.locator('.lobi').waitFor();
   await foto(t1, '01-lobi');
-  await gm('/api/gm/timer', { op: 'mulai' });
+  await konsol.locator('.gm-tabel tbody tr').nth(1).waitFor();
+  await foto(konsol, '10-gm-persiapan');
+  const hitung = await proyektor.locator('.pr-hitung').innerText().catch(() => '');
+  await proyektor.locator('.pr-hitung', { hasText: '2/28' }).waitFor({ timeout: 5000 }).catch(() => {});
+  periksa((await proyektor.locator('.pr-hitung').innerText().catch(() => hitung)) === '2/28', 'proyektor menampilkan 2/28 saat lobi');
+  await proyektor.locator('.pr-logo img').first().waitFor({ state: 'visible', timeout: 5000 }).catch(() => {});
+  await foto(proyektor, '12-proyektor-lobi');
+  await konsol.getByRole('button', { name: 'Mulai permainan' }).click();
+  await konsol.locator('.gm-timer').waitFor();
 
   const dijawab = new Map(); // page → Set id pesan
   const sudah = (page) => dijawab.get(page) ?? dijawab.set(page, new Set()).get(page);
@@ -210,7 +224,16 @@ try {
   await fotoSekali(t1, '06-header-akhir-main');
 
   now += 2 * 60_000;
-  await gm('/api/gm/timer', { op: 'akhiri' });
+  await konsol.waitForTimeout(400);
+  await foto(konsol, '11-gm-kendali');
+  await proyektor.locator('.pr-papan li').nth(1).waitFor();
+  await foto(proyektor, '13-proyektor-papan');
+  periksa((await proyektor.locator('.pr-papan li').first().innerText()).includes('Uji Satu'), 'peringkat 1 di proyektor = tablet dengan jawaban terbaik');
+  await konsol.getByRole('button', { name: 'Akhiri' }).click();
+  await konsol.getByRole('button', { name: 'Ya, akhiri' }).click();
+  await proyektor.locator('.pr-podium').waitFor({ timeout: 5000 });
+  await proyektor.waitForTimeout(300);
+  await foto(proyektor, '14-proyektor-selesai');
   for (const [page, nama, harap] of [
     [t1, 't1', /hebat/i],
     [t2, 't2', /perlu belajar/i],

@@ -58,25 +58,25 @@ pesan:
     menit: 0
     kanal: email
     dari: ratna
-    judul: Selamat datang, langsung kerja ya
+    judul: Selamat datang, dan tugas pertama untukmu
     isi: >-
-      Halo! Maaf langsung serius di hari ke-14 kamu. Pak Bonar lihat dasbor: penjualan Q3 turun 8%. Beliau minta
-      daftar gerai yang ditutup untuk rapat direksi sore ini. Sebelum mengolah data, apa yang menurutmu harus kita
-      jawab dulu?
+      Selamat pagi. Maaf, di hari ke-14 kamu sudah ada tugas mendesak. Pak Bonar melihat dasbor: penjualan Q3 turun
+      8%. Beliau meminta daftar gerai yang akan ditutup untuk rapat direksi sore ini. Sebelum mengolah data,
+      menurutmu apa yang harus kita jawab terlebih dahulu?
     interaksi:
       jenis: pilih
       pilihan:
         - id: A
           teks: Saya urutkan 120 gerai dari penjualan terendah, Bu. Sepuluh terbawah jadi kandidat tutup.
-          hasil: { poin: { MI: 0 }, kepercayaan: -5, balasan: Cepat, tapi kita belum tahu apakah gerai terbawah itu memang masalahnya. }
+          hasil: { poin: { MI: 0 }, kepercayaan: -5, balasan: "Cepat, tetapi kita belum tahu apakah gerai terbawah itu memang sumber masalahnya." }
         - id: B
           teks: >-
             Pertama, apakah angka 8% itu benar? Lalu, penurunannya merata atau terpusat (wilayah, gerai), dan apa
             penyebabnya? Baru setelah itu kita bahas tutup gerai.
-          hasil: { poin: { MI: 3 }, kepercayaan: 10, balasan: Nah, itu pertanyaan yang tepat. Silakan. }
+          hasil: { poin: { MI: 3 }, kepercayaan: 10, balasan: "Itu pertanyaan yang tepat. Silakan dilanjutkan." }
         - id: C
           teks: Berapa biaya yang perlu dihemat? Dari situ kita hitung berapa gerai yang ditutup.
-          hasil: { poin: { MI: 1 }, kepercayaan: 0, balasan: Itu pertanyaan Pak Gunawan nanti. Kita perlu tahu dulu masalahnya apa. }
+          hasil: { poin: { MI: 1 }, kepercayaan: 0, balasan: Pertanyaan itu nanti dibahas Pak Gunawan. Kita perlu memahami masalahnya terlebih dahulu. }
 
   - id: k2
     menit: 2
@@ -84,7 +84,7 @@ pesan:
     dari: sari
     judul: Data penjualan per gerai
     isi: >-
-      Ini contoh data penjualan per gerai yang diminta Bu Ratna. Tolong tandai baris yang menurutmu tidak boleh
+      Terlampir data penjualan per gerai yang diminta Bu Ratna. Mohon tandai baris yang menurutmu belum bisa
       langsung dipakai.
     lampiran: [penjualan]
     interaksi:
@@ -95,8 +95,8 @@ pesan:
         poin: { ID: 3 }
         kepercayaan: 10
         balasan: >-
-          Betul semua! Gerai itu baru migrasi kasir, datanya belum terunggah, totalnya 14 gerai. Duplikatnya juga dari
-          migrasi. Saya kejar ya.
+          Semuanya tepat. Gerai-gerai itu baru migrasi kasir sehingga datanya belum terunggah, totalnya 14 gerai.
+          Duplikatnya juga berasal dari migrasi. Saya tindak lanjuti segera.
       hasilSebagian:
         poin: { ID: 1 }
         kepercayaan: 0
@@ -107,8 +107,8 @@ pesan:
         poin: { ID: 0 }
         kepercayaan: -5
         balasan: >-
-          Hmm, gerai yang nol di September itu sebenarnya buka. Datanya saja yang belum masuk. Ada juga baris kembar
-          dari migrasi kasir.
+          Gerai yang bernilai nol di September sebenarnya tetap buka; datanya yang belum masuk. Ada juga baris kembar
+          akibat migrasi kasir.
 
   - id: k3
     menit: 5
@@ -116,18 +116,18 @@ pesan:
     dari: dimas
     judul: Berapa penurunan aslinya?
     isi: >-
-      Hei analis baru 👋 Kalau September 14 gerai itu kira-kira Rp1,9 M dan duplikat Rp0,1 M, penurunan aslinya
-      berapa persen dibanding Q2 Rp49,2 M? (Dasbor Q3: Rp45,3 M)
+      Halo 👋 Kalau data September 14 gerai itu kira-kira Rp1,9 M dan duplikatnya Rp0,1 M, berapa persen penurunan
+      aslinya dibanding Q2 (Rp49,2 M)? Dasbor Q3: Rp45,3 M.
     interaksi:
       jenis: angka
       benar: 4.3
       toleransi: 0.2
       hitung: { lampiran: wilayah, rumus: persenTurun, dari: [4, q2], ke: [4, q3_koreksi] }
-      hasilBenar: { poin: { ID: 3 }, kepercayaan: 5, balasan: Mantap. Jadi bukan 8%, tapi sekitar 4%. Masih turun, tapi ceritanya beda. }
+      hasilBenar: { poin: { ID: 3 }, kepercayaan: 5, balasan: "Tepat. Jadi bukan 8%, melainkan sekitar 4%. Masih turun, tetapi ceritanya berbeda." }
       hasilSalah:
         poin: { ID: 0 }
         kepercayaan: 0
-        balasan: "(45,3 + 1,9 − 0,1) = 47,1. Bandingkan dengan 49,2: turun 4,3%."
+        balasan: "Coba cek lagi: 45,3 + 1,9 − 0,1 = 47,1. Dibanding 49,2, turunnya 4,3%."
 
   - id: k4
     menit: 8
@@ -141,7 +141,7 @@ pesan:
       jenis: pilih
       pilihan:
         - id: A
-          teks: Setuju Pak, saya masukkan usulan diskon 20%.
+          teks: Baik Pak, usulan diskon 20% saya masukkan ke rekomendasi.
           hasil: { poin: { ID: 0 }, kepercayaan: -5, balasan: Terima kasih. }
         - id: B
           teks: >-
@@ -151,11 +151,11 @@ pesan:
             poin: { ID: 3, MI: 1 }
             kepercayaan: 10
             balasan: >-
-              Hmm... benar, jalan di depan 6 gerai itu ditutup sejak Agustus. Saya kira pengaruhnya tidak sebesar itu.
-              Mungkin kita pasang spanduk arah dan layanan antar sementara.
+              Benar juga, jalan di depan 6 gerai itu ditutup sejak Agustus. Saya kira pengaruhnya tidak sebesar itu. Kita
+              bisa pasang spanduk penunjuk arah dan layanan antar sementara.
         - id: C
           teks: Data kita tidak mencatat kompetitor, jadi saya tidak bisa menilai, Pak.
-          hasil: { poin: { ID: 1 }, kepercayaan: 0, balasan: Ya sudah. }
+          hasil: { poin: { ID: 1 }, kepercayaan: 0, balasan: "Baik, terima kasih." }
 
   - id: k5
     menit: 11
@@ -163,23 +163,23 @@ pesan:
     dari: ayu
     judul: Promo B2G1 sukses besar!
     isi: >-
-      Promo B2G1 sukses besar! 🎉 Gerai yang ikut promo penjualannya 15% lebih tinggi dari gerai lain. Bantu bilang
-      ke Bu Ratna supaya promo diperluas ke semua gerai ya?
+      Promo B2G1 sukses besar! 🎉 Gerai yang ikut promo penjualannya 15% lebih tinggi dari gerai lain. Bisa bantu
+      sampaikan ke Bu Ratna supaya promo diperluas ke semua gerai?
     lampiran: [promo]
     interaksi:
       jenis: pilih
       pilihan:
         - id: A
-          teks: Keren! Saya rekomendasikan diperluas ke semua gerai.
-          hasil: { poin: { MI: 0 }, kepercayaan: -5, balasan: Yeay! }
+          teks: Hasilnya bagus. Saya rekomendasikan promo diperluas ke semua gerai.
+          hasil: { poin: { MI: 0 }, kepercayaan: -5, balasan: "Terima kasih, saya kabari tim promo." }
         - id: B
           teks: >-
             Gerai promo memang sudah 11% lebih ramai sebelum promo, jadi kenaikan riilnya sekitar 3–4%. Usul saya: uji
             dulu di 20 gerai acak vs 20 gerai pembanding selama sebulan, lalu putuskan.
-          hasil: { poin: { MI: 3, ID: 1 }, kepercayaan: 10, balasan: Oh... iya, gerainya dipilih yang ramai. Oke, uji dulu masuk akal. }
+          hasil: { poin: { MI: 3, ID: 1 }, kepercayaan: 10, balasan: "Betul juga, gerai promonya memang dipilih yang ramai. Uji coba dulu masuk akal." }
         - id: C
-          teks: Hentikan promonya, tidak berhasil.
-          hasil: { poin: { MI: 0 }, kepercayaan: 0, balasan: Kok begitu? Penjualannya naik kok! }
+          teks: Sebaiknya promo dihentikan; menurut saya promonya tidak berhasil.
+          hasil: { poin: { MI: 0 }, kepercayaan: 0, balasan: Kenapa dihentikan? Penjualannya justru naik. }
 
   - id: k6
     menit: 14
@@ -195,7 +195,7 @@ pesan:
         - id: A
           teks: Grafik garis, 4 garis (satu per wilayah)
           grafik: { tipe: garis, data: *mingguan, opsi: { satuan: Rp M } }
-          hasil: { poin: { RD: 3 }, kepercayaan: 5, balasan: Jenisnya pas. Sebentar, saya kirim catatan soal tampilannya. }
+          hasil: { poin: { RD: 3 }, kepercayaan: 5, balasan: "Jenis grafiknya tepat. Sebentar, saya kirim catatan soal tampilannya." }
         - id: B
           teks: 13 diagram pie, satu per minggu
           grafik:
@@ -206,7 +206,7 @@ pesan:
         - id: C
           teks: Diagram batang bertumpuk per minggu
           grafik: { tipe: batang, data: *mingguan, opsi: { tumpuk: true, satuan: Rp M } }
-          hasil: { poin: { RD: 1 }, kepercayaan: 0, balasan: Totalnya terlihat, tapi tren tiap wilayah susah dibandingkan. }
+          hasil: { poin: { RD: 1 }, kepercayaan: 0, balasan: "Totalnya terlihat, tetapi tren tiap wilayah sulit dibandingkan." }
 
   - id: k7
     menit: 16
@@ -214,8 +214,9 @@ pesan:
     dari: ratna
     judul: Direksi bingung membacanya
     isi: >-
-      Grafik garismu sudah benar, tapi waktu saya coba tunjukkan ke Dimas, ia butuh setengah menit untuk menemukan
-      intinya. Legenda di bawah, empat warnanya mirip, judulnya "Penjualan Mingguan Q3". Apa yang kamu ubah?
+      Grafik garismu sudah tepat, tetapi saat saya tunjukkan ke Dimas, ia butuh setengah menit untuk menemukan
+      intinya. Legendanya di bawah, keempat warnanya mirip, dan judulnya hanya "Penjualan Mingguan Q3". Apa yang
+      akan kamu ubah?
     lampiran: [mingguan]
     interaksi:
       jenis: pilih
@@ -229,14 +230,14 @@ pesan:
             judul: Jabar turun sejak minggu ke-7; wilayah lain stabil
             data: *mingguan
             opsi: { sorot: Jawa Barat, labelUjung: true, satuan: Rp M }
-          hasil: { poin: { KV: 3 }, kepercayaan: 10, balasan: Nah, sekarang dalam 3 detik orang langsung paham. }
+          hasil: { poin: { KV: 3 }, kepercayaan: 10, balasan: "Sekarang orang langsung paham dalam 3 detik." }
         - id: B
           teks: Tambahkan efek 3D dan bayangan supaya lebih menarik.
-          hasil: { poin: { KV: 0 }, kepercayaan: -5, balasan: Menarik, tapi makin susah dibaca. }
+          hasil: { poin: { KV: 0 }, kepercayaan: -5, balasan: "Memang lebih menarik, tetapi jadi makin sulit dibaca." }
         - id: C
           teks: Tampilkan label angka di semua 52 titik.
           grafik: { tipe: garis, judul: Penjualan Mingguan Q3, data: *mingguan, opsi: { labelNilai: true, satuan: Rp M } }
-          hasil: { poin: { KV: 1 }, kepercayaan: 0, balasan: Lengkap, tapi jadi ramai sekali. }
+          hasil: { poin: { KV: 1 }, kepercayaan: 0, balasan: "Lengkap, tetapi grafiknya jadi terlalu ramai." }
 
   - id: k8
     menit: 19
@@ -250,7 +251,7 @@ pesan:
       pilihan:
         - id: A
           teks: Ya Pak, turunnya signifikan.
-          hasil: { poin: { KV: 0 }, kepercayaan: -10, balasan: Angka saya bilang 4%. Grafik kamu menyesatkan. }
+          hasil: { poin: { KV: 0 }, kepercayaan: -10, balasan: Angka saya menunjukkan sekitar 4%. Grafik ini bisa menyesatkan. }
         - id: B
           teks: >-
             Tidak Pak, sumbunya terpotong mulai Rp45 M. Turunnya 4,3%. Saya perbaiki: sumbu mulai dari 0 dan beri label
@@ -260,16 +261,16 @@ pesan:
             judul: Penjualan turun 4,3% dari Q2 ke Q3
             data: { label: [Q2, Q3], seri: [{ nama: Penjualan, nilai: [49.2, 47.1] }] }
             opsi: { labelNilai: true, satuan: Rp M }
-          hasil: { poin: { KV: 3 }, kepercayaan: 10, balasan: Bagus. Direksi sering salah baca karena itu. }
+          hasil: { poin: { KV: 3 }, kepercayaan: 10, balasan: Bagus. Direksi sering salah membaca grafik karena hal seperti itu. }
         - id: C
           teks: Itu pengaturan otomatis Excel, Pak.
-          hasil: { poin: { KV: 0 }, kepercayaan: -5, balasan: Excel bukan alasan. }
+          hasil: { poin: { KV: 0 }, kepercayaan: -5, balasan: Pengaturan otomatis tetap harus diperiksa sebelum dikirim. }
 
   - id: k9
     menit: 22
     kanal: email
     dari: gunawan
-    judul: Dari 49,2 ke 47,1, siapa penyumbangnya?
+    judul: "Dari 49,2 ke 47,1: dari mana penurunannya?"
     isi: Saya mau satu grafik yang menunjukkan dari mana saja penurunan Rp2,1 M itu berasal.
     interaksi:
       jenis: grafik
@@ -281,7 +282,7 @@ pesan:
             judul: Penurunan penjualan Q2 → Q3
             data: { label: [6 gerai koridor flyover, 114 gerai lainnya], seri: [{ nama: Penurunan, nilai: [1.4, 0.7] }] }
             opsi: { labelNilai: true, satuan: Rp M }
-          hasil: { poin: { RD: 3 }, kepercayaan: 5, balasan: Jelas. Masalahnya terkonsentrasi. }
+          hasil: { poin: { RD: 3 }, kepercayaan: 5, balasan: Jelas. Ternyata masalahnya terpusat. }
         - id: B
           teks: Tabel 120 gerai dengan kolom selisih
           grafik:
@@ -293,26 +294,26 @@ pesan:
                 - [SM-007, 452, 449, -3]
                 - [SM-011, 357, 355, -2]
                 - ["… 117 gerai lagi", "", "", ""]
-          hasil: { poin: { RD: 1 }, kepercayaan: 0, balasan: Saya harus menjumlah sendiri? }
+          hasil: { poin: { RD: 1 }, kepercayaan: 0, balasan: Saya harus menjumlahkan sendiri 120 baris ini? }
         - id: C
           teks: Diagram pie penjualan Q3 per wilayah
           grafik:
             tipe: pie
             data: { label: [Jawa Barat, Jawa Tengah, DKI Jakarta, Banten], nilai: [14.4, 12.2, 13.4, 7.1] }
-          hasil: { poin: { RD: 0 }, kepercayaan: -5, balasan: Ini komposisi, bukan perubahan. }
+          hasil: { poin: { RD: 0 }, kepercayaan: -5, balasan: "Ini komposisi, bukan perubahan." }
 
   - id: k10
     menit: 25
     kanal: email
     dari: ratna
     judul: Rangkuman untuk Pak Bonar
-    isi: Pak Bonar hanya mau baca 3 poin. Kirim rangkumanmu.
+    isi: Pak Bonar hanya ingin membaca 3 poin. Mohon kirim rangkumanmu.
     penting: true
     interaksi:
       jenis: pilih
       pilihan:
         - id: A
-          teks: 12 grafik dan tabel lengkap, "silakan Bapak simpulkan".
+          teks: Kirim 12 grafik dan tabel lengkap agar Pak Bonar bisa menyimpulkan sendiri.
           hasil: { poin: { MI: 0 }, kepercayaan: -10, balasan: Pak Bonar tidak punya waktu menyimpulkan sendiri. }
         - id: B
           teks: >-
@@ -323,7 +324,7 @@ pesan:
           hasil: { poin: { MI: 3 }, kepercayaan: 15, balasan: Ringkas dan jelas. Saya teruskan ke Pak Bonar. }
         - id: C
           teks: Tutup 10 gerai dengan penjualan terendah untuk menghemat biaya.
-          hasil: { poin: { MI: 0 }, kepercayaan: -15, balasan: Dasarnya apa? Kita belum tahu gerai itu masalahnya. }
+          hasil: { poin: { MI: 0 }, kepercayaan: -15, balasan: Apa dasarnya? Kita belum tahu apakah gerai-gerai itu sumber masalahnya. }
 
 akhir:
   hebat:
@@ -336,13 +337,13 @@ akhir:
     dari: bonar
     judul: Hasil rapat direksi
     isi: >-
-      Terima kasih. Ada beberapa angka yang harus dikoreksi di rapat, tapi arahnya benar. Ke depan, pastikan data
-      dicek sebelum dikirim.
+      Terima kasih. Ada beberapa angka yang harus dikoreksi di rapat, tetapi arahnya benar. Ke depan, pastikan data
+      diperiksa sebelum dikirim.
   perluBelajar:
     dari: bonar
     judul: Rapat ditunda
     isi: >-
-      Rapat ditunda. Angka yang kami terima tidak konsisten. Tolong duduk bersama Dimas untuk mengulang analisis.
+      Rapat terpaksa ditunda karena angka yang kami terima tidak konsisten. Mohon ulangi analisisnya bersama Dimas.
 
 debrief:
   - "Jangan percaya dasbor mentah-mentah: angka 0 bisa berarti tidak ada penjualan, atau data belum masuk."

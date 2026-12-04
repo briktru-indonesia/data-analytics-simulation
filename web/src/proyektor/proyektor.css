@@ -45,3 +45,4 @@
 .pr-batang strong { text-align: right; }
 .pr-putus { position: fixed; bottom: 16px; right: 24px; background: #c92a2a; padding: 8px 16px; border-radius: 10px; font-size: 24px; }
 .pr-kepala h1 { font-size: 44px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.pr-papan.kolom-1 { width: 100%; max-width: 1300px; margin: 0 auto; }

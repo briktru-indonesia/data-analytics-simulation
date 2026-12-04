@@ -1,6 +1,6 @@
 // Memuat skenario dari YAML + CSV, menormalkan teks polos menjadi { id }.
 
-import { parse } from 'yaml';
+import { isScalar, parseDocument, visit } from 'yaml';
 import { GameError, type Hasil, type Interaksi, type Lampiran, type Pesan, type Skenario, type Teks } from './types.ts';
 
 const rusak = (pesan: string) => new GameError('SKENARIO_RUSAK', pesan);
@@ -97,14 +97,26 @@ function pesan(p: Mentah): Pesan {
   return r;
 }
 
+/**
+ * Di dalam { } koma memisahkan pasangan, jadi `{ teks: Tidak, pakai 2D }` terbaca sebagai teks "Tidak" plus kunci
+ * "pakai 2D" tanpa nilai. Tidak ada kunci skenario yang berspasi, jadi kunci seperti itu pasti teks yang terpotong.
+ */
+function cekKomaTanpaKutip(sumber: string, doc: ReturnType<typeof parseDocument>) {
+  visit(doc, {
+    Pair(_, p) {
+      if (!isScalar(p.key) || p.value != null || !/\s/.test(String(p.key.value))) return;
+      const baris = sumber.slice(0, p.key.range![0]).split('\n').length;
+      throw rusak(`Baris ${baris}: teks yang mengandung koma di dalam { } harus diberi tanda kutip ("..."); bagian "${p.key.value}" terpotong.`);
+    },
+  });
+}
+
 /** csv: isi berkas CSV, dikunci dengan path relatif seperti di YAML (mis. "data/penjualan.csv"). */
 export function muatSkenario(yamlTeks: string, csv: Record<string, string>): Skenario {
-  let m: Mentah;
-  try {
-    m = parse(yamlTeks) as Mentah;
-  } catch (e) {
-    throw rusak(`File skenario tidak bisa dibaca: ${(e as Error).message}`);
-  }
+  const doc = parseDocument(yamlTeks);
+  if (doc.errors.length) throw rusak(`File skenario tidak bisa dibaca: ${doc.errors[0].message}`);
+  cekKomaTanpaKutip(yamlTeks, doc);
+  const m = doc.toJS() as Mentah;
   if (!m || typeof m !== 'object') throw rusak('File skenario kosong.');
   const akhir = (k: string) => ({ dari: String(m.akhir?.[k]?.dari), judul: teks(m.akhir?.[k]?.judul), isi: teks(m.akhir?.[k]?.isi) });
   return {

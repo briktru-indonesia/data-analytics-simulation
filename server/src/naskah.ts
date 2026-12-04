@@ -152,7 +152,7 @@ function tulisSkalar(n: Scalar, lama: string, sumber: string, awal: number, baru
       const isi = lama.slice(lama.indexOf('\n') + 1);
       const indent = /^[ ]*/.exec(isi.split('\n').find((l) => l.trim()) ?? '')![0] || ' '.repeat(kolom(sumber, awal) + 2);
       // Pada blok terlipat (>), satu baris baru di teks ditulis sebagai baris kosong.
-      const baris = (n.type === Scalar.BLOCK_FOLDED ? baru.replace(/\n/g, '\n\n') : baru).split('\n');
+      const baris = n.type === Scalar.BLOCK_FOLDED ? baru.split('\n').flatMap((par, i) => [...(i ? [''] : []), ...bungkus(par, 110)]) : baru.split('\n');
       const akhiran = lama.endsWith('\n') ? '\n' : '';
       return `${kepala}\n${baris.map((l) => (l ? indent + l : '')).join('\n')}${akhiran}`;
     }
@@ -180,4 +180,18 @@ function kolom(sumber: string, i: number): number {
 function bacaUlang(yaml: string, jalur: Jalur): unknown {
   const d = parseDocument(yaml);
   return d.errors.length ? undefined : d.getIn(jalur);
+}
+
+/** Memecah paragraf di spasi menjadi baris ≤ lebar (untuk blok terlipat >, yang membaca baris baru tunggal sebagai spasi). */
+function bungkus(par: string, lebar: number): string[] {
+  const out: string[] = [];
+  let baris = '';
+  for (const kata of par.split(' ')) {
+    if (baris && (baris + ' ' + kata).length > lebar) {
+      out.push(baris);
+      baris = kata;
+    } else baris = baris ? `${baris} ${kata}` : kata;
+  }
+  out.push(baris);
+  return out;
 }

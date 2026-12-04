@@ -8,7 +8,8 @@ Game simulasi Data Analytics **satu pemain** untuk training korporat Briktru. Pe
 - **M1 selesai:** inti bersama (`packages/core`), server dasar di `0.0.0.0:3001`, file Kiosk `kiosk/6. Data Analytics.txt`, sesi + log aksi + pemulihan, `start.bat`, `setup-firewall.bat` (port 3001). Rencana: `docs/superpowers/plans/2026-12-03-m1-m2-fondasi-inti-mesin.md`.
 - **M2 selesai:** mesin (format YAML + pemeriksaan, permainan satu peserta, skor, laporan) + skenario Ritel (`skenario/ritel/`).
 - **M3 selesai:** tablet peserta lewat WebSocket `/ws` (lobi, kotak masuk, chat langsung "Percakapan Baru", 4 jenis interaksi, grafik SVG, pop-up skor, email penutup + laporan). Kelas uji: `start.bat` + `npm run mulai-uji -- ritel [mulai|jeda|lanjut|akhiri|reset]`. Rencana: `docs/superpowers/plans/2026-12-04-m2-ritel-m3-tablet.md`.
-- Berikutnya: M4 konsol GM + proyektor.
+- **M4 selesai:** konsol GM `/gm` (PIN lewat WebSocket, persiapan, kendali, peserta, reset dua langkah), tablet trainer membuka konsol dan mengirim logo, proyektor `/proyektor` (papan skor 10 besar / semua nama, podium), bonus kecepatan (papan skor saja), chat modal tanpa "Nanti" dan transkrip di Kotak Masuk, naskah Excel (`npm run naskah`), nada teks Ritel dirapikan (`docs/naskah/ritel-perubahan-nada.md`). Rencana: `docs/superpowers/plans/2026-12-04-m4-gm-proyektor.md`.
+- Berikutnya: M5 laporan & ekspor.
 
 ## Acuan dari Team Trading
 Game ini mengikuti infrastruktur `briktru-indonesia/team-trading-game` (lihat `CLAUDE.md` dan `docs/SPEC_PEMBANGUNAN.md` di repo itu): Laptop Server di `192.168.137.1` (port WAN router + ICS), kontrak URL Kiosk (`{TABLET}`, `{NAMA_LENGKAP}`, `{GRUP}`, `{MODE}`, logo setelah `#`), konsol GM dengan PIN admin Kiosk, proyektor di Laptop Presentasi, ekspor lalu reset.
@@ -26,7 +27,7 @@ Game ini mengikuti infrastruktur `briktru-indonesia/team-trading-game` (lihat `C
 ## Sumber kebenaran
 - **Semua perubahan state lewat `Sesi.act()`** (`packages/core/server/sesi.ts`, dipakai `server/src/sesiGame.ts`). Aksi dicatat ke `actions.jsonl` (berhasil maupun ditolak). Jangan mengubah state permainan langsung; putar ulang akan berbeda.
 - Detik permainan untuk `baca`/`jawab` dihitung saat aksi dicatat dan disimpan di `args.detik`.
-- **Kunci jawaban hanya di server; tablet tidak pernah menerima kunci jawaban.** `Permainan.tampilan()` tidak boleh memuat `hasil`, `benar`, `barisBenar`, `urutanBenar`, `toleransi` untuk pesan yang belum dijawab; `laporan`/`akhir` hanya dikirim saat SELESAI. Tesnya di `engine/test`, `server/test/hub.test.ts`, dan `server/test/bot.test.ts` (28 bot memainkan Ritel penuh).
+- **Kunci jawaban hanya di server; tablet tidak pernah menerima kunci jawaban.** `Permainan.tampilan()` tidak boleh memuat `hasil`, `benar`, `barisBenar`, `urutanBenar`, `toleransi` untuk pesan yang belum dijawab; `laporan`/`akhir` hanya dikirim saat SELESAI. **Proyektor tidak pernah menerima jawaban, kunci, isi pesan, atau laporan per peserta** (hanya `StateProyektor`: nama, skor, bonus, persen, rata-rata). Tesnya di `server/test/proyektor.test.ts` dan `bot.test.ts`. Tes kunci tablet di `engine/test`, `server/test/hub.test.ts`, dan `server/test/bot.test.ts` (28 bot memainkan Ritel penuh).
 - **Inti tidak mengimpor `engine/` atau `server/`.** Ubah inti → naikkan `packages/core/VERSION` (+ `version` di `package.json`). Salin ke repo lain dengan `node scripts/sinkron-core.mjs <repo>`; jangan sinkron ke Team Trading sebelum overhaul-nya selesai (M8).
 
 ## Perintah
@@ -37,7 +38,8 @@ npm run typecheck
 npm run cek-skenario     # periksa file skenario/
 npm run build            # tampilan tablet ke web/dist (start.bat melakukannya otomatis)
 npm start                # server di 0.0.0.0:3001 (Windows: start.bat)
-npm run mulai-uji -- ritel        # kelas uji: buat sesi; lalu ... ritel mulai
+npm run naskah -- ekspor ritel    # naskah/ritel.xlsx untuk proofreading; ... impor ritel
+npm run mulai-uji -- ritel        # cadangan tanpa konsol GM: buat sesi; lalu ... ritel mulai
 node scripts/uji-tablet.mjs       # uji ujung-ke-ujung Playwright (tidak ikut npm test)
 ```
 
@@ -52,8 +54,12 @@ node scripts/uji-tablet.mjs       # uji ujung-ke-ujung Playwright (tidak ikut np
 | `server/src/sesiGame.ts` | `SesiGame`: Sesi + timer + registri (maks. 28) + `Permainan` per tablet |
 | `server/src/skenario.ts` | Daftar & muat skenario dari `skenario/<id>/` |
 | `server/src/app.ts`, `main.ts` | Rute HTTP (`/api/status`, `/api/skenario`, rute GM ber-PIN), `/ws`, file statis `web/dist`, titik masuk |
-| `server/src/hub.ts` | Hub WebSocket tablet: `halo`/`baca`/`jawab`, siaran state berkala |
+| `server/src/hub.ts` | Hub WebSocket: peran tablet (`baca`/`jawab`), gm (perintah ber-PIN), proyektor; siaran state berkala |
+| `server/src/gm.ts`, `stateGm.ts` | Perintah GM (sesi, timer, proyektor, reset) untuk WS dan HTTP; state konsol GM |
+| `server/src/stateProyektor.ts` | Papan skor proyektor (`urutkanPapan`, tanpa jawaban) |
+| `server/src/naskah.ts` | Teks skenario ↔ baris naskah berkunci id; impor semua-atau-tidak, format YAML dipertahankan |
 | `server/src/stateTablet.ts` | `StateTablet` yang dikirim ke tablet (tanpa kunci jawaban) |
-| `web/` | Tampilan tablet React: `src/layar/` (lobi, main, chat, header, akhir), `src/interaksi/`, `src/grafik/` (SVG tanpa pustaka) |
+| `web/` | Satu bundel React (`src/Halaman.tsx`: `/` tablet, `/gm` konsol, `/proyektor`): `src/layar/`, `src/interaksi/`, `src/grafik/` (SVG tanpa pustaka), `src/gm/`, `src/proyektor/` |
 | `skenario/` | File skenario (cara menulis: `skenario/README.md`) |
-| `scripts/` | `cek-skenario.ts`, `sinkron-core.mjs`, `perlu-ci.mjs`, `perlu-build.mjs`, `mulai-uji.mjs`, `uji-tablet.mjs` |
+| `docs/naskah/` | Catatan perubahan teks skenario |
+| `scripts/` | `naskah.ts`, `cek-skenario.ts`, `sinkron-core.mjs`, `perlu-ci.mjs`, `perlu-build.mjs`, `mulai-uji.mjs`, `uji-tablet.mjs` |

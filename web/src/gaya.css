@@ -224,3 +224,4 @@ button.bahaya { background: var(--bahaya); color: #fff; }
 .chat-modal .jendela-chat { background: var(--latar); border-radius: 16px; width: min(900px, 100%); padding: 20px 26px 40px; overflow-y: auto; box-shadow: 0 10px 40px #0004; }
 /* Pop-up skor tepat di bawah meter header (kanan atas), tidak menghalangi ketukan. */
 .pop-skor { top: 70px; right: 18px; left: auto; bottom: auto; transform: none; pointer-events: none; z-index: 55; flex-direction: column; align-items: flex-end; }
+.gm-isi .konfirmasi { background: none; position: static; }

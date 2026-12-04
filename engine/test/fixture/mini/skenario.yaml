@@ -104,7 +104,7 @@ pesan:
     interaksi:
       jenis: pilih
       pilihan:
-        - { id: A, teks: Tidak, pakai 2D, hasil: { poin: { KV: 3 }, kepercayaan: 5 } }
+        - { id: A, teks: "Tidak, pakai 2D", hasil: { poin: { KV: 3 }, kepercayaan: 5 } }
         - { id: B, teks: Ya, hasil: { poin: { KV: 0 }, kepercayaan: -5 } }
   - id: p8
     menit: 15
