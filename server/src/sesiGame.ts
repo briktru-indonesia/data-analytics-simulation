@@ -2,6 +2,8 @@
 // Semua perubahan state lewat Sesi.act(); detik permainan dihitung saat aksi dicatat dan disimpan di args.
 
 import { randomBytes } from 'node:crypto';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { RegistriTablet, Sesi, TimerPermainan, type OpTimer, type ParamKiosk, type Penerap, type SessionStore } from '@briktru-play/core/server';
 import { GameError, Permainan, type HasilJawab, type Jawaban, type Laporan, type Skenario, type TampilanPemain } from '@data-analytics/engine';
 import { muatSkenarioDariFolder } from './skenario.ts';
@@ -28,19 +30,33 @@ type ArgsDaftar = ParamKiosk & { tablet: string };
 type ArgsBaca = { tablet: string; pesan: string; detik: number };
 type ArgsJawab = ArgsBaca & { jawaban: Jawaban };
 
-function penerap(dirSkenario: string): Penerap<MetaSesiGame, StateGame> {
+/**
+ * Skenario disalin ke folder sesi (skenario.json) saat sesi dibuat. Putar ulang selalu memakai salinan itu,
+ * sehingga mengubah file skenario (mis. git pull) tidak mengubah skor sesi yang sedang berjalan.
+ */
+function muatSalinan(store: SessionStore<MetaSesiGame>, dirSkenario: string, meta: MetaSesiGame): Skenario {
+  const file = join(store.dir(meta.id), 'skenario.json');
+  if (existsSync(file)) return JSON.parse(readFileSync(file, 'utf8')) as Skenario;
+  const s = muatSkenarioDariFolder(dirSkenario, meta.skenario);
+  writeFileSync(file, JSON.stringify(s));
+  return s;
+}
+
+function penerap(store: SessionStore<MetaSesiGame>, dirSkenario: string): Penerap<MetaSesiGame, StateGame> {
   return {
     awal: (meta) => {
-      const skenario = muatSkenarioDariFolder(dirSkenario, meta.skenario);
+      const skenario = muatSalinan(store, dirSkenario, meta);
       return { skenario, timer: new TimerPermainan(skenario.durasiMenit * 60), registri: new RegistriTablet(MAKS_PESERTA), pemain: new Map() };
     },
     terapkan(s, type, args, t) {
       switch (type) {
         case 'daftar': {
           const a = args as ArgsDaftar;
+          if (typeof a?.tablet !== 'string' || a.tablet.trim() === '')
+            throw new GameError('TANPA_TABLET', 'Buka Data Analytics dari tombol Kiosk di tablet.');
           const r = s.registri.daftar(a, t);
           if (!r.ok) throw new GameError(r.kode, r.pesan);
-          if (!s.pemain.has(a.tablet)) s.pemain.set(a.tablet, new Permainan(s.skenario));
+          if (!s.pemain.has(a.tablet)) s.pemain.set(a.tablet, new Permainan(s.skenario, s.timer.detik(t)));
           return r;
         }
         case 'timer':
@@ -71,11 +87,11 @@ export class SesiGame {
     const meta: MetaSesiGame = { id: randomBytes(4).toString('hex'), status: 'LOBI', skenario, createdAt: new Date(nowMs).toISOString() };
     // Muat dulu supaya skenario rusak/tidak ada tidak meninggalkan folder sesi kosong.
     muatSkenarioDariFolder(dirSkenario, skenario);
-    return new SesiGame(Sesi.create(store, meta, penerap(dirSkenario), nowMs));
+    return new SesiGame(Sesi.create(store, meta, penerap(store, dirSkenario), nowMs));
   }
 
   static pulihkan(store: SessionStore<MetaSesiGame>, dirSkenario: string, id: string) {
-    const { sesi, laporan } = Sesi.restore(store, id, penerap(dirSkenario));
+    const { sesi, laporan } = Sesi.restore(store, id, penerap(store, dirSkenario));
     return { sesi: new SesiGame(sesi), laporan };
   }
 

@@ -87,10 +87,11 @@ debrief:
 ```yaml
   interaksi:
     jenis: urutkan
-    item:
-      - { id: a, teks: Tidak perlu rollback }
-      - { id: b, teks: Perbaiki modul kamera }
-    urutanBenar: [a, b]
+    item:                       # urutan tampil di tablet diacak otomatis
+      - { id: a, teks: Perbaiki modul kamera }
+      - { id: b, teks: Tidak perlu rollback }
+      - { id: c, teks: Satu definisi MAU }
+    urutanBenar: [b, a, c]
     hasilTepat: { poin: { MI: 3 }, kepercayaan: 10 }
     hasilDuaTeratas: { poin: { MI: 2 }, kepercayaan: 0 }
     hasilSalah: { poin: { MI: 0 }, kepercayaan: -5 }

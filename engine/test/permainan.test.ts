@@ -139,3 +139,28 @@ test('laporan: skor, persen kompetensi, bintang, akhir', () => {
   assert.equal(p10.terbaik, 'Batang horizontal urut');
   assert.equal(l.keputusan.find((k) => k.pesan === 'p5')!.terbaik, 'Poin B → Poin A → Poin D → Poin C');
 });
+
+test('peserta terlambat: pesan yang muncul sebelum bergabung tidak punya batas waktu', () => {
+  const g = new Permainan(muatFixture(), 660);
+  const p3 = g.tampilan(700).pesan.find((p) => p.id === 'p3')!;
+  assert.equal(p3.status, 'baru');
+  assert.equal(p3.batasDetik, undefined);
+  assert.equal(g.tampilan(700).kepercayaan, 50);
+  assert.equal(g.jawab('p3', { pilihan: 'A' }, 700).terbaik, true);
+});
+
+test('urutkan: urutan item yang tampil tidak membocorkan urutan benar, dan selalu sama', () => {
+  const s = muatFixture();
+  const i = s.pesan.find((p) => p.id === 'p5')!.interaksi;
+  if (i?.jenis !== 'urutkan') throw new Error('fixture');
+  const asli = i.item;
+  i.item = i.urutanBenar.map((id) => asli.find((x) => x.id === id)!);
+  const urutan = (g: Permainan) => {
+    const i = g.tampilan(700).pesan.find((p) => p.id === 'p5')!.interaksi!;
+    return i.jenis === 'urutkan' ? i.item.map((x) => x.id) : [];
+  };
+  const a = urutan(new Permainan(s));
+  assert.notDeepEqual(a, ['b', 'a', 'd', 'c']);
+  assert.deepEqual([...a].sort(), ['a', 'b', 'c', 'd']);
+  assert.deepEqual(urutan(new Permainan(s)), a);
+});

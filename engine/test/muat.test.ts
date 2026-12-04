@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { join } from 'node:path';
 import { muatSkenario } from '../src/muat.ts';
 import { GameError } from '../src/types.ts';
 import { bacaFolder, FIXTURE, muatFixture } from './helpers.ts';
@@ -29,6 +30,6 @@ test('muat: YAML rusak → GameError SKENARIO_RUSAK', () => {
 });
 
 test('muat: berkas CSV tidak ada → GameError SKENARIO_RUSAK', () => {
-  const { yaml } = bacaFolder(`${FIXTURE}mini`);
+  const { yaml } = bacaFolder(join(FIXTURE, 'mini'));
   assert.throws(() => muatSkenario(yaml, {}), (e: unknown) => e instanceof GameError && e.kode === 'SKENARIO_RUSAK' && /penjualan\.csv/.test(e.message));
 });

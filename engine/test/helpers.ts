@@ -1,9 +1,10 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { muatSkenario } from '../src/muat.ts';
 import type { Skenario } from '../src/types.ts';
 
-export const FIXTURE = new URL('./fixture/', import.meta.url).pathname;
+export const FIXTURE = fileURLToPath(new URL('./fixture/', import.meta.url));
 
 export function bacaFolder(dir: string): { yaml: string; csv: Record<string, string> } {
   const csv: Record<string, string> = {};

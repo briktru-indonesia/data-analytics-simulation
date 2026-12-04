@@ -4,6 +4,12 @@
 export type OpTimer = { op: 'mulai' } | { op: 'jeda' } | { op: 'lanjut' } | { op: 'tambah'; detik: number } | { op: 'akhiri' };
 export type StatusTimer = 'belum' | 'jalan' | 'jeda' | 'habis';
 
+export class TimerError extends Error {
+  constructor(public kode: string, pesan: string) {
+    super(pesan);
+  }
+}
+
 export class TimerPermainan {
   private durasi: number;
   /** Detik permainan yang terkumpul sebelum segmen berjalan saat ini. */
@@ -12,12 +18,28 @@ export class TimerPermainan {
   private sejak: number | null = null;
   private mulai = false;
   private diakhiri = false;
+  /** Waktu habis dengan sendirinya (bukan lewat "akhiri"); +menit melanjutkan permainan. */
+  private habisSendiri = false;
 
   constructor(durasiDetik: number) {
     this.durasi = durasiDetik;
   }
 
+  /** Bila waktu sudah habis dengan sendirinya, bekukan di titik habis supaya +menit melanjutkan dari sana. */
+  private bekukanBilaHabis(nowMs: number) {
+    if (this.sejak !== null && !this.diakhiri && this.detik(nowMs) >= this.durasi) {
+      this.terkumpul = this.durasi;
+      this.sejak = null;
+      this.habisSendiri = true;
+    }
+  }
+
   terapkan(op: OpTimer, nowMs: number): void {
+    const tidakSah = () => new TimerError('TIMER_TIDAK_SAH', 'Perintah timer tidak sah.');
+    if (!op || typeof op !== 'object') throw tidakSah();
+    if (op.op === 'tambah' && !(typeof op.detik === 'number' && Number.isFinite(op.detik) && op.detik > 0)) throw tidakSah();
+    if (!['mulai', 'jeda', 'lanjut', 'tambah', 'akhiri'].includes(op.op)) throw tidakSah();
+    this.bekukanBilaHabis(nowMs);
     switch (op.op) {
       case 'mulai':
         if (!this.mulai) {
@@ -35,7 +57,11 @@ export class TimerPermainan {
         if (this.mulai && this.sejak === null && !this.diakhiri) this.sejak = nowMs;
         return;
       case 'tambah':
-        this.durasi += Math.max(0, Math.floor(op.detik));
+        this.durasi += Math.floor(op.detik);
+        if (this.habisSendiri) {
+          this.habisSendiri = false;
+          this.sejak = nowMs;
+        }
         return;
       case 'akhiri':
         if (!this.mulai) this.mulai = true;

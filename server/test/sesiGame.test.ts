@@ -1,5 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { GameError } from '@data-analytics/engine';
 import { MAKS_PESERTA, SesiGame } from '../src/sesiGame.ts';
 import { dirSkenarioUji, peserta, storeUji } from './helpers.ts';
@@ -66,4 +68,36 @@ test('restore setelah restart: tampilan & laporan identik, timer tetap berjalan'
   sesi.timer({ op: 'lanjut' }, 'gm', nanti);
   assert.equal(sesi.ringkasan(nanti + 60_000).sisaDetik, 1800 - 300);
   sesi.close();
+});
+
+test('peserta terlambat bisa menjawab pesan yang batas waktunya lewat sebelum ia bergabung', () => {
+  const s = SesiGame.buat(storeUji(), dirSkenarioUji(), 'mini', T0);
+  s.timer({ op: 'mulai' }, 'gm', T0);
+  s.daftar(peserta(8), T0 + 660_000);
+  assert.equal(s.jawab('08', 'p3', { pilihan: 'A' }, T0 + 670_000).terbaik, true);
+  s.close();
+});
+
+test('restore memakai salinan skenario saat sesi dibuat, bukan file yang sudah diubah', () => {
+  const store = storeUji();
+  const dir = dirSkenarioUji();
+  const s = SesiGame.buat(store, dir, 'mini', T0);
+  s.daftar(peserta(1), T0);
+  s.timer({ op: 'mulai' }, 'gm', T0);
+  s.jawab('01', 'p1', { pilihan: 'B' }, T0 + 5000);
+  const sebelum = s.laporan('01', T0 + 10_000);
+  s.close();
+  const f = join(dir, 'mini', 'skenario.yaml');
+  writeFileSync(f, readFileSync(f, 'utf8').replace('hasil: { poin: { MI: 3 }, kepercayaan: 10, balasan: Tepat. }', 'hasil: { poin: { MI: 0 }, kepercayaan: 0 }'));
+  const { sesi, laporan } = SesiGame.pulihkan(store, dir, s.id);
+  assert.equal(laporan.selisih, 0);
+  assert.deepEqual(sesi.laporan('01', T0 + 10_000), sebelum);
+  sesi.close();
+});
+
+test('daftar tanpa nomor tablet ditolak TANPA_TABLET', () => {
+  const s = SesiGame.buat(storeUji(), dirSkenarioUji(), 'mini', T0);
+  assert.throws(() => s.daftar({ tablet: null as never, nama: 'X', grup: null, mode: 'peserta' }, T0), kode('TANPA_TABLET'));
+  assert.equal(s.ringkasan(T0).peserta, 0);
+  s.close();
 });

@@ -74,7 +74,26 @@ interface Terjawab {
 const tolak = (kode: string, pesan: string) => new GameError(kode, pesan);
 const persen = (a: number, b: number) => (b <= 0 ? 0 : Math.min(100, Math.round((a / b) * 100)));
 
-function sanitasi(i: Interaksi): InteraksiTampil {
+/** Urutan acak tetap (berbibit id pesan) yang tidak sama dengan urutan benar. */
+function acakTetap<T extends { id: string }>(item: T[], benar: string[], bibit: string): T[] {
+  let h = 2166136261;
+  for (const c of bibit) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  const acak = () => {
+    h = (h + 0x6d2b79f5) | 0;
+    let t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+  const out = [...item];
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(acak() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  if (out.length > 1 && out.map((x) => x.id).join(',') === benar.join(',')) out.push(out.shift()!);
+  return out;
+}
+
+function sanitasi(i: Interaksi, idPesan: string): InteraksiTampil {
   switch (i.jenis) {
     case 'pilih':
     case 'grafik':
@@ -84,7 +103,7 @@ function sanitasi(i: Interaksi): InteraksiTampil {
     case 'tandai':
       return { jenis: 'tandai', lampiran: i.lampiran };
     case 'urutkan':
-      return { jenis: 'urutkan', item: i.item };
+      return { jenis: 'urutkan', item: acakTetap(i.item, i.urutanBenar, idPesan) };
   }
 }
 
@@ -96,7 +115,11 @@ export class Permainan {
   /** Pesan susulan yang sudah dipicu → detik muncul. */
   private readonly dipicu = new Map<string, number>();
 
-  constructor(readonly skenario: Skenario) {
+  /**
+   * @param gabungDetik detik permainan saat peserta bergabung. Pesan yang muncul sebelum itu
+   * menjadi pesan biasa tanpa batas waktu (peserta terlambat tidak dihukum).
+   */
+  constructor(readonly skenario: Skenario, private readonly gabungDetik = 0) {
     for (const p of skenario.pesan) this.pesan.set(p.id, p);
     this.susulan = idSusulan(skenario);
   }
@@ -118,7 +141,7 @@ export class Permainan {
 
   private batas(p: Pesan, d: number): number | undefined {
     const m = this.muncul(p, d);
-    return p.batasMenit != null && m != null ? m + p.batasMenit * 60 : undefined;
+    return p.batasMenit != null && m != null && m >= this.gabungDetik ? m + p.batasMenit * 60 : undefined;
   }
 
   private kedaluwarsa(p: Pesan, d: number): boolean {
@@ -241,7 +264,7 @@ export class Permainan {
         judul: p.judul,
         isi: p.isi,
         ...(p.lampiran ? { lampiran: p.lampiran.map((l) => this.skenario.lampiran[l]) } : {}),
-        ...(p.interaksi ? { interaksi: sanitasi(p.interaksi) } : {}),
+        ...(p.interaksi ? { interaksi: sanitasi(p.interaksi, p.id) } : {}),
         status: t ? 'dijawab' : lewat ? 'kedaluwarsa' : this.dibaca.has(p.id) ? 'dibaca' : 'baru',
         ...(b != null ? { batasDetik: b } : {}),
         ...(t ? { jawaban: t.jawaban, hasil: t.hasil } : lewat && p.lewatBatas ? { hasil: this.hasilLewat(p) } : {}),

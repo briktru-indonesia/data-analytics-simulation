@@ -40,3 +40,23 @@ test('timer: akhiri → habis seketika, detik membeku', () => {
   assert.equal(t.detik(500_000), 90);
   assert.equal(t.sisa(500_000), 0);
 });
+
+test('timer: waktu habis sendiri lalu +1 menit → lanjut 60 detik dari titik habis', () => {
+  const t = new TimerPermainan(1800);
+  t.terapkan({ op: 'mulai' }, 0);
+  assert.equal(t.status(2_100_000), 'habis');
+  t.terapkan({ op: 'tambah', detik: 60 }, 2_100_000);
+  assert.equal(t.status(2_100_000), 'jalan');
+  assert.equal(t.sisa(2_100_000), 60);
+  assert.equal(t.detik(2_130_000), 1830);
+  assert.equal(t.status(2_170_000), 'habis');
+});
+
+test('timer: argumen tidak sah ditolak dan durasi tidak berubah', () => {
+  const t = new TimerPermainan(1800);
+  t.terapkan({ op: 'mulai' }, 0);
+  assert.throws(() => t.terapkan({ op: 'tambah' } as never, 1000), (e: unknown) => (e as { kode?: string }).kode === 'TIMER_TIDAK_SAH');
+  assert.throws(() => t.terapkan({ op: 'tambah', detik: -5 }, 1000), (e: unknown) => (e as { kode?: string }).kode === 'TIMER_TIDAK_SAH');
+  assert.throws(() => t.terapkan({ op: 'meledak' } as never, 1000), (e: unknown) => (e as { kode?: string }).kode === 'TIMER_TIDAK_SAH');
+  assert.equal(t.sisa(0), 1800);
+});

@@ -1,13 +1,14 @@
 import { cpSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { SessionStore } from '@briktru-play/core/server';
 import type { MetaSesiGame } from '../src/sesiGame.ts';
 
 /** Folder skenario sementara berisi fixture "mini" dari mesin. */
 export function dirSkenarioUji(): string {
   const dir = mkdtempSync(join(tmpdir(), 'skenario-'));
-  cpSync(new URL('../../engine/test/fixture/mini', import.meta.url).pathname, join(dir, 'mini'), { recursive: true });
+  cpSync(fileURLToPath(new URL('../../engine/test/fixture/mini', import.meta.url)), join(dir, 'mini'), { recursive: true });
   return dir;
 }
 
