@@ -9,6 +9,7 @@ Game simulasi Data Analytics **satu pemain** untuk training korporat Briktru. Pe
 - **M2 selesai:** mesin (format YAML + pemeriksaan, permainan satu peserta, skor, laporan) + skenario Ritel (`skenario/ritel/`).
 - **M3 selesai:** tablet peserta lewat WebSocket `/ws` (lobi, kotak masuk, chat langsung "Percakapan Baru", 4 jenis interaksi, grafik SVG, pop-up skor, email penutup + laporan). Kelas uji: `start.bat` + `npm run mulai-uji -- ritel [mulai|jeda|lanjut|akhiri|reset]`. Rencana: `docs/superpowers/plans/2026-12-04-m2-ritel-m3-tablet.md`.
 - **M4 selesai:** konsol GM `/gm` (PIN lewat WebSocket, persiapan, kendali, peserta, reset dua langkah), tablet trainer membuka konsol dan mengirim logo, proyektor `/proyektor` (papan skor 10 besar / semua nama, podium), bonus kecepatan (papan skor saja), chat modal tanpa "Nanti" dan transkrip di Kotak Masuk, naskah Excel (`npm run naskah`), nada teks Ritel dirapikan (`docs/naskah/ritel-perubahan-nada.md`). Rencana: `docs/superpowers/plans/2026-12-04-m4-gm-proyektor.md`.
+- **Tampilan desktop kantor selesai:** tablet peserta sebagai desktop Sentosa Mart (layar masuk, taskbar, jendela Surat berfolder Kotak Masuk/Percakapan, chat sebagai notifikasi + jendela messenger, aplikasi File, lampiran bergaya lembar kerja/penampil gambar, laporan sebagai dokumen). Jam kantor fiktif 08.00–17.00 (`jamKantor`). Foto wajah AI tokoh Ritel di `web/public/foto/` (kredit `KREDIT.md`; bidang `foto:` di skenario). Desain: `docs/superpowers/specs/2026-12-04-tampilan-desktop-kantor-design.md`; rencana: `docs/superpowers/plans/2026-12-04-tampilan-desktop-kantor.md`.
 - Berikutnya: M5 laporan & ekspor.
 
 ## Acuan dari Team Trading
@@ -59,7 +60,7 @@ node scripts/uji-tablet.mjs       # uji ujung-ke-ujung Playwright (tidak ikut np
 | `server/src/stateProyektor.ts` | Papan skor proyektor (`urutkanPapan`, tanpa jawaban) |
 | `server/src/naskah.ts` | Teks skenario ↔ baris naskah berkunci id; impor semua-atau-tidak, format YAML dipertahankan |
 | `server/src/stateTablet.ts` | `StateTablet` yang dikirim ke tablet (tanpa kunci jawaban) |
-| `web/` | Satu bundel React (`src/Halaman.tsx`: `/` tablet, `/gm` konsol, `/proyektor`): `src/layar/`, `src/interaksi/`, `src/grafik/` (SVG tanpa pustaka), `src/gm/`, `src/proyektor/` |
+| `web/` | Satu bundel React (`src/Halaman.tsx`: `/` tablet, `/gm` konsol, `/proyektor`): `src/layar/`, `src/desktop/` (taskbar, jendela, notifikasi, ikon SVG, aplikasi File, logika folder/lencana/jam kantor/berkas), `src/interaksi/`, `src/grafik/` (SVG tanpa pustaka), `src/gm/`, `src/proyektor/`; gaya `src/gaya.css` + `src/desktop.css`; foto tokoh `public/foto/` |
 | `skenario/` | File skenario (cara menulis: `skenario/README.md`) |
 | `docs/naskah/` | Catatan perubahan teks skenario |
 | `scripts/` | `naskah.ts`, `cek-skenario.ts`, `sinkron-core.mjs`, `perlu-ci.mjs`, `perlu-build.mjs`, `mulai-uji.mjs`, `uji-tablet.mjs` |

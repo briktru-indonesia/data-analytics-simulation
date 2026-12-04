@@ -234,6 +234,21 @@ try {
   await t1.locator('.jendela-berkas').getByRole('button', { name: 'Tutup' }).click();
   await t1.locator('.jendela-file').getByRole('button', { name: 'Tutup' }).click();
   await t1.locator('.jendela-file').waitFor({ state: 'detached' });
+  // Foto tokoh termuat (bukan cadangan inisial) dan desktop tetap utuh di layar 1024×768.
+  const fotoOk = await t1.locator('.daftar-pesan img.avatar-foto').evaluateAll((els) => els.length > 0 && els.every((e) => e.complete && e.naturalWidth > 0));
+  periksa(fotoOk, 'foto tokoh termuat di daftar pesan');
+  await t1.locator('.kolom-folder button', { hasText: 'Kotak Masuk' }).click();
+  const ukuranAsli = t1.viewportSize();
+  await t1.setViewportSize({ width: 1024, height: 768 });
+  await t1.waitForTimeout(300);
+  const muat = await t1.evaluate(() => {
+    const tb = document.querySelector('.taskbar')?.getBoundingClientRect();
+    const j = document.querySelector('.jendela-surat')?.getBoundingClientRect();
+    return !!tb && !!j && tb.bottom <= innerHeight + 1 && j.right <= innerWidth + 1 && document.documentElement.scrollWidth <= innerWidth + 1;
+  });
+  periksa(muat, 'desktop (taskbar + jendela Surat) muat di 1024×768 tanpa gulir samping');
+  await foto(t1, '15-desktop-1024x768');
+  await t1.setViewportSize(ukuranAsli);
   await fotoSekali(t1, '06-header-akhir-main');
 
   now += 2 * 60_000;

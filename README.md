@@ -14,6 +14,7 @@ Bagian dari keluarga produk **Briktru Play!** bersama Team Trading (`briktru-ind
 | M2: mesin skenario (format YAML, pemeriksaan, permainan, skor, laporan) + skenario Ritel | Selesai |
 | M3: tablet peserta (lobi, kotak masuk, chat langsung, 4 jenis interaksi, grafik, laporan akhir) | Selesai |
 | M4: konsol GM (`/gm`), layar proyektor (`/proyektor`), chat modal, bonus kecepatan, naskah Excel | Selesai |
+| Tampilan desktop kantor: layar masuk, taskbar, jendela Surat/Chat/File, lampiran bergaya lembar kerja, foto wajah AI tokoh, jam kantor fiktif 08.00–17.00 | Selesai |
 | M5–M8: laporan & ekspor, skenario 2–5, uji beban, sinkron ke Team Trading | Belum |
 
 ## Cara menjalankan
@@ -45,7 +46,11 @@ Uji di browser laptop tanpa tablet: buka `http://127.0.0.1:3001/?tablet=1&nama_l
 
 ### Uji ujung-ke-ujung (pengembang)
 
-`node scripts/uji-tablet.mjs` (butuh Playwright terpasang dan `npm run build`) menjalankan kelas dari konsol GM dengan proyektor terbuka, memainkan Ritel di dua tablet maya dengan jam dipercepat (satu jawaban terbaik, satu terburuk), dan menyimpan tangkapan layar tablet, konsol, dan proyektor di `uji-tablet/`.
+`node scripts/uji-tablet.mjs` (butuh Playwright terpasang dan `npm run build`) menjalankan kelas dari konsol GM dengan proyektor terbuka, memainkan Ritel di dua tablet maya dengan jam dipercepat (satu jawaban terbaik, satu terburuk), dan menyimpan tangkapan layar tablet (termasuk aplikasi File, lembar kerja, dan ukuran 1024×768), konsol, dan proyektor di `uji-tablet/`.
+
+## Tampilan tablet
+
+Tablet peserta tampil sebagai komputer kantor Sentosa Mart: layar masuk saat menunggu trainer, lalu desktop dengan taskbar (Surat, Chat, File, bintang, skor, Kepercayaan Pimpinan, jam kantor fiktif, sisa waktu). 30 menit permainan = satu hari kerja pukul 08.00–17.00. Foto tokoh adalah wajah sintetis buatan AI (dataset SFHQ-T2I); sumber dan lisensinya di `web/public/foto/KREDIT.md`.
 
 ## Menyunting teks skenario lewat Excel (QC dan proofreading)
 Tim bisa memperbaiki semua teks skenario (email, chat, pilihan, balasan, email penutup, pembahasan) tanpa menyentuh file YAML.
@@ -63,7 +68,7 @@ Impor hanya mengganti teks yang diperbaiki; komentar dan susunan file skenario t
 packages/core/   inti bersama Briktru Play! (Kiosk, sesi, log aksi, timer, jaringan)
 engine/          mesin skenario (murni, deterministik)
 server/          server game (Fastify + WebSocket)
-web/             tampilan tablet (React + Vite, dibundel tanpa CDN)
+web/             tampilan tablet (React + Vite, dibundel tanpa CDN); foto tokoh di web/public/foto/
 skenario/        file skenario YAML + CSV (lihat skenario/README.md)
 scripts/         cek-skenario, sinkron-core, mulai-uji, uji-tablet, perlu-ci, perlu-build
 docs/            storyboard, desain, rencana

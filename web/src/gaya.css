@@ -1,10 +1,10 @@
-/* Gaya Briktru Play! (warna sama dengan Team Trading). Font sistem, tanpa font online; tombol ramah sentuh. */
+/* Gaya Briktru Play! (palet desktop kantor, selaras dengan desktop.css). Font sistem, tanpa font online; tombol ramah sentuh. */
 :root {
-  --latar: #f4f1ea;
+  --latar: #eef2f5;
   --kartu: #ffffff;
   --teks: #1d1d1b;
   --redup: #6b6a66;
-  --garis: #e4dfd3;
+  --garis: #dbe2e8;
   --utama: #1f5f8b;
   --utama-muda: #e3eef6;
   --bahaya: #c92a2a;
@@ -24,7 +24,7 @@ button {
   min-height: 52px; padding: 10px 20px; border-radius: 12px; border: 0;
   background: var(--utama); color: #fff; cursor: pointer; touch-action: manipulation;
 }
-button.sekunder { background: #e7e3d8; color: var(--teks); }
+button.sekunder { background: #e3e8ed; color: var(--teks); }
 button:disabled { opacity: .45; cursor: not-allowed; }
 .kedip { animation: kedip 1.4s ease-in-out infinite; }
 @keyframes kedip { 50% { opacity: .55; } }
@@ -36,7 +36,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .koneksi { position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%); font-size: .9rem; padding: 6px 12px; border-radius: 99px; background: var(--bahaya); color: #fff; z-index: 50; }
 table { border-collapse: collapse; width: 100%; }
 td, th { padding: 8px 10px; border-bottom: 1px solid var(--garis); text-align: left; }
-th { background: #f7f5ef; font-weight: 600; }
+th { background: #f4f6f8; font-weight: 600; }
 
 .layar-tengah { min-height: 100%; display: grid; place-items: center; padding: 24px; }
 .kartu-tengah { max-width: 560px; text-align: center; padding: 36px; }
@@ -81,7 +81,7 @@ button.kecil { min-height: 38px; padding: 6px 12px; font-size: .9rem; }
 .buka-judul { margin: 14px 0 8px; font-size: 1.35rem; }
 .buka-isi { font-size: 1.08rem; line-height: 1.6; white-space: pre-line; }
 .lampiran { margin-top: 16px; background: var(--kartu); border: 1px solid var(--garis); border-radius: 12px; overflow: hidden; }
-.lampiran-kepala { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; background: #f7f5ef; }
+.lampiran-kepala { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; background: #f4f6f8; }
 .lampiran-isi { padding: 10px; }
 .tabel-gulir { max-height: 360px; overflow: auto; }
 td.angka { text-align: right; font-variant-numeric: tabular-nums; }
@@ -190,7 +190,7 @@ button.besar { align-self: center; font-size: 1.2rem; padding: 14px 32px; }
 .gelembung.tokoh, .gelembung.saya { display: block; } /* .tokoh juga dipakai kartu tokoh di lobi */
 @keyframes muncul { from { opacity: 0; transform: translate(-50%, 10px); } }
 .daftar-baris .redup.kecil { white-space: nowrap; }
-.interaksi table thead th { position: sticky; top: 0; background: #f7f5ef; z-index: 1; }
+.interaksi table thead th { position: sticky; top: 0; background: #f4f6f8; z-index: 1; }
 .pita-jeda { background: var(--awas); color: #fff; text-align: center; padding: 8px; font-weight: 700; }
 
 /* ------------------------------------------------------------ konsol GM */

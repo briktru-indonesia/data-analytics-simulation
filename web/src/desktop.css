@@ -252,3 +252,13 @@
 .dokumen-latar { padding: 24px 16px 40px; }
 .dokumen-halaman.akhir { height: auto; overflow: visible; max-width: 820px; background: #fff; padding: 44px 52px 56px; box-shadow: 0 2px 14px rgba(0, 0, 0, .18); border-radius: 2px; }
 .dokumen-halaman .laporan-kompetensi, .dokumen-halaman .laporan-bahas { border-radius: 4px; }
+
+/* Layar sempit (mis. 1024×768): folder jadi ikon saja supaya daftar pesan tetap lega. */
+@media (max-width: 1100px) {
+  .jendela-surat .main-isi { grid-template-columns: 60px minmax(250px, 2fr) 4fr; }
+  .folder { justify-content: center; padding: 8px 4px; position: relative; }
+  .folder span:not(.hitung) { display: none; }
+  .folder .hitung { position: absolute; top: 2px; right: 2px; min-width: 18px; padding: 0 4px; font-size: .7rem; }
+  .tb-app-nama, .tb-merek-nama { display: none; }
+  .jendela-surat .kolom-baca { padding: 16px 18px 50px; }
+}

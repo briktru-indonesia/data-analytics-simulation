@@ -1,5 +1,5 @@
 /* Layar proyektor 1920×1080: terbaca dari belakang kelas (nama ≥ 32 px, timer ≥ 48 px). */
-.proyektor { position: fixed; inset: 0; background: #12263a; color: #fff; font-size: 32px; overflow: hidden; display: flex; flex-direction: column; }
+.proyektor { position: fixed; inset: 0; background: linear-gradient(140deg, #0f3b4c, #1d6b6a); color: #fff; font-size: 32px; overflow: hidden; display: flex; flex-direction: column; }
 .proyektor h1 { font-size: 56px; margin: 0; }
 .proyektor h2 { font-size: 34px; margin: 0 0 16px; color: #b9cde0; }
 .pr-logo { position: absolute; top: 24px; left: 32px; display: flex; gap: 16px; z-index: 2; }
@@ -35,7 +35,7 @@
 .pr-podium-nama { font-weight: 700; text-align: center; }
 .pr-podium-skor { color: #ffd43b; font-weight: 800; }
 .pr-podium-tiang { width: 100%; display: grid; place-items: center; background: #ffffff22; border-radius: 12px 12px 0 0; font-size: 64px; font-weight: 800; }
-.tingkat-1 .pr-podium-tiang { height: 300px; background: #ffd43b; color: #12263a; }
+.tingkat-1 .pr-podium-tiang { height: 300px; background: #ffd43b; color: #0f3b4c; }
 .tingkat-2 .pr-podium-tiang { height: 220px; }
 .tingkat-3 .pr-podium-tiang { height: 160px; }
 .pr-kompetensi { align-self: center; }

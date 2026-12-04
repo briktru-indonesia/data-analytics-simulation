@@ -101,10 +101,10 @@ export function Main(p: { state: StateTablet; kirim(m: Keluar): boolean; tersamb
         <Jendela judul={folder === 'masuk' ? 'Surat — Kotak Masuk' : 'Surat — Percakapan'} ikon="surat" kelas="jendela-surat" label="Surat">
           <div className="main-isi">
             <nav className="kolom-folder" aria-label="Folder">
-              <button className={`folder${folder === 'masuk' ? ' aktif' : ''}`} onClick={() => pilihFolder('masuk')}>
+              <button className={`folder${folder === 'masuk' ? ' aktif' : ''}`} onClick={() => pilihFolder('masuk')} title="Kotak Masuk">
                 <Ikon nama="folder" ukuran={18} /> <span>Kotak Masuk</span> {n.surat > 0 && <span className="hitung">{n.surat}</span>}
               </button>
-              <button className={`folder${folder === 'percakapan' ? ' aktif' : ''}`} onClick={() => pilihFolder('percakapan')}>
+              <button className={`folder${folder === 'percakapan' ? ' aktif' : ''}`} onClick={() => pilihFolder('percakapan')} title="Percakapan">
                 <Ikon nama="chat" ukuran={18} /> <span>Percakapan</span>
               </button>
             </nav>
