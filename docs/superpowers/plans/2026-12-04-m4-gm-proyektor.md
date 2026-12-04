@@ -19,6 +19,7 @@
 2. Tombol "Nanti" pada kartu chat **dihapus**. Chat yang belum dijawab tidak bisa ditutup, dan selama itu kotak masuk tidak bisa dibuka; peserta harus mengingat data yang sudah dibaca.
 3. "+1 menit" hanya bisa dipakai sebelum waktu habis (sudah ada di server sejak M3).
 4. Teks harus profesional dan mudah disunting serta di-proofread oleh tim Briktru saat QC prototipe.
+5. **Bonus kecepatan kecil, hanya untuk papan skor.** +0,1 per keputusan bila jawaban **terbaik** dikirim paling lambat 2 menit setelah pesan muncul (maks. 1,0). Jawaban yang tidak terbaik tidak pernah mendapat bonus. Laporan kompetensi, bintang, dan akhir cerita tidak berubah. Spec bagian 8 (kecepatan hanya penentu seri) diperluas dengan aturan ini.
 
 ## Global Constraints
 - Semua teks UI, pesan galat, dan dokumen dalam Bahasa Indonesia.
@@ -115,18 +116,33 @@
 
 ---
 
-### Task 2: Server: state proyektor dan papan skor
+### Task 2: Bonus kecepatan, state proyektor, dan papan skor
 
 **Files:**
 - Create: `server/src/stateProyektor.ts`
-- Modify: `server/src/hub.ts`, `server/src/app.ts`
-- Test: `server/test/proyektor.test.ts`
+- Modify: `engine/src/permainan.ts`, `server/src/sesiGame.ts` (`BarisPeserta.bonus`), `server/src/hub.ts`, `server/src/app.ts`, `web/src/interaksi/PopSkor.tsx`
+- Test: `engine/test/bonus.test.ts`, `server/test/proyektor.test.ts`, `web/test/popSkor.test.ts`
+
+**Bonus kecepatan (mesin, deterministik dari `detik` yang tercatat):**
+```ts
+// engine/src/permainan.ts
+export const BONUS_CEPAT = 0.1;
+export const BATAS_CEPAT_DETIK = 120;
+// HasilJawab: tambah  bonusCepat: number   // 0 atau BONUS_CEPAT
+// TampilanPemain: tambah  bonus: number    // jumlah bonus, dibulatkan 1 desimal
+// Laporan: tambah  bonus: number           // TIDAK ikut skor, persen, bintang, akhir
+```
+- Bonus diberikan bila `hasil.terbaik === true` **dan** `detikJawab - max(munculDetik, detikBergabung) <= BATAS_CEPAT_DETIK`.
+- `detikBergabung` adalah detik permainan saat `Permainan` dibuat (peserta terlambat).
+- Detik permainan berhenti saat jeda, jadi jeda tidak memakan jatah 2 menit.
+- Pembulatan memakai `Math.round(x * 10) / 10` supaya tidak muncul 0,30000000000000004.
 
 **Interfaces:**
 - Consumes: `BarisPeserta`, `MetaSesiGame.modeProyektor` (Task 1).
 - Produces:
   ```ts
-  export interface BarisPapan { peringkat: number; nama: string; grup: string | null; skor: number; persen: number }
+  // BarisPeserta (Task 1) ditambah: bonus: number
+  export interface BarisPapan { peringkat: number; nama: string; grup: string | null; skor: number; bonus: number; total: number; persen: number }  // total = skor + bonus
   export interface StateProyektor {
     status: 'TANPA_SESI' | StatusSesi;
     judul: string | null;                 // judul skenario
@@ -142,15 +158,26 @@
   export function stateProyektor(ctx, nowMs): StateProyektor
   // /ws: { type: 'halo', peran: 'proyektor' } → { type: 'state', state: StateProyektor }
   ```
-- Aturan urutan (spec bagian 8):
-  - skor menurun;
+- Aturan urutan (spec bagian 8 + keputusan 5):
+  - `total` menurun;
   - lalu `detikTerakhir` menaik (`null` paling belakang);
   - lalu nama A–Z.
-- Skor sama dengan waktu sama mendapat peringkat yang sama (1, 2, 2, 4).
+- Total sama dengan waktu sama mendapat peringkat yang sama (1, 2, 2, 4).
 - `rataKompetensi` = rata-rata persen tiap kompetensi seluruh peserta, dibulatkan.
+- Tablet: `PopSkor` menambah label `"⚡ Cepat +0,1"` bila `hasil.bonusCepat > 0`.
 
-- [ ] **Step 1: Tes gagal** `server/test/proyektor.test.ts`:
-  - `"urutkanPapan: skor, lalu jawaban terakhir lebih awal, lalu nama; tanpa jawaban paling akhir"`: masukan `[{nama:'Budi',skor:10,detikTerakhir:900},{nama:'Ani',skor:10,detikTerakhir:600},{nama:'Citra',skor:0,detikTerakhir:null},{nama:'Dodi',skor:10,detikTerakhir:600}]` → nama `['Ani','Dodi','Budi','Citra']`, peringkat `[1,1,3,4]`.
+- [ ] **Step 1: Tes gagal.**
+  - `engine/test/bonus.test.ts` (fixture mini):
+    - `"jawaban terbaik dalam 120 detik → bonusCepat 0,1"`;
+    - `"jawaban terbaik pada detik ke-121 → 0"`;
+    - `"jawaban cukup/keliru secepat apa pun → 0"`;
+    - `"peserta terlambat: jatah dihitung dari detik bergabung"`, dengan Permainan dibuat di detik 600 dan pesan menit 0 dijawab di detik 700 → 0,1;
+    - `"bonus tidak mengubah skor, persen, bintang, akhir; laporan.bonus terisi"`;
+    - `"jumlah 3 bonus = 0,3 tepat"`.
+  - `web/test/popSkor.test.ts` › `labelSkor` dengan `bonusCepat: 0.1` → mengandung `"⚡ Cepat +0,1"`; tanpa bonus → tidak ada label cepat.
+  - `server/test/proyektor.test.ts`:
+    - `"urutkanPapan: total, lalu jawaban terakhir lebih awal, lalu nama; tanpa jawaban paling akhir"`: masukan `[{nama:'Budi',skor:10,bonus:0,detikTerakhir:900},{nama:'Ani',skor:10,bonus:0,detikTerakhir:600},{nama:'Citra',skor:0,bonus:0,detikTerakhir:null},{nama:'Dodi',skor:10,bonus:0,detikTerakhir:600}]` → nama `['Ani','Dodi','Budi','Citra']`, peringkat `[1,1,3,4]`.
+    - `"bonus tidak pernah mengalahkan jawaban lebih tepat"`: `{skor:32,bonus:0}` di atas `{skor:30,bonus:0.9}`, dan `{skor:31,bonus:0.9}` di atas `{skor:31,bonus:0.2}`.
   - `"mode sepuluh memotong 10, mode semua menampilkan semua"` (12 peserta bot).
   - `"rata-rata grup hanya bila ada grup"`.
   - `"proyektor tidak pernah memuat kunci atau jawaban"`: mainkan mini sampai SELESAI, lalu periksa JSON setiap state proyektor yang diterima. Tidak boleh mengandung `"jawaban"`, `"keputusan"`, `"terbaik"`, `"hasil"`, `"barisBenar"`, `"pesan"`.
