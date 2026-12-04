@@ -1,6 +1,7 @@
 # Storyboard 3: PT Kencana Kemasindo, "Salah Shift Malam?"
 
-**Industri:** Manufaktur · **Tingkat:** ★★☆ Menengah · **Durasi:** 40 menit · **Keputusan:** 12
+**Industri:** Manufaktur · **Tingkat:** ★★☆ Menengah · **Durasi:** 30 menit · **Keputusan:** 10
+**Kompetensi (keputusan utama):** RD 2 · KV 2 · ID 3 · MI 3
 
 ## Ringkasan
 
@@ -10,7 +11,7 @@ Pemain berperan sebagai **Analis Data** di tim Operational Excellence.
 
 **Kebenaran tersembunyi:**
 - Shift malam **terlihat** lebih buruk (3,36% vs 1,40%), tapi itu karena shift malam mengerjakan **80% produk Lini B yang sulit**. Di **masing-masing lini, shift malam justru lebih baik** (paradoks Simpson).
-- Dua penyebab nyata: **tinta dari pemasok baru** (cacat cetak buram melonjak sejak minggu 41) dan **kelembapan gudang** musim hujan (lem lepas).
+- Penyebab utama: **tinta dari pemasok baru** sejak minggu 41 (cacat cetak buram melonjak). Lem lepas ikut naik karena gudang lembap di musim hujan.
 - Data downtime mesin mengandung **outlier 9.999 menit** (kode reset sensor), sehingga mesin tampak rusak parah.
 
 ## Tokoh
@@ -25,12 +26,12 @@ Pemain berperan sebagai **Analis Data** di tim Operational Excellence.
 
 ## Data lampiran
 
-| File | Isi | Jebakan |
+| Lampiran | Isi | Jebakan |
 |---|---|---|
-| `cacat_oktober.xlsx` | Cacat per jenis, per lini, per shift | Agregat per shift menyesatkan (Simpson) |
-| `downtime_mesin.xlsx` | Downtime harian 30 hari | Satu hari tercatat **9.999 menit** (kode reset sensor) |
-| `cacat_mingguan.png` | Peta kendali 20 minggu | Minggu 41–42 di luar batas kendali; sisanya variasi wajar |
-| `kelembapan_vs_lem.png` | Diagram sebar kelembapan gudang vs cacat lem lepas | Korelasi kuat **dan** ada mekanisme fisik (perlu uji) |
+| `cacat_jenis` (tabel) | Cacat Oktober per jenis | — |
+| `shift_lini` (tabel) | Cacat per shift × lini | Agregat per shift menyesatkan (Simpson) |
+| `downtime_mesin` (tabel) | Downtime harian mesin cetak, 30 hari | 17 Oktober tercatat **9.999 menit** (kode reset sensor) |
+| `cacat_mingguan` (grafik) | Cacat mingguan 20 minggu | Minggu 41–42 di luar batas kendali; sisanya variasi wajar |
 
 **Tabel shift × lini (Oktober)**
 
@@ -40,134 +41,110 @@ Pemain berperan sebagai **Analis Data** di tim Operational Excellence.
 | **Shift malam** | 2.000 / 16 / **0,8%** | 8.000 / 320 / **4,0%** | 10.000 / 336 / **3,36%** |
 
 **Jenis cacat Oktober:** cetak buram 42%, lem lepas 31%, ukuran meleset 12%, sobek 8%, lainnya 7%.
+**Downtime:** 29 hari normal rata-rata 47 menit (median 48); dengan baris 9.999, rata-rata menjadi 379 menit.
+
+Notasi: `ID+3 ▲10` = Interpretasi Data +3 poin, Kepercayaan Pimpinan naik 10. **Tebal** = pilihan terbaik. *Chat langsung* harus dijawab dalam **1 menit**.
 
 ---
 
 ## Alur
 
-### B1 · Menit 00 · Email · Pak Joko: "Hentikan shift malam?"
+### K1 · Menit 00 · Email · Pak Joko: "Hentikan shift malam?" · **MI**
 > Nirwana Foods komplain: cacat naik ke 2,4%. Dari laporan, shift malam paling banyak cacat. Saya berencana menghentikan shift malam mulai minggu depan. Tolong konfirmasi dengan data.
 
 | Pilihan | Skor | Balasan Joko |
 |---|---|---|
-| A. "Siap Pak, saya buat data pendukungnya." | PB+0 ▼10 | "Bagus." *(pemain terjebak mencari pembenaran)* |
-| **B. "Sebelum memutuskan, saya pecah cacatnya per jenis, per lini, dan per minggu, lalu cek apa yang berubah sejak September. Shift malam mungkin terlihat buruk karena hal lain."** | **PB+3 ▲10** | "Oke, tapi saya tunggu jawabannya hari ini." |
-| C. "Saya tanya ke Teguh dulu, Pak." | PB+1 | "Teguh pasti membela timnya." |
+| A. "Siap Pak, saya buat data pendukungnya." | MI+0 ▼10 | "Bagus." *(pemain terjebak mencari pembenaran)* |
+| **B. "Sebelum memutuskan, saya pecah cacatnya per jenis, per lini, dan per minggu, lalu cek apa yang berubah sejak September. Shift malam mungkin terlihat buruk karena hal lain."** | **MI+3 ▲10** | "Oke, tapi saya tunggu jawabannya hari ini." |
+| C. "Saya tanya ke Teguh dulu, Pak." | MI+1 | "Teguh pasti membela timnya." |
 
-### B2 · Menit 03 · Email · Ibu Dewi (QC): data cacat
-> Data cacat Oktober terlampir. Saya perlu satu grafik untuk menentukan jenis cacat mana yang harus diprioritaskan. 📎 `cacat_oktober.xlsx`
-
-**Interaksi:** Pilih grafik
+### K2 · Menit 02 · Email · Ibu Dewi (QC): prioritas cacat · **RD** · *Pilih grafik*
+> Data cacat Oktober terlampir. Saya perlu satu grafik untuk menentukan jenis cacat mana yang harus diprioritaskan. 📎 `cacat_jenis`
 
 | Pilihan | Skor |
 |---|---|
-| **A. Diagram Pareto: batang jenis cacat diurutkan dari terbesar + garis kumulatif** | **VD+3 ▲5** |
-| B. Diagram pie 5 irisan | VD+1 |
-| C. Grafik garis jenis cacat | VD+0 |
+| **A. Diagram Pareto: batang jenis cacat diurutkan dari terbesar + garis kumulatif** | **RD+3 ▲5** |
+| B. Diagram pie 5 irisan | RD+1 |
+| C. Grafik garis jenis cacat | RD+0 |
 
-### B3 · Menit 06 · Chat langsung · Ibu Dewi
+### K3 · Menit 04 · Chat langsung · Ibu Dewi · **ID** · *Isi angka*
 > Dewi: Dari Pareto itu, berapa persen total cacat yang berasal dari 2 jenis teratas?
 
-**Interaksi:** Isi angka. Jawaban **73%**.
+Jawaban **73** (toleransi 0).
 
-| Jawaban | Skor | Balasan Dewi |
+| Hasil | Skor | Balasan Dewi |
 |---|---|---|
-| **73%** | **AI+3 ▲5** | "Tepat. Fokus ke cetak buram dan lem lepas, tiga perempat masalah selesai." |
-| Lainnya | AI+0 | "42 + 31 = 73." |
+| **Benar** | **ID+3 ▲5** | "Tepat. Fokus ke cetak buram dan lem lepas, tiga perempat masalah selesai." |
+| Salah / lewat 1 menit | ID+0 | "42 + 31 = 73." |
 
-### B4 · Menit 09 · Chat langsung · Pak Joko
-> Joko: Saya sudah lihat datanya. Shift malam 3,36%, shift pagi 1,40%. Lebih dari dua kali lipat! Jelas kan?
-
-Pemain bisa membuka tabel shift × lini.
+### K4 · Menit 07 · Chat langsung · Pak Joko · **ID**
+> Joko: Saya sudah lihat datanya. Shift malam 3,36%, shift pagi 1,40%. Lebih dari dua kali lipat! Jelas kan? 📎 `shift_lini`
 
 | Pilihan | Skor | Balasan Joko |
 |---|---|---|
-| A. "Jelas Pak, shift malam bermasalah." | AI+0 ▼15 | "Saya kirim memo ke HR." *(Teguh mengirim email protes di menit 12)* |
-| **B. "Kalau dilihat per lini, shift malam justru lebih baik di kedua lini (0,8% vs 1,0%, dan 4,0% vs 5,0%). Angka totalnya tinggi karena 80% produksi malam adalah Lini B yang memang sulit."** | **AI+3 ▲15** | "…Saya tidak sadar jadwalnya begitu. Jadi apa penyebabnya?" |
-| C. "Bedanya tidak signifikan, Pak." | AI+0 ▼5 | "Dua kali lipat tidak signifikan?" |
+| A. "Jelas Pak, shift malam bermasalah." | ID+0 ▼15 | "Saya kirim memo ke HR." *(Teguh mengirim email protes di menit 10)* |
+| **B. "Kalau dilihat per lini, shift malam justru lebih baik di kedua lini (0,8% vs 1,0%, dan 4,0% vs 5,0%). Angka totalnya tinggi karena 80% produksi malam adalah Lini B yang memang sulit."** | **ID+3 ▲15** | "…Saya tidak sadar jadwalnya begitu. Jadi apa penyebabnya?" |
+| C. "Bedanya tidak signifikan, Pak." | ID+0 ▼5 | "Dua kali lipat tidak signifikan?" |
+| *(lewat 1 menit)* | ID+0 ▼10 | "Tidak ada bantahan, berarti saya benar." |
 
-### B5 · Menit 12 · Email · Fajar (Maintenance): "Mesin kita sudah tua"
-> Rata-rata downtime mesin cetak Oktober **379 menit per hari**. Itu lebih dari 6 jam! Saya usul beli mesin cetak baru Rp4 miliar. 📎 `downtime_mesin.xlsx`
+### K5 · Menit 10 · Email · Fajar (Maintenance): "Mesin kita sudah tua" · **ID** · *Tandai data*
+> Rata-rata downtime mesin cetak Oktober **379 menit per hari**. Itu lebih dari 6 jam! Saya usul beli mesin cetak baru Rp4 miliar. Kalau kamu ragu, tandai saja baris yang menurutmu janggal. 📎 `downtime_mesin`
 
-**Interaksi:** Tandai data, lalu pilih tindakan. Baris tanggal 17 Oktober bernilai **9.999** (**KD+1** bila ditandai).
-
-| Tindakan | Skor | Balasan Fajar |
+| Hasil | Skor | Balasan Fajar |
 |---|---|---|
-| A. "Setuju, 6 jam per hari itu parah." | KD+0 ▼10 | — |
-| **B. "Ada nilai 9.999 menit di 17 Oktober, itu lebih dari 24 jam, kemungkinan kode error sensor. Tanpa itu, rata-ratanya 47 menit per hari (median 48). Bisa dicek?"** | **KD+2 ▲10** | "Astaga, itu kode reset panel. Betul, downtime normal 45–50 menit. Usulan mesin baru saya tarik dulu." |
-| C. "Pakai median saja tanpa dicek." | KD+1 | "Oke…" |
+| **Tepat:** hanya baris 17 Oktober (9.999 menit) | **ID+3 ▲10** | "Astaga, itu kode reset panel, lebih dari 24 jam sehari mana mungkin. Tanpa itu rata-ratanya 47 menit. Usulan mesin baru saya tarik dulu." |
+| Sebagian: 17 Oktober + beberapa baris normal | ID+1 | "17 Oktober memang kode reset. Yang lain normal kok, 40–55 menit." |
+| Salah / tidak menandai 17 Oktober | ID+0 ▼10 | "Berarti setuju ya, mesin baru?" |
 
-### B6 · Menit 15 · Email · Ibu Dewi: "Naik-turunnya normal?"
-> Ini peta kendali cacat mingguan 20 minggu terakhir. Setiap minggu angkanya naik-turun. Mana yang perlu diselidiki? 📎 `cacat_mingguan.png`
+### K6 · Menit 13 · Email · Ibu Dewi: "Mana yang perlu diselidiki?" · **KV** · *Perbaiki grafik ini*
+> Ini grafik cacat mingguan 20 minggu. Setiap minggu angkanya naik-turun dan Pak Joko jadi panik tiap kali naik sedikit. Bagaimana supaya grafiknya langsung menunjukkan minggu mana yang perlu diselidiki? 📎 `cacat_mingguan`
 
-Isi: minggu 22–40 di rentang 1,3–1,8% (batas kendali atas 2,0%). Minggu 41 = 2,9%, minggu 42 = 2,7%.
+| Pilihan | Skor | Balasan Dewi |
+|---|---|---|
+| **A. Tambah garis batas kendali atas (2,0%) dan rata-rata, beri warna mencolok hanya pada titik di luar batas (minggu 41–42), sisanya abu-abu** | **KV+3 ▲10** | "Sekarang jelas: naik-turun 1,3–1,8% itu wajar. Ada sesuatu yang mulai di minggu 41." |
+| B. Beri warna berbeda untuk setiap minggu | KV+0 ▼5 | "Jadi seperti pelangi, makin bingung." |
+| C. Tambah label angka di setiap titik | KV+1 | "Lengkap, tapi orang tetap tidak tahu mana yang tidak wajar." |
 
-| Pilihan | Skor |
-|---|---|
-| A. Setiap minggu yang naik harus diselidiki | AI+1 |
-| **B. Naik-turun 1,3–1,8% adalah variasi wajar. Minggu 41–42 di luar batas kendali: ada penyebab khusus yang mulai minggu 41** | **AI+3 ▲10** |
-| C. Semuanya fluktuasi biasa | AI+0 ▼5 |
-
-### B7 · Menit 18 · Chat langsung · Ibu Dewi
+### K7 · Menit 16 · Chat langsung · Ibu Dewi: tinta baru · **MI**
 > Dewi: Info dari Purchasing: mulai minggu 41 kita pakai tinta dari pemasok baru, lebih murah 12%. Dan cacat terbesar memang cetak buram. Kamu mau usul apa?
 
 | Pilihan | Skor | Balasan Dewi |
 |---|---|---|
-| A. "Ganti semua tinta ke pemasok lama hari ini." | PB+1 | "Purchasing akan tanya buktinya." |
-| **B. "Uji cepat: satu mesin pakai tinta lama, satu mesin tinta baru, produk dan shift sama, selama 3 hari. Bandingkan cacat cetak buram."** | **PB+3 ▲10** | "Itu bukti yang bisa diterima semua pihak. Saya atur." |
-| C. "Kebetulan saja, tintanya pasti tidak masalah." | PB+0 ▼5 | "Hmm." |
+| A. "Ganti semua tinta ke pemasok lama hari ini." | MI+1 | "Purchasing akan tanya buktinya." |
+| **B. "Uji cepat: satu mesin pakai tinta lama, satu mesin tinta baru, produk dan shift sama, selama 3 hari. Bandingkan cacat cetak buram."** | **MI+3 ▲10** | "Itu bukti yang bisa diterima semua pihak. Saya atur." |
+| C. "Kebetulan saja, tintanya pasti tidak masalah." | MI+0 ▼5 | "Hmm." |
+| *(lewat 1 menit)* | MI+0 ▼5 | "Oke, saya putuskan sendiri dengan Purchasing." |
 
-### B8 · Menit 21 · Email · Fajar: kelembapan gudang
-> Saya iseng plot kelembapan gudang vs cacat lem lepas. Korelasinya kuat (r = 0,71)! Usul: pasang dehumidifier di 4 gudang, Rp1,2 miliar. 📎 `kelembapan_vs_lem.png`
-
-| Pilihan | Skor | Balasan Fajar |
-|---|---|---|
-| A. "Korelasi bukan sebab-akibat, abaikan saja." | AI+0 ▼5 | "Tapi lem memang tidak kering kalau lembap…" |
-| **B. "Masuk akal secara fisik: lem butuh kering. Tapi sebelum Rp1,2 M, uji dulu satu dehumidifier sewaan di satu gudang selama 2 minggu dan bandingkan dengan gudang lain."** | **AI+2 IR+1 ▲10** | "Setuju, sewa cuma Rp15 juta." |
-| C. "Langsung beli untuk 4 gudang." | AI+0 | "Siap!" *(Joko nanti: "Siapa yang setujui Rp1,2 M?")* |
-
-### B9 · Menit 24 · Email · Ms. Clara Tan (klien)
+### K8 · Menit 19 · Email · Ms. Clara Tan (klien): "Satu grafik untuk manajemen kami" · **RD** · *Pilih grafik*
 > Kami butuh penjelasan resmi dan bukti perbaikan sebelum Jumat. Tolong kirim satu grafik yang bisa saya bawa ke manajemen kami.
 
-**Interaksi:** Pilih grafik
-
 | Pilihan | Skor |
 |---|---|
-| A. Dasbor internal 15 metrik | VD+0 ▼5 |
-| **B. Grafik cacat mingguan 20 minggu dengan batas kendali, anotasi "tinta baru mulai minggu 41" dan "uji perbaikan minggu 43"** | **VD+3 ▲10** |
-| C. Diagram batang 3D cacat per shift | VD+0 ▼10 |
+| A. Dasbor internal 15 metrik | RD+0 ▼5 |
+| **B. Grafik garis cacat mingguan 20 minggu dengan batas kendali** | **RD+3 ▲5** |
+| C. Diagram batang cacat per shift | RD+0 ▼10 · *(mengulang kesalahan Simpson)* |
 
-### B10 · Menit 28 · Email MENDESAK · Pak Joko
-> HR menunggu konfirmasi saya soal shift malam. Jawab dalam **3 menit**: dihentikan atau tidak?
+### K9 · Menit 22 · Email · Ms. Clara Tan: "Manajemen kami tidak membaca grafik teknis" · **KV** · *Perbaiki grafik ini*
+> Terima kasih. Tapi manajemen kami bukan orang pabrik. Apa yang bisa Anda tambahkan supaya mereka paham ceritanya tanpa penjelasan lisan?
 
-**Batas waktu:** 3 menit. Jika lewat: IR+0 ▼15, memo penghentian shift malam terkirim.
-
-| Pilihan | Skor |
-|---|---|
-| A. "Hentikan, Pak, untuk berjaga-jaga." | IR+0 ▼15 |
-| **B. "Jangan dihentikan, Pak. Per lini, shift malam lebih baik. Penyebab utama: tinta pemasok baru (sedang diuji) dan kelembapan gudang (sedang diuji)."** | **IR+3 ▲15** |
-| C. "Kurangi separuh dulu, Pak." | IR+1 |
-
-### B11 · Menit 32 · Chat langsung · Teguh (Supervisor Malam)
-> Teguh: Terima kasih sudah membela tim saya pakai data 🙏 Saya mau tempel data cacat **per operator, lengkap dengan nama**, di papan pengumuman supaya mereka termotivasi. Boleh minta datanya?
-
-| Pilihan | Skor | Balasan Teguh |
+| Pilihan | Skor | Balasan Clara |
 |---|---|---|
-| A. "Boleh, saya kirim." | KD+0 ▼10 | *(menit 35, HR: "Ada keluhan operator dipermalukan di papan.")* |
-| **B. "Saya kirim per lini dan per tim saja untuk ditempel. Data per operator saya kirim ke Bapak secara pribadi untuk coaching empat mata."** | **KD+3 ▲5** | "Betul juga, jangan sampai jadi ajang saling menyalahkan." |
-| C. "Tidak boleh, data itu rahasia." | KD+1 | "Lalu bagaimana saya membina tim?" |
+| **A. Judul berisi kesimpulan ("Cacat naik sejak tinta baru di minggu 41; uji perbaikan dimulai minggu 43"), dua anotasi di titik waktunya, dan istilah "batas kendali" diganti "batas normal"** | **KV+3 ▲10** | "Sempurna. Ini bisa langsung saya presentasikan." |
+| B. Tambahkan tabel 20 minggu di bawah grafik | KV+1 | "Datanya lengkap, tapi ceritanya belum ada." |
+| C. Ubah menjadi grafik 3D dengan gradasi warna | KV+0 ▼5 | "Terlihat canggih, tapi saya tidak bisa membacanya." |
 
-### B12 · Menit 35 · Email · Pak Joko: ringkasan untuk direksi
-> Kirim ringkasan untuk rapat direksi besok.
+### K10 · Menit 25 · Email MENDESAK · Pak Joko · **MI** · *Batas 2 menit*
+> HR menunggu konfirmasi saya soal shift malam. Jawab dalam **2 menit**: dihentikan atau tidak?
 
 | Pilihan | Skor |
 |---|---|
-| **A. (1) Shift malam bukan penyebab; per lini justru lebih baik. (2) 73% cacat dari cetak buram dan lem lepas: diduga tinta pemasok baru dan kelembapan gudang; keduanya sedang diuji 3 hari dan 2 minggu. (3) Usulan mesin baru Rp4 M ditunda: downtime riil 47 menit/hari. (4) Laporan ke Nirwana Foods dikirim Jumat.** | **IR+3 ▲10** |
-| B. "Cacat naik karena banyak faktor, kami terus memantau." | IR+0 ▼10 |
-| C. Lampiran 4 file Excel tanpa ringkasan | IR+0 ▼10 |
+| A. "Hentikan, Pak, untuk berjaga-jaga." | MI+0 ▼15 |
+| **B. "Jangan dihentikan, Pak. Per lini, shift malam lebih baik. Penyebab utama tinta pemasok baru (sedang diuji 3 hari), dan usulan mesin baru Rp4 M bisa ditunda: downtime riil 47 menit/hari."** | **MI+3 ▲15** |
+| C. "Kurangi separuh dulu, Pak." | MI+1 |
+| *(lewat 2 menit)* | MI+0 ▼15 · memo penghentian shift malam terkirim |
 
-### B13 · Menit 39 · Email · Ms. Clara Tan (penutup)
-Isi sesuai akhir cerita.
+### Menit 29 · Email · Ms. Clara Tan · penutup
+Isi ditentukan oleh akhir cerita.
 
 ---
 
@@ -184,6 +161,12 @@ Isi sesuai akhir cerita.
 1. **Paradoks Simpson:** angka agregat bisa berbalik arah saat dipecah per kelompok. Selalu tanya "komposisinya sama tidak?"
 2. **Pareto:** sedikit penyebab biasanya menjelaskan sebagian besar masalah.
 3. **Outlier dan kode error** bisa merusak rata-rata. Lihat datanya, jangan langsung menghitung.
-4. **Variasi wajar vs penyebab khusus:** jangan bereaksi pada setiap naik-turun; selidiki yang keluar batas.
-5. **Korelasi + mekanisme** tetap perlu diuji kecil dulu sebelum investasi besar.
-6. **Data kinerja perorangan:** gunakan untuk coaching, bukan untuk mempermalukan.
+4. **Variasi wajar vs penyebab khusus:** garis batas kendali membantu orang tidak bereaksi pada setiap naik-turun.
+5. **Uji kecil** (tinta lama vs baru) sebelum keputusan besar.
+6. **Sesuaikan grafik dengan pembacanya:** untuk klien, judul berisi kesimpulan dan anotasi peristiwa, bukan istilah teknis.
+
+## Perubahan dari draf
+
+- 12 → 10 keputusan. Dibuang: kelembapan gudang vs lem lepas (korelasi; tema serupa ada di skenario SDM), data per operator (privasi; tema serupa ada di Perbankan dan SDM), dan ringkasan direksi (digabung ke email mendesak).
+- Peta kendali menjadi "perbaiki grafik ini" (KV). Grafik untuk klien dipecah: pilih jenis (RD), lalu perbaiki untuk pembaca non-teknis (KV).
+- Downtime menjadi *tandai data* murni. Batas email mendesak 3 → 2 menit.

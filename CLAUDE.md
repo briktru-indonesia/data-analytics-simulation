@@ -3,7 +3,7 @@
 Game simulasi Data Analytics **satu pemain** untuk training korporat Briktru. Peserta memakai Tablet Workbook (Chrome lewat Briktru Kiosk), laptop menjadi server, proyektor menampilkan timer dan papan peringkat.
 
 ## Status
-- **Storyboard draf** 5 skenario ada di `docs/storyboard/` (ikhtisar di `00_Ikhtisar.md`); akan direvisi di M0.
+- **Storyboard M0** 5 skenario di `docs/storyboard/` (ikhtisar di `00_Ikhtisar.md`): sudah direvisi ke 4 kompetensi, 30 menit, 10 keputusan; menunggu tinjauan pemilik.
 - **Desain (disetujui):** `docs/superpowers/specs/2026-12-03-briktru-play-data-analytics-design.md`. Judul "Briktru Play!: Data Analytics Simulation", solo, 30 menit, 4 kompetensi, port 3001, inti bersama Briktru Play! di `packages/core` (sumber utama; Team Trading menerima salinan setelah overhaul-nya).
 - **M1 selesai:** inti bersama (`packages/core`), server dasar di `0.0.0.0:3001`, file Kiosk `kiosk/6. Data Analytics.txt`, sesi + log aksi + pemulihan, `start.bat`, `setup-firewall.bat` (port 3001). Rencana: `docs/superpowers/plans/2026-12-03-m1-m2-fondasi-inti-mesin.md`.
 - **Mesin M2 selesai:** format skenario YAML + pemeriksaan, permainan satu peserta, skor, laporan. Skenario Ritel sebagai file menyusul setelah revisi storyboard (M0) disetujui.

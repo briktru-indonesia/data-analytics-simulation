@@ -8,7 +8,7 @@ Bagian dari keluarga produk **Briktru Play!** bersama Team Trading (`briktru-ind
 
 | Bagian | Status |
 |---|---|
-| Storyboard 5 skenario (`docs/storyboard/`) | Draf; revisi 4 kompetensi & 30 menit (M0) menyusul |
+| Storyboard 5 skenario (`docs/storyboard/`) | M0: revisi 4 kompetensi, 30 menit, 10 keputusan; menunggu tinjauan |
 | Desain (`docs/superpowers/specs/`) | Disetujui |
 | M1: inti bersama + server dasar (port 3001, file Kiosk, sesi, pemulihan) | Selesai |
 | M2: mesin skenario (format YAML, pemeriksaan, permainan, skor, laporan) | Mesin selesai; skenario Ritel menyusul setelah M0 |

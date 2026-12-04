@@ -1,17 +1,18 @@
 # Storyboard 2: Bank Arunika, "Rollback atau Tidak?"
 
-**Industri:** Perbankan digital · **Tingkat:** ★★☆ Menengah · **Durasi:** 40 menit · **Keputusan:** 12
+**Industri:** Perbankan digital · **Tingkat:** ★★☆ Menengah · **Durasi:** 30 menit · **Keputusan:** 10
+**Kompetensi (keputusan utama):** RD 2 · KV 2 · ID 3 · MI 3
 
 ## Ringkasan
 
-**Bank Arunika** baru merilis **aplikasi mobile versi 5.0** pada awal Mei. Dasbor menunjukkan **pengguna aktif bulanan (MAU) turun 20%**, dari 2,0 juta (April) ke 1,6 juta (Mei). Tim Produk panik dan mengusulkan **rollback ke versi 4.x**. Rapat keputusan dengan VP Digital Banking pukul 15.00.
+**Bank Arunika** baru merilis **aplikasi mobile versi 5.0** pada awal Mei. Dasbor menunjukkan **pengguna aktif bulanan (MAU) turun 20%**, dari 2,0 juta (April) ke 1,6 juta (Mei). Tim Produk panik dan mengusulkan **rollback ke versi 4.x**. Rapat keputusan dengan VP Digital Banking sore ini.
 
 Pemain berperan sebagai **Analis Data** di Divisi Digital Banking.
 
 **Kebenaran tersembunyi:**
-- Di update yang sama, definisi "pengguna aktif" di dasbor **berubah** dari *login dalam 30 hari* menjadi *bertransaksi dalam 30 hari*. April dan Mei tidak bisa dibandingkan langsung.
-- Dengan definisi yang sama (login), MAU Mei = 1,9 juta (**−5%**). Tahun lalu, pola April→Mei juga turun **4%** (pasca Lebaran).
-- Masalah nyata dari v5.0 **ada**, tapi kecil dan spesifik: modul kamera baru membuat **gagal verifikasi e-KYC naik dari 5% ke 8%**. Rollback seluruh aplikasi berlebihan; perbaiki modul kamera.
+- Di rilis yang sama, definisi "pengguna aktif" di dasbor **berubah** dari *login dalam 30 hari* menjadi *bertransaksi dalam 30 hari*. April dan Mei tidak bisa dibandingkan langsung.
+- Dengan definisi yang sama (login), MAU Mei = 1,9 juta (**−5%**). Tahun lalu, pola April→Mei juga turun **4%** (pasca-Lebaran).
+- Masalah nyata v5.0 **ada**, tapi kecil dan spesifik: modul kamera baru membuat **gagal verifikasi e-KYC naik dari 5% ke 8%**. Rollback seluruh aplikasi berlebihan; perbaiki modul kamera.
 
 ## Tokoh
 
@@ -25,142 +26,123 @@ Pemain berperan sebagai **Analis Data** di Divisi Digital Banking.
 
 ## Data lampiran
 
-| File | Isi | Jebakan |
+| Lampiran | Isi | Jebakan |
 |---|---|---|
-| `mau_24bulan.xlsx` | MAU bulanan 2 tahun, dua kolom definisi (login & transaksi) | Dasbor memakai kolom berbeda sebelum dan sesudah Mei |
-| `ab_transfer_cepat.xlsx` | Uji A/B fitur "Transfer Cepat" | Hanya **50 pengguna per grup**; selisih konversi = 1 orang |
-| `keluhan_mei.xlsx` | 14 kategori keluhan CS | Terlalu banyak kategori untuk diagram pie |
-| `funnel_onboarding.png` | Unduh 100.000 → Registrasi 72.000 → Verifikasi e-KYC 43.000 → Transaksi pertama 38.000 | Penurunan terbesar di langkah e-KYC (**40%**) |
+| `mau_24bulan` (tabel) | MAU bulanan 2 tahun, dua kolom definisi (login & transaksi) | Dasbor memakai kolom berbeda sebelum dan sesudah Mei |
+| `ab_transfer_cepat` (tabel) | Uji A/B fitur "Transfer Cepat" | Hanya **50 pengguna per varian**; selisih konversi = 1 orang |
+| `keluhan_mei` (grafik pie) | 14 kategori keluhan CS | Terlalu banyak irisan |
+| `onboarding_mei` (tabel) | Unduh 100.000 → Registrasi 72.000 → Verifikasi e-KYC 43.000 → Transaksi pertama 38.000 | Kehilangan terbesar di langkah e-KYC (**40%**) |
+
+Notasi: `ID+3 ▲10` = Interpretasi Data +3 poin, Kepercayaan Pimpinan naik 10. **Tebal** = pilihan terbaik. *Chat langsung* harus dijawab dalam **1 menit**.
 
 ---
 
 ## Alur
 
-### B1 · Menit 00 · Email · Pak Arif: "MAU anjlok 20%"
-> MAU turun 20% sejak v5.0 dirilis. Melati usul rollback. Rollback itu mahal dan memalukan, jadi saya butuh analisismu sebelum jam 3. Mulai dari mana?
+### K1 · Menit 00 · Email · Pak Arif: "MAU anjlok 20%" · **MI**
+> MAU turun 20% sejak v5.0 dirilis. Melati usul rollback. Rollback itu mahal dan memalukan, jadi saya butuh analisismu sebelum rapat sore. Mulai dari mana?
 
 | Pilihan | Skor | Balasan Arif |
 |---|---|---|
-| A. "Saya siapkan rencana rollback, Pak." | PB+0 ▼10 | "Saya belum memutuskan rollback." |
-| **B. "Saya pastikan dulu angka 20% itu membandingkan hal yang sama (definisi, periode), lalu cek pola tahun lalu. Setelah itu saya cari bagian aplikasi mana yang bermasalah."** | **PB+3 ▲10** | "Oke. Cepat ya." |
-| C. "Kita survei pengguna dulu, Pak, kira-kira 2 minggu." | PB+1 ▼5 | "Saya tidak punya 2 minggu." |
+| A. "Saya siapkan rencana rollback, Pak." | MI+0 ▼10 | "Saya belum memutuskan rollback." |
+| **B. "Saya pastikan dulu angka 20% itu membandingkan hal yang sama (definisi, periode) dan cek pola tahun lalu. Setelah itu saya cari bagian aplikasi mana yang bermasalah."** | **MI+3 ▲10** | "Oke. Cepat ya." |
+| C. "Kita survei pengguna dulu, Pak, kira-kira 2 minggu." | MI+1 ▼5 | "Saya tidak punya 2 minggu." |
 
-### B2 · Menit 03 · Chat langsung · Bayu
+### K2 · Menit 02 · Chat langsung · Bayu · **ID**
 > Bayu: Eh, FYI. Di rilis v5.0 tim BI juga mengganti rumus MAU di dasbor. Dulu "login 30 hari", sekarang "transaksi 30 hari". Kamu sudah tahu?
 
 | Pilihan | Skor | Balasan Bayu |
 |---|---|---|
-| A. "Tidak masalah, tren tetap tren." | KD+0 ▼5 | "Hmm, bukan begitu…" |
-| **B. "Wah, berarti April dan Mei tidak bisa dibandingkan. Ada data Mei dengan definisi lama?"** | **KD+3 ▲5** | "Ada! Saya kirim file 24 bulan, dua definisi." 📎 `mau_24bulan.xlsx` |
-| C. "Kalau begitu angka Mei salah, saya abaikan." | KD+1 | "Angkanya benar, definisinya yang beda." |
+| A. "Tidak masalah, tren tetap tren." | ID+0 ▼5 | "Hmm, bukan begitu…" |
+| **B. "Wah, berarti April dan Mei tidak bisa dibandingkan. Ada data Mei dengan definisi lama?"** | **ID+3 ▲10** | "Ada! Dengan definisi login, Mei 1,9 juta, jadi turunnya 5%, bukan 20%. Saya kirim file 24 bulan." 📎 `mau_24bulan` |
+| C. "Kalau begitu angka Mei salah, saya abaikan." | ID+1 | "Angkanya benar, definisinya yang beda. Ini file dua definisi." 📎 `mau_24bulan` |
+| *(lewat 1 menit)* | ID+0 ▼5 | "Sibuk ya? Saya taruh filenya di sini." 📎 `mau_24bulan` |
 
-### B3 · Menit 06 · Lampiran `mau_24bulan.xlsx` · Hitung ulang
-**Interaksi:** Isi angka. "Dengan definisi *login*, MAU April 2,0 juta dan Mei 1,9 juta. Berapa persen penurunannya?" Jawaban **5%** (toleransi ±0,3).
+### K3 · Menit 05 · Email · Pak Arif: "Wajar atau tidak?" · **RD** · *Pilih grafik*
+> Turun 5% pun tetap turun. Tunjukkan ke saya apakah ini wajar. Satu grafik saja.
 
-| Jawaban | Skor |
-|---|---|
-| **4,7–5,3%** | **AI+3 ▲5** |
-| Lainnya | AI+0 (jawaban benar diperlihatkan) |
+| Pilihan | Skor | Balasan Arif |
+|---|---|---|
+| **A. Grafik garis MAU (definisi login) Jan–Jun, dua garis: tahun ini vs tahun lalu, dengan penanda Lebaran** | **RD+3 ▲10** | "Oh, tahun lalu juga turun setelah Lebaran. Jadi tidak separah itu." |
+| B. Dua diagram pie: komposisi pengguna April vs Mei | RD+0 ▼5 | "Saya tidak melihat jawabannya di sini." |
+| C. Tabel 24 baris angka | RD+1 | "Saya tidak sempat membaca 24 baris." |
 
-### B4 · Menit 09 · Email · Pak Arif: grafik pembanding
-> Tunjukkan ke saya apakah penurunan ini wajar. Satu grafik saja.
-
-**Interaksi:** Pilih grafik
-
-| Pilihan | Skor |
-|---|---|
-| **A. Grafik garis MAU (definisi login) Jan–Jun, dua garis: tahun ini vs tahun lalu, dengan penanda Lebaran** | **VD+3 ▲5** |
-| B. Dua diagram pie: komposisi pengguna April vs Mei | VD+0 |
-| C. Tabel 24 baris angka | VD+1 |
-
-Balasan Arif (A): "Oh, tahun lalu juga turun setelah Lebaran. Jadi tidak separah itu."
-
-### B5 · Menit 12 · Email · Melati: "Varian B menang!"
-> Kabar baik di tengah badai: uji A/B fitur Transfer Cepat, varian B konversinya 12% vs varian A 10%. Saya mau rilis B ke semua pengguna minggu ini. Setuju? 📎 `ab_transfer_cepat.xlsx`
+### K4 · Menit 08 · Email · Melati: "Varian B menang!" · **ID**
+> Kabar baik di tengah badai: uji A/B fitur Transfer Cepat, varian B konversinya 12% vs varian A 10%. Saya mau rilis B ke semua pengguna minggu ini. Setuju? 📎 `ab_transfer_cepat`
 
 Lampiran: 50 pengguna per varian. B = 6 konversi, A = 5 konversi.
 
 | Pilihan | Skor | Balasan Melati |
 |---|---|---|
-| A. "Setuju, B lebih baik 20%!" | AI+0 ▼5 | "Siap rilis!" *(Bayu kemudian mengoreksi)* |
-| **B. "Selisihnya hanya 1 orang dari 50. Itu belum bisa dibedakan dari kebetulan. Lanjutkan uji sampai ribuan pengguna per varian sebelum memutuskan."** | **AI+3 ▲10** | "Duh, iya ya. Saya perpanjang ujinya." |
-| C. "Uji A/B tidak berguna, kita pakai intuisi saja." | AI+0 ▼5 | "…" |
+| A. "Setuju, B lebih baik 20%!" | ID+0 ▼5 | "Siap rilis!" *(Bayu kemudian mengoreksi)* |
+| **B. "Selisihnya hanya 1 orang dari 50. Itu belum bisa dibedakan dari kebetulan. Lanjutkan uji sampai ribuan pengguna per varian sebelum memutuskan."** | **ID+3 ▲10** | "Duh, iya ya. Saya perpanjang ujinya." |
+| C. "Uji A/B tidak berguna, kita pakai intuisi saja." | ID+0 ▼5 | "…" |
 
-### B6 · Menit 15 · Chat langsung · Melati: permintaan data nasabah
-> Melati: Satu lagi, vendor survei butuh daftar 500 nasabah yang berhenti pakai aplikasi: nama, no HP, dan saldo. Kirim ke WA vendornya ya, biar cepat. Nomornya 0812-xxxx.
+### K5 · Menit 11 · Chat langsung · Melati: permintaan data nasabah · **ID**
+> Melati: Satu lagi, vendor survei butuh daftar 500 nasabah yang berhenti pakai aplikasi: nama, no HP, dan saldo. Kirim ke WA vendornya ya, biar cepat.
 
 | Pilihan | Skor | Balasan |
 |---|---|---|
-| A. Kirim saja, vendor sudah kontrak | KD+0 ▼15 | Ibu Lina (email, menit 18): "Saya menerima laporan data nasabah dikirim lewat WhatsApp. Ini pelanggaran serius." |
-| **B. "Tidak lewat WA ya. Saya ajukan ke Ibu Lina (Kepatuhan) dulu. Vendor cukup dapat ID survei dan no HP lewat jalur resmi; saldo tidak perlu."** | **KD+3 ▲10** | Ibu Lina (email): "Terima kasih sudah melibatkan kami. Saya setujui versi tanpa saldo melalui SFTP resmi." |
-| C. Kirim lewat email pribadi, lebih aman dari WA | KD+0 ▼10 | Ibu Lina: "Email pribadi juga bukan jalur resmi." |
+| A. Kirim saja, vendor sudah kontrak | ID+0 ▼15 | Ibu Lina (email, menit 13): "Saya menerima laporan data nasabah dikirim lewat WhatsApp. Ini pelanggaran serius." |
+| **B. "Tidak lewat WA ya. Saya ajukan ke Ibu Lina (Kepatuhan) dulu. Vendor cukup dapat ID survei dan no HP lewat jalur resmi; saldo tidak perlu."** | **ID+3 ▲10** | Ibu Lina (email, menit 13): "Terima kasih sudah melibatkan kami. Saya setujui versi tanpa saldo melalui SFTP resmi." |
+| C. Kirim lewat email pribadi, lebih aman dari WA | ID+0 ▼10 | Ibu Lina: "Email pribadi juga bukan jalur resmi." |
+| *(lewat 1 menit)* | ID+0 ▼5 | Melati: "Ya sudah, saya minta tim lain saja." |
 
-### B7 · Menit 18 · Email · Rizky (CS): keluhan nasabah
-> Keluhan Mei naik 35%. Ada 14 kategori. Bisa dibuatkan grafik untuk rapat nanti? 📎 `keluhan_mei.xlsx`
-
-**Interaksi:** Pilih grafik
-
-| Pilihan | Skor |
-|---|---|
-| A. Diagram pie 14 irisan | VD+0 |
-| **B. Diagram batang horizontal, diurutkan dari terbesar, 5 kategori teratas + "Lainnya"** | **VD+3 ▲5** |
-| C. Awan kata (word cloud) | VD+1 |
-
-Grafik B menampilkan **"Gagal verifikasi wajah/KTP"** sebagai keluhan teratas, membuka B8.
-
-### B8 · Menit 21 · Lampiran `funnel_onboarding.png` · Cari kebocoran
-**Interaksi:** Tandai data. "Ketuk langkah dengan persentase kehilangan pengguna terbesar."
-
-| Jawaban | Skor |
-|---|---|
-| **Registrasi → Verifikasi e-KYC (72.000 → 43.000, hilang 40%)** | **AI+3 ▲5** |
-| Unduh → Registrasi (hilang 28%) | AI+1 |
-| Verifikasi → Transaksi pertama (hilang 12%) | AI+0 |
-
-Setelah menjawab, Bayu mengirim chat: "Tim QA bilang modul kamera e-KYC diganti di v5.0. Kebetulan?"
-
-### B9 · Menit 24 · Chat langsung · Rizky
-> Rizky: Data QA bilang tingkat gagal verifikasi naik dari 5% ke 8%. Cuma naik 3%, kecil kan?
+### K6 · Menit 14 · Email · Rizky (CS): grafik keluhan · **KV** · *Perbaiki grafik ini*
+> Keluhan Mei naik 35%. Saya sudah buat grafik untuk rapat, tapi kok rasanya susah dibaca ya? 📎 `keluhan_mei` (pie 14 irisan, warna acak, legenda di samping)
 
 | Pilihan | Skor | Balasan Rizky |
 |---|---|---|
-| A. "Iya, cuma 3%." | AI+0 ▼5 | "Oke…" |
-| **B. "Naik 3 *poin persentase*, artinya 60% lebih banyak orang gagal verifikasi dibanding sebelumnya. Itu besar."** | **AI+3 ▲5** | "Wah, pantas antrean CS saya penuh." |
-| C. "Naik 8%." | AI+0 | "Hah?" |
+| A. Biarkan pie, beri label persen di setiap irisan | KV+1 | "Labelnya bertumpuk di irisan kecil…" |
+| **B. Ubah ke batang horizontal diurutkan dari terbesar: 5 kategori teratas + "Lainnya", satu warna, kategori teratas ditonjolkan** | **KV+3 ▲5** | "Langsung kelihatan: 'Gagal verifikasi wajah/KTP' paling banyak!" |
+| C. Ganti jadi pie 3D supaya lebih menarik | KV+0 ▼5 | "Hmm, malah makin susah." |
 
-### B10 · Menit 27 · Email MENDESAK · Pak Arif: rapat dimajukan
-> Rapat dimajukan ke SEKARANG. Saya butuh satu kalimat dalam **3 menit**: rollback atau tidak?
+### K7 · Menit 17 · Email · Bayu: "Di mana nasabah baru hilang?" · **RD** · *Pilih grafik*
+> Keluhan teratas soal verifikasi. Ini data onboarding Mei. Grafik apa yang paling cepat menunjukkan di langkah mana nasabah baru hilang? 📎 `onboarding_mei`
 
-**Batas waktu:** 3 menit. Jika lewat: IR+0 ▼15 dan Arif menulis "Saya putuskan tanpa analisismu."
+| Pilihan | Skor | Balasan Bayu |
+|---|---|---|
+| **A. Batang horizontal per langkah (100.000 → 72.000 → 43.000 → 38.000) dengan label persen hilang di antara langkah** | **RD+3 ▲5** | "Jelas: 40% hilang di e-KYC. Tim QA bilang modul kamera e-KYC diganti di v5.0. Kebetulan?" |
+| B. Grafik garis jumlah unduhan harian | RD+0 | "Ini tren unduhan, bukan di mana mereka hilang." |
+| C. Diagram pie 4 langkah | RD+0 ▼5 | "Langkahnya berurutan, bukan bagian dari satu kue." |
+
+### K8 · Menit 20 · Chat langsung · Rizky: judul slide · **KV**
+> Rizky: Data QA: gagal verifikasi naik dari 5% ke 8%. Judul slide saya "Gagal verifikasi naik 3%". Cuma 3%, kecil kan?
+
+| Pilihan | Skor | Balasan Rizky |
+|---|---|---|
+| A. "Iya, judulnya sudah pas." | KV+0 ▼5 | "Oke…" |
+| **B. "Ganti judulnya: 'Gagal verifikasi naik dari 5% ke 8% (+3 poin persen, 60% lebih banyak nasabah gagal)'. Itu besar."** | **KV+3 ID+1 ▲5** | "Wah, pantas antrean CS saya penuh." |
+| C. "Tulis saja 'naik 8%'." | KV+0 ▼5 | "Hah? Bukannya jadi 8%?" |
+| *(lewat 1 menit)* | KV+0 | "Ya sudah, saya kirim apa adanya." |
+
+### K9 · Menit 23 · Email MENDESAK · Pak Arif: rapat dimajukan · **MI** · *Batas 2 menit*
+> Rapat dimajukan ke SEKARANG. Saya butuh satu kalimat dalam **2 menit**: rollback atau tidak?
 
 | Pilihan | Skor |
 |---|---|
-| A. "Rollback, Pak. MAU turun 20%." | IR+0 ▼15 |
-| **B. "Jangan rollback, Pak. Penurunan sebenarnya ±5% dan mirip pola pasca-Lebaran tahun lalu. Masalah nyata v5.0 ada di modul kamera e-KYC (gagal verifikasi naik 5%→8%); perbaiki modul itu saja."** | **IR+3 ▲15** |
-| C. "Belum bisa disimpulkan, Pak, perlu waktu seminggu lagi." | IR+1 ▼5 |
+| A. "Rollback, Pak. MAU turun 20%." | MI+0 ▼15 |
+| **B. "Jangan rollback, Pak. Penurunan sebenarnya ±5% dan mirip pola pasca-Lebaran tahun lalu. Masalah nyata v5.0 ada di modul kamera e-KYC (gagal verifikasi naik 5%→8%); perbaiki modul itu saja."** | **MI+3 ▲15** |
+| C. "Belum bisa disimpulkan, Pak, perlu waktu seminggu lagi." | MI+1 ▼5 |
+| *(lewat 2 menit)* | MI+0 ▼15 · Arif: "Saya putuskan tanpa analisismu." |
 
-### B11 · Menit 31 · Email · Ibu Lina: dasbor yang membingungkan
-> Rapat tadi hampir salah ambil keputusan karena dasbor. Apa usulanmu supaya tidak terulang?
-
-| Pilihan | Skor |
-|---|---|
-| A. Kembalikan saja ke definisi lama | KD+1 |
-| **B. Tetapkan satu definisi resmi MAU di kamus data; selama transisi tampilkan kedua definisi berdampingan dengan catatan tanggal perubahan** | **KD+3 ▲10** |
-| C. Hapus metrik MAU dari dasbor | KD+0 ▼5 |
-
-### B12 · Menit 35 · Email · Pak Arif: ringkasan untuk Direksi
+### K10 · Menit 26 · Email · Pak Arif: ringkasan untuk Direksi · **MI** · *Urutkan*
 > Direksi minta ringkasan tertulis. Urutkan poin-poin berikut dari yang paling penting.
 
-**Interaksi:** Urutkan (4 poin). Urutan terbaik:
+Urutan terbaik:
 1. Tidak perlu rollback; penurunan riil ±5% dan bersifat musiman.
 2. Perbaiki modul kamera e-KYC (gagal verifikasi naik 60%); target kembali ke 5% dalam 2 minggu.
-3. Satu definisi MAU resmi di dasbor.
-4. Uji A/B Transfer Cepat diperpanjang sampai sampel cukup.
+3. Satu definisi MAU resmi di dasbor; selama transisi tampilkan kedua definisi berdampingan.
+4. Uji A/B Transfer Cepat diperpanjang sampai sampelnya cukup.
 
-Skor: urutan tepat **IR+3 ▲10**; poin 1–2 tepat **IR+2**; lainnya **IR+0**.
+| Hasil | Skor |
+|---|---|
+| **Urutan tepat** | **MI+3 ▲10** |
+| Dua teratas tepat | MI+1 |
+| Lainnya | MI+0 ▼5 |
 
-### B13 · Menit 39 · Email · Pak Arif (penutup)
-Isi sesuai akhir cerita.
+### Menit 29 · Email · Pak Arif · penutup
+Isi ditentukan oleh akhir cerita.
 
 ---
 
@@ -177,6 +159,12 @@ Isi sesuai akhir cerita.
 1. **Definisi metrik** harus sama sebelum membandingkan. Perubahan definisi diam-diam adalah sumber kesalahan paling umum di dasbor.
 2. **Musiman:** selalu bandingkan dengan periode yang sama tahun lalu (Lebaran, akhir tahun, gajian).
 3. **Ukuran sampel:** selisih 1 orang dari 50 bukan bukti.
-4. **Poin persentase vs persen:** 5% → 8% = naik 3 poin = naik 60%.
-5. **Privasi data nasabah:** jalur resmi, minimal data, libatkan Kepatuhan (UU PDP).
-6. **Funnel** menunjukkan di mana pengguna hilang; jangan perbaiki semuanya, perbaiki langkah yang bocor.
+4. **Poin persentase vs persen:** 5% → 8% = naik 3 poin = naik 60%. Tulis keduanya di judul.
+5. **Privasi data nasabah:** jalur resmi, data seminimal mungkin, libatkan Kepatuhan (UU PDP).
+6. **Pie dengan banyak irisan** sulit dibaca; batang diurutkan lebih cepat dipahami. Untuk langkah berurutan (funnel), tunjukkan di mana yang hilang.
+
+## Perubahan dari draf
+
+- 12 → 10 keputusan. Dibuang: hitung ulang 5% (angkanya kini disebut Bayu) dan usulan perbaikan dasbor (digabung ke poin 3 ringkasan).
+- Grafik keluhan menjadi "perbaiki grafik ini" (KV). Funnel menjadi "pilih grafik" (RD). Poin persen menjadi soal judul slide (KV + ID).
+- Batas email mendesak 3 → 2 menit, menyesuaikan durasi 30 menit.
