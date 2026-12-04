@@ -5,7 +5,7 @@ import { randomBytes } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { RegistriTablet, Sesi, TimerPermainan, type OpTimer, type ParamKiosk, type Penerap, type SessionStore, type StatusTimer } from '@briktru-play/core/server';
-import { GameError, Permainan, type HasilJawab, type Jawaban, type JenisAkhir, type Laporan, type Skenario, type TampilanPemain, type Tokoh } from '@data-analytics/engine';
+import { GameError, KOMPETENSI, Permainan, type Kompetensi, type HasilJawab, type Jawaban, type JenisAkhir, type Laporan, type Skenario, type TampilanPemain, type Tokoh } from '@data-analytics/engine';
 import { muatSkenarioDariFolder } from './skenario.ts';
 
 export const MAKS_PESERTA = 28;
@@ -28,6 +28,8 @@ export interface BarisPeserta {
   nama: string;
   grup: string | null;
   skor: number;
+  /** Bonus kecepatan (papan skor saja). */
+  bonus: number;
   persen: number;
   dijawab: number;
   detikTerakhir: number | null;
@@ -234,12 +236,20 @@ export class SesiGame {
           nama: t.nama,
           grup: t.grup,
           skor: tp.skor,
+          bonus: tp.bonus,
           persen: p.laporan(d).persen,
           dijawab: p.jumlahDijawab(),
           detikTerakhir: p.detikJawabTerakhir(),
         };
       })
       .sort((a, b) => urutTablet(a.tablet, b.tablet));
+  }
+
+  /** Rata-rata persen tiap kompetensi seluruh peserta (dibulatkan); 0 bila belum ada peserta. */
+  rataKompetensi(nowMs = Date.now()): Record<Kompetensi, number> {
+    const d = this.state.timer.detik(nowMs);
+    const lap = [...this.state.pemain.values()].map((p) => p.laporan(d));
+    return Object.fromEntries(KOMPETENSI.map((k) => [k, lap.length ? Math.round(lap.reduce((a, l) => a + l.kompetensi[k].persen, 0) / lap.length) : 0])) as Record<Kompetensi, number>;
   }
 
   close() {

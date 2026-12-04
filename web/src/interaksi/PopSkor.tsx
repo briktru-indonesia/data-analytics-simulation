@@ -6,6 +6,7 @@ import type { HasilTerakhir } from '../server.ts';
 export function labelSkor(h: NonNullable<HasilTerakhir['hasil']>): { teks: string; naik: boolean }[] {
   const out: { teks: string; naik: boolean }[] = [];
   for (const k of KOMPETENSI) if ((h.poin[k] ?? 0) > 0) out.push({ teks: `+${h.poin[k]} ${NAMA_KOMPETENSI[k]}`, naik: true });
+  if (h.bonusCepat > 0) out.push({ teks: `⚡ Cepat +${String(h.bonusCepat).replace('.', ',')}`, naik: true });
   if (h.kepercayaan) out.push({ teks: `Kepercayaan ${h.kepercayaan > 0 ? '+' : '−'}${Math.abs(h.kepercayaan)}`, naik: h.kepercayaan > 0 });
   return out;
 }

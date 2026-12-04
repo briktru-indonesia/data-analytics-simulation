@@ -6,6 +6,10 @@ import { hasilTerbaik, idSusulan, keputusanUtama, totalPoin } from './struktur.t
 import { GameError, KOMPETENSI, type Hasil, type Interaksi, type JenisAkhir, type Jawaban, type Kompetensi, type Lampiran, type Pesan, type Poin, type Skenario, type SpekGrafik, type Teks } from './types.ts';
 
 export const KEPERCAYAAN_AWAL = 50;
+/** Bonus papan skor untuk jawaban terbaik yang cepat. Tidak ikut skor kompetensi, bintang, atau akhir cerita. */
+export const BONUS_CEPAT = 0.1;
+export const BATAS_CEPAT_DETIK = 120;
+const satuDesimal = (x: number) => Math.round(x * 10) / 10;
 
 export interface HasilJawab {
   pesan: string;
@@ -14,6 +18,8 @@ export interface HasilJawab {
   kepercayaan: number;
   balasan?: Teks;
   terbaik: boolean;
+  /** BONUS_CEPAT bila terbaik dan dijawab paling lambat BATAS_CEPAT_DETIK setelah pesan muncul (atau sejak bergabung); selain itu 0. */
+  bonusCepat: number;
 }
 
 /** Interaksi tanpa kunci jawaban: hanya yang perlu dilihat peserta. */
@@ -47,6 +53,8 @@ export interface TampilanPemain {
   skor: number;
   kepercayaan: number;
   bintang: Bintang;
+  /** Jumlah bonus kecepatan (papan skor saja), satu desimal. */
+  bonus: number;
 }
 
 export interface NilaiKompetensi {
@@ -64,6 +72,8 @@ export interface Laporan {
   akhir: JenisAkhir;
   kepercayaan: number;
   keputusan: { pesan: string; jawaban?: Jawaban; hasil?: HasilJawab; terbaik: string }[];
+  /** Bonus kecepatan (papan skor saja). */
+  bonus: number;
 }
 
 interface Terjawab {
@@ -186,7 +196,10 @@ export class Permainan {
       kepercayaan: h.kepercayaan,
       ...(h.balasan ? { balasan: h.balasan } : {}),
       terbaik: totalPoin(h) === totalPoin(hasilTerbaik(i)),
+      bonusCepat: 0,
     };
+    const awal = Math.max(this.muncul(p, detik) ?? 0, this.gabungDetik);
+    if (hasil.terbaik && detik - awal <= BATAS_CEPAT_DETIK) hasil.bonusCepat = BONUS_CEPAT;
     this.terjawab.set(p.id, { jawaban: j, detik, hasil });
     this.dibaca.add(p.id);
     for (const s of h.susulan ?? []) if (!this.dipicu.has(s)) this.dipicu.set(s, detik);
@@ -237,7 +250,7 @@ export class Permainan {
 
   private hasilLewat(p: Pesan): HasilJawab {
     const h = p.lewatBatas!;
-    return { pesan: p.id, poin: { ...h.poin }, kepercayaan: h.kepercayaan, ...(h.balasan ? { balasan: h.balasan } : {}), terbaik: false };
+    return { pesan: p.id, poin: { ...h.poin }, kepercayaan: h.kepercayaan, ...(h.balasan ? { balasan: h.balasan } : {}), terbaik: false, bonusCepat: 0 };
   }
 
   private hitung(d: number) {
@@ -249,6 +262,12 @@ export class Permainan {
     }
     const skor = KOMPETENSI.reduce((a, k) => a + poin[k], 0);
     return { kepercayaan, poin, skor };
+  }
+
+  private bonus(d: number): number {
+    let b = 0;
+    for (const t of this.terjawab.values()) if (t.detik <= d) b += t.hasil.bonusCepat;
+    return satuDesimal(b);
   }
 
   private skorMaks() {
@@ -286,7 +305,7 @@ export class Permainan {
     pesan.sort((a, b) => a.munculDetik - b.munculDetik);
     const h = this.hitung(detik);
     const total = KOMPETENSI.reduce((a, k) => a + this.skorMaks()[k], 0);
-    return { detik, pesan, skor: h.skor, kepercayaan: h.kepercayaan, bintang: bintang(persen(h.skor, total)) };
+    return { detik, pesan, skor: h.skor, kepercayaan: h.kepercayaan, bintang: bintang(persen(h.skor, total)), bonus: this.bonus(detik) };
   }
 
   laporan(detik: number): Laporan {
@@ -301,7 +320,7 @@ export class Permainan {
         const t = this.terjawab.get(x.id);
         return { pesan: x.id, ...(t ? { jawaban: t.jawaban, hasil: t.hasil } : {}), terbaik: uraianTerbaik(x.interaksi!) };
       });
-    return { skor: h.skor, skorMaks, persen: p, bintang: bintang(p), kompetensi, akhir: akhir(p), kepercayaan: h.kepercayaan, keputusan };
+    return { skor: h.skor, skorMaks, persen: p, bintang: bintang(p), kompetensi, akhir: akhir(p), kepercayaan: h.kepercayaan, keputusan, bonus: this.bonus(detik) };
   }
 }
 

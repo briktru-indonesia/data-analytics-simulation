@@ -18,7 +18,7 @@ test('pesan muncul sesuai menit', () => {
 test('pilihan terbaik: poin 3, kepercayaan naik, balasan, terbaik:true', () => {
   const g = baru();
   const h = g.jawab('p1', { pilihan: 'B' }, 10);
-  assert.deepEqual(h, { pesan: 'p1', poin: { MI: 3 }, kepercayaan: 10, balasan: { id: 'Tepat.' }, terbaik: true });
+  assert.deepEqual(h, { pesan: 'p1', poin: { MI: 3 }, kepercayaan: 10, balasan: { id: 'Tepat.' }, terbaik: true, bonusCepat: 0.1 });
   assert.equal(g.tampilan(10).kepercayaan, 60);
   assert.equal(g.tampilan(10).skor, 3);
   assert.equal(g.jawab('p2', { angka: 1 }, 130).terbaik, false);

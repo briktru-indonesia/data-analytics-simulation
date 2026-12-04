@@ -1,6 +1,7 @@
 // Hub WebSocket. Setiap layar mengirim `halo` dengan perannya:
 // - tablet (parameter Kiosk): `baca`, `jawab`;
 // - gm (PIN): perintah `gm` (PIN diperiksa di setiap perintah);
+// - proyektor: hanya menerima papan skor (tanpa jawaban/kunci).
 // Server mengirim `state` yang disaring per peran segera setelah aksi/perintah dan setiap `siaranMs`.
 
 import type { WebSocket } from 'ws';
@@ -9,6 +10,7 @@ import type { Jawaban } from '@data-analytics/engine';
 import { jalankanGm, type KonteksGame, type PerintahGm } from './gm.ts';
 import { MAKS_PESERTA } from './sesiGame.ts';
 import { stateGm } from './stateGm.ts';
+import { stateProyektor } from './stateProyektor.ts';
 import { stateTablet } from './stateTablet.ts';
 
 export const INTERVAL_SIARAN_MS = 2000;
@@ -17,7 +19,7 @@ export interface KonteksHub extends KonteksGame {
   gmPin: string;
 }
 
-type Peran = 'tablet' | 'gm';
+type Peran = 'tablet' | 'gm' | 'proyektor';
 
 interface Koneksi {
   socket: WebSocket;
@@ -72,6 +74,12 @@ export class Hub {
 
   private terima(k: Koneksi, m: MasukTablet) {
     if (m.type === 'halo' && m.peran === 'gm') return this.haloGm(k, m.pin);
+    if (m.type === 'halo' && m.peran === 'proyektor') {
+      k.peran = 'proyektor';
+      k.kiosk = null;
+      k.aktif = false;
+      return this.kirimState(k);
+    }
     if (m.type === 'gm') return this.perintahGm(k, m.pin, m.perintah);
     const sesi = this.ctx.sesi;
     if (m.type === 'halo') {
@@ -179,13 +187,15 @@ export class Hub {
     return o;
   }
 
-  private kirimState(k: Koneksi, cacheGm?: { v?: unknown }) {
+  private kirimState(k: Koneksi, cache: { gm?: unknown; proyektor?: unknown } = {}) {
     const now = this.ctx.jam();
     try {
       if (k.peran === 'gm') {
-        const c = cacheGm ?? {};
-        c.v ??= stateGm(this.ctx, this.online(), MAKS_PESERTA, now);
-        kirim(k.socket, { type: 'state', state: c.v });
+        cache.gm ??= stateGm(this.ctx, this.online(), MAKS_PESERTA, now);
+        kirim(k.socket, { type: 'state', state: cache.gm });
+      } else if (k.peran === 'proyektor') {
+        cache.proyektor ??= stateProyektor(this.ctx, MAKS_PESERTA, now);
+        kirim(k.socket, { type: 'state', state: cache.proyektor });
       } else if (k.peran === 'tablet' && k.aktif) {
         kirim(k.socket, { type: 'state', state: stateTablet(this.ctx.sesi, k.kiosk?.tablet ?? null, now) });
       }
@@ -195,13 +205,14 @@ export class Hub {
   }
 
   siarkan() {
-    const cacheGm = {};
-    for (const k of this.koneksi) this.kirimState(k, cacheGm);
+    const cache = {};
+    for (const k of this.koneksi) this.kirimState(k, cache);
   }
 
+  /** Setelah tablet bergabung/menjawab/terputus: konsol GM dan proyektor (skor, jumlah peserta). */
   private siarkanGm() {
-    const cacheGm = {};
-    for (const k of this.koneksi) if (k.peran === 'gm') this.kirimState(k, cacheGm);
+    const cache = {};
+    for (const k of this.koneksi) if (k.peran === 'gm' || k.peran === 'proyektor') this.kirimState(k, cache);
   }
 
   mulaiInterval(ms = INTERVAL_SIARAN_MS) {
