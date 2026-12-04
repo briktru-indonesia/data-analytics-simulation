@@ -48,13 +48,14 @@ export class Hub {
     this.koneksi.add(k);
     socket.on('close', () => this.koneksi.delete(k));
     socket.on('message', (data) => {
-      let m: MasukTablet;
+      // Frame apa pun dari jaringan tidak boleh mematikan server (28 peserta ikut terputus).
       try {
-        m = JSON.parse(String(data));
+        const m = JSON.parse(String(data)) as MasukTablet;
+        if (!m || typeof m !== 'object' || typeof m.type !== 'string') return;
+        this.terima(k, m);
       } catch {
         return;
       }
-      this.terima(k, m);
     });
   }
 

@@ -153,3 +153,30 @@ test('tablet yang halo sebelum sesi dibuat otomatis terdaftar saat sesi dibuat',
   k.tutup();
   await s.tutup();
 });
+
+test('frame rusak (null, angka, tanpa type) tidak mematikan server', async () => {
+  const { s, k } = await siap();
+  const raw = await Klien.buka(s.ws);
+  for (const f of ['null', '42', '"teks"', '[]', '{}', '{"type":"jawab"}', '{"type":"halo","kiosk":null}']) raw.kirim(JSON.parse(f));
+  await mulai(s);
+  const st = await k[0].state((x) => x.status === 'MAIN');
+  assert.equal(st.status, 'MAIN');
+  raw.tutup();
+  k[0].tutup();
+  await s.tutup();
+});
+
+test('jawab saat jeda ditolak DIJEDA, skor tetap', async () => {
+  const { s, k } = await siap();
+  await mulai(s);
+  await k[0].state((x) => x.status === 'MAIN' && x.tampilan.pesan.some((p: any) => p.id === 'p1'));
+  assert.equal((await s.gm('/api/gm/timer', { op: 'jeda' })).status, 200);
+  k[0].kirim({ type: 'jawab', pesan: 'p1', jawaban: { pilihan: 'B' } });
+  const h = await k[0].tunggu((m) => m.type === 'hasil');
+  assert.equal(h.ok, false);
+  assert.equal(h.error.kode, 'DIJEDA');
+  const st = await k[0].state();
+  assert.equal(st.tampilan.skor, 0);
+  k[0].tutup();
+  await s.tutup();
+});

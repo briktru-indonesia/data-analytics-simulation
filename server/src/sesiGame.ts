@@ -60,6 +60,9 @@ function penerap(store: SessionStore<MetaSesiGame>, dirSkenario: string): Penera
           return r;
         }
         case 'timer':
+          // Saat waktu habis, laporan (berisi pilihan terbaik) sudah tampil di tablet; melanjutkan permainan membocorkan kunci.
+          if ((args as OpTimer)?.op === 'tambah' && s.timer.status(t) === 'habis')
+            throw new GameError('SUDAH_SELESAI', 'Waktu sudah habis dan laporan sudah tampil di tablet. Tambah menit sebelum waktu habis.');
           s.timer.terapkan(args as OpTimer, t);
           return null;
         case 'baca':
@@ -68,6 +71,7 @@ function penerap(store: SessionStore<MetaSesiGame>, dirSkenario: string): Penera
           const st = s.timer.status(t);
           if (st === 'belum') throw new GameError('BELUM_MULAI', 'Permainan belum dimulai. Tunggu aba-aba trainer.');
           if (st === 'habis' && type === 'jawab') throw new GameError('WAKTU_HABIS', 'Waktu permainan sudah habis.');
+          if (st === 'jeda' && type === 'jawab') throw new GameError('DIJEDA', 'Permainan sedang dijeda. Tunggu aba-aba trainer.');
           const p = s.pemain.get(a.tablet);
           if (!p) throw new GameError('TABLET_TIDAK_DIKENAL', 'Tablet ini belum terdaftar. Buka lagi dari tombol Kiosk.');
           if (type === 'baca') return p.baca(a.pesan, a.detik);

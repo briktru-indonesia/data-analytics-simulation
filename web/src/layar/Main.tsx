@@ -11,16 +11,28 @@ import { KotakMasuk } from './KotakMasuk.tsx';
 
 type Tab = 'email' | 'chat';
 
-export function Main(p: { state: StateTablet; kirim(m: Keluar): void; header: React.ReactNode; hasilTerakhir: HasilTerakhir | null }) {
+export function Main(p: { state: StateTablet; kirim(m: Keluar): boolean; tersambung: boolean; header: React.ReactNode; hasilTerakhir: HasilTerakhir | null }) {
   const t = p.state.tampilan!;
   const tokoh = useMemo(() => new Map<string, Tokoh>(p.state.pembuka!.tokoh.map((x) => [x.id, x])), [p.state.pembuka]);
   const [tab, setTab] = useState<Tab>('email');
   const [dipilih, setDipilih] = useState<string | null>(null);
   const [menunggu, setMenunggu] = useState<string | null>(null);
   const [diumumkan, setDiumumkan] = useState<Set<string>>(() => new Set());
+  const [gagalKirim, setGagalKirim] = useState(0);
   useEffect(() => {
     if (p.hasilTerakhir) setMenunggu(null);
   }, [p.hasilTerakhir?.n]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Koneksi putus saat menunggu hasil: jawaban mungkin hilang; buka kunci supaya bisa dikirim ulang
+  // (server menolak jawaban kedua untuk pesan yang sama, jadi kirim ulang aman).
+  useEffect(() => {
+    if (!p.tersambung) setMenunggu(null);
+  }, [p.tersambung]);
+  useEffect(() => {
+    if (!gagalKirim) return;
+    const t = setTimeout(() => setGagalKirim(0), 4000);
+    return () => clearTimeout(t);
+  }, [gagalKirim]);
+  const dijeda = p.state.timer?.status === 'jeda';
 
   const email = t.pesan.filter((m) => m.kanal === 'email');
   const chat = t.pesan.filter((m) => m.kanal === 'chat');
@@ -35,10 +47,10 @@ export function Main(p: { state: StateTablet; kirim(m: Keluar): void; header: Re
     <Interaksi
       pesan={m}
       namaPengirim={tokoh.get(m.dari)?.nama}
-      sibuk={menunggu === m.id}
+      sibuk={menunggu === m.id || dijeda}
       onJawab={(jawaban: Jawaban) => {
-        setMenunggu(m.id);
-        p.kirim({ type: 'jawab', pesan: m.id, jawaban });
+        if (p.kirim({ type: 'jawab', pesan: m.id, jawaban })) setMenunggu(m.id);
+        else setGagalKirim((n) => n + 1);
       }}
     />
   );
@@ -47,6 +59,8 @@ export function Main(p: { state: StateTablet; kirim(m: Keluar): void; header: Re
     <div className="main">
       {p.header}
       <PopSkor hasil={p.hasilTerakhir} />
+      {gagalKirim > 0 && <div className="toast">Jawaban belum terkirim karena koneksi terputus. Coba lagi sebentar.</div>}
+      {dijeda && <div className="pita-jeda">Permainan dijeda. Tunggu aba-aba trainer.</div>}
       <div className="main-isi">
         <aside className="kolom-daftar">
           <nav className="tab">

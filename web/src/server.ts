@@ -1,4 +1,5 @@
 // Koneksi WebSocket ke server: kirim `halo` saat tersambung, terima `state`, sambung ulang otomatis.
+import { kirimBila } from './kirim.ts';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { HasilJawab, Jawaban, StateTablet } from './tipe.ts';
 
@@ -65,9 +66,8 @@ export function useServer(kiosk: Record<string, string>) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [kunci]);
 
-  const kirim = useCallback((m: Keluar) => {
-    if (ws.current?.readyState === WebSocket.OPEN) ws.current.send(JSON.stringify(m));
-  }, []);
+  /** true bila terkirim; false bila koneksi sedang terputus. */
+  const kirim = useCallback((m: Keluar): boolean => kirimBila(ws.current, m), []);
 
   return { state, diterimaMs, tersambung, galat, kirim, hasilTerakhir };
 }

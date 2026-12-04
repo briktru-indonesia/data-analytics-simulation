@@ -22,7 +22,7 @@ export function Tablet() {
   else if (state.status === 'TANPA_SESI') isi = <LayarPesan judul={`Halo, ${nama}!`} teks="Trainer belum menyiapkan permainan. Tunggu sebentar ya." />;
   else if (state.status === 'LOBI') isi = <Lobi state={state} />;
   else if (state.status === 'MAIN')
-    isi = <Main state={state} kirim={srv.kirim} hasilTerakhir={srv.hasilTerakhir} header={<Header state={state} diterimaMs={srv.diterimaMs} logo={kiosk.logo_klien || kiosk.logo_briktru} namaProduk={NAMA_PRODUK} />} />;
+    isi = <Main state={state} kirim={srv.kirim} tersambung={tersambung} hasilTerakhir={srv.hasilTerakhir} header={<Header state={state} diterimaMs={srv.diterimaMs} logo={kiosk.logo_klien || kiosk.logo_briktru} namaProduk={NAMA_PRODUK} />} />;
   else isi = <Akhir state={state} />;
 
   return (

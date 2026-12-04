@@ -56,7 +56,8 @@ export function buildApp(opsi: OpsiApp): FastifyInstance {
   app.get('/api/skenario', async () => daftarSkenario(opsi.dirSkenario));
 
   app.addHook('preHandler', async (req, reply) => {
-    if (!req.url.startsWith('/api/gm/')) return;
+    // routeOptions.url = pola rute yang cocok (sudah didekode), jadi /api/%67m/... tidak lolos.
+    if (!req.routeOptions.url?.startsWith('/api/gm/')) return;
     if (req.headers['x-pin'] !== gmPin) return reply.code(403).send({ kode: 'PIN', pesan: 'PIN salah.' });
   });
 

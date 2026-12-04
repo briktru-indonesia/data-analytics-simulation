@@ -49,3 +49,27 @@ test('reset menutup sesi dan menghapus foldernya', async () => {
   assert.equal(st.sesi, null);
   await s.tutup();
 });
+
+test('jalur GM yang di-encode (%67m) tetap butuh PIN', async () => {
+  const s = await nyalakan();
+  for (const path of ['/api/%67m/sesi', '/api/gm%2Fsesi', '/api/GM/sesi']) {
+    const r = await fetch(s.base + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ skenario: 'mini' }) });
+    assert.notEqual(r.status, 200, path);
+  }
+  const st = await (await fetch(s.base + '/api/status')).json();
+  assert.equal(st.sesi, null);
+  await s.tutup();
+});
+
+test('+menit ditolak setelah waktu habis (laporan sudah tampil), tetap bisa saat MAIN', async () => {
+  const s = await nyalakan();
+  await s.gm('/api/gm/sesi', { skenario: 'mini' });
+  await s.gm('/api/gm/timer', { op: 'mulai' });
+  assert.equal((await s.gm('/api/gm/timer', { op: 'tambah', detik: 60 })).status, 200);
+  s.maju(60 * 60_000);
+  const r = await s.gm('/api/gm/timer', { op: 'tambah', detik: 60 });
+  assert.equal(r.status, 400);
+  assert.equal(r.body.kode, 'SUDAH_SELESAI');
+  assert.equal((await s.gm('/api/gm/sesi', {})).status, 409);
+  await s.tutup();
+});

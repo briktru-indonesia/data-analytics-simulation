@@ -193,3 +193,4 @@ button.besar { align-self: center; font-size: 1.2rem; padding: 14px 32px; }
 @keyframes muncul { from { opacity: 0; transform: translate(-50%, 10px); } }
 .daftar-baris .redup.kecil { white-space: nowrap; }
 .interaksi table thead th { position: sticky; top: 0; background: #f7f5ef; z-index: 1; }
+.pita-jeda { background: var(--awas); color: #fff; text-align: center; padding: 8px; font-weight: 700; }
