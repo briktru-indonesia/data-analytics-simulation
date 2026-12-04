@@ -230,6 +230,17 @@ try {
   await t1.locator('.jendela-file .daftar-berkas li', { hasText: '.xlsx' }).first().click();
   await t1.locator('.jendela-berkas .spreadsheet').waitFor();
   periksa((await t1.locator('.jendela-berkas .ss-huruf th').nth(1).innerText()) === 'A', 'lembar kerja berkepala huruf kolom');
+  // Gulir lembar kerja yang panjang: baris huruf kolom dan judul kolom tetap terlihat di jendela.
+  const kepalaTetap = await t1.evaluate(() => {
+    const isi = document.querySelector('.jendela-berkas .jendela-isi');
+    const gulir = document.querySelector('.jendela-berkas .tabel-gulir');
+    for (const el of [isi, gulir]) if (el) el.scrollTop = 400;
+    const atas = isi.getBoundingClientRect().top;
+    const huruf = document.querySelector('.jendela-berkas .ss-huruf th').getBoundingClientRect();
+    const kepala = document.querySelector('.jendela-berkas .ss-kepala th').getBoundingClientRect();
+    return gulir.scrollTop > 0 && huruf.top >= atas - 1 && kepala.top >= huruf.bottom - 1;
+  });
+  periksa(kepalaTetap, 'judul lembar kerja tetap terlihat saat tabel digulir di jendela berkas');
   await foto(t1, '17-lampiran-spreadsheet');
   await t1.locator('.jendela-berkas').getByRole('button', { name: 'Tutup' }).click();
   await t1.locator('.jendela-file').getByRole('button', { name: 'Tutup' }).click();

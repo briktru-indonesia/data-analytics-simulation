@@ -201,11 +201,15 @@
 .berkas-gambar-kanvas { background: #fff; border-radius: 3px; padding: 10px; box-shadow: 0 4px 14px rgba(0, 0, 0, .4); max-width: 900px; margin: 0 auto; }
 
 /* Jendela berkas (Perbesar / File) */
-.desktop .tirai { background: rgba(8, 20, 28, .5); z-index: 48; }
+.desktop .tirai { background: rgba(8, 20, 28, .5); z-index: 38; } /* di bawah chat wajib (40) dan layar jeda (45) */
 .modal-besar { width: min(1100px, 96vw); max-height: calc(100vh - 100px); display: flex; }
 .modal-besar > .jendela { flex: 1; max-height: calc(100vh - 100px); }
-.jendela-berkas .jendela-isi { overflow: auto; }
-.jendela-berkas .tabel-gulir { max-height: none; }
+.modal-besar > .jendela { height: calc(100vh - 100px); }
+/* Lembar kerja: hanya pembungkus tabel yang menggulir, supaya judul lengket dan gulir samping selalu terlihat. */
+.jendela-berkas .jendela-isi { overflow: hidden; display: flex; flex-direction: column; }
+.jendela-berkas .berkas-ss { flex: 1; min-height: 0; display: flex; flex-direction: column; border: 0; }
+.jendela-berkas .tabel-gulir { flex: 1; min-height: 0; max-height: none; overflow: auto; }
+.jendela-berkas .berkas-gambar { flex: 1; min-height: 0; overflow: auto; }
 
 /* Aplikasi File */
 .lapisan-jendela { position: absolute; inset: 0; z-index: 30; display: grid; place-items: center; padding: 30px; }
