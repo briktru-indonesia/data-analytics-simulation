@@ -149,9 +149,6 @@ tr.ditandai .kolom-no { color: var(--awas); }
 .meter-isi.rendah { background: #ff8787; }
 
 /* ---------- tab + chat ---------- */
-.tab { display: flex; border-bottom: 1px solid var(--garis); position: sticky; top: 0; background: var(--kartu); z-index: 2; }
-.tab button { flex: 1; background: none; color: var(--redup); border-radius: 0; border-bottom: 3px solid transparent; padding: 12px 8px; }
-.tab button.aktif { color: var(--utama); border-bottom-color: var(--utama); }
 .hitung { display: inline-block; min-width: 22px; padding: 1px 6px; margin-left: 6px; border-radius: 99px; background: var(--bahaya); color: #fff; font-size: .8rem; }
 .lapisan { position: fixed; inset: 0; background: #0006; display: grid; place-items: center; z-index: 50; }
 .kartu-chat { background: var(--kartu); border-radius: 20px; padding: 28px 32px; width: min(440px, 90vw); display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; box-shadow: 0 10px 40px #0004; animation: naik .25s ease-out; }
@@ -189,7 +186,6 @@ button.besar { align-self: center; font-size: 1.2rem; padding: 14px 32px; }
 
 /* ---------- perbaikan dari uji tablet ---------- */
 .gelembung.tokoh, .gelembung.saya { display: block; } /* .tokoh juga dipakai kartu tokoh di lobi */
-.pop-skor { top: auto; bottom: 28px; pointer-events: none; }
 @keyframes muncul { from { opacity: 0; transform: translate(-50%, 10px); } }
 .daftar-baris .redup.kecil { white-space: nowrap; }
 .interaksi table thead th { position: sticky; top: 0; background: #f7f5ef; z-index: 1; }
@@ -219,3 +215,12 @@ button.bahaya { background: var(--bahaya); color: #fff; }
 .gm-tabel .angka { text-align: right; }
 .gm-online { color: #2b8a3e; font-weight: 600; }
 .gm-offline { color: var(--redup); }
+
+/* Kotak Masuk tunggal (tanpa tab Percakapan) dan chat modal */
+.judul-daftar { position: sticky; top: 0; z-index: 2; background: var(--kartu); border-bottom: 1px solid var(--garis); padding: 14px 16px; font-weight: 700; color: var(--utama); }
+.daftar-potong.transkrip { color: var(--utama); font-weight: 600; }
+.main-isi { position: relative; }
+.chat-modal { position: absolute; inset: 0; z-index: 40; background: #0005; display: grid; place-items: stretch center; padding: 18px; overflow: hidden; }
+.chat-modal .jendela-chat { background: var(--latar); border-radius: 16px; width: min(900px, 100%); padding: 20px 26px 40px; overflow-y: auto; box-shadow: 0 10px 40px #0004; }
+/* Pop-up skor tepat di bawah meter header (kanan atas), tidak menghalangi ketukan. */
+.pop-skor { top: 70px; right: 18px; left: auto; bottom: auto; transform: none; pointer-events: none; z-index: 55; flex-direction: column; align-items: flex-end; }

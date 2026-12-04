@@ -17,6 +17,7 @@ export function KotakMasuk(p: { pesan: PesanTampil[]; tokoh: Map<string, Tokoh>;
       {urut.map((m) => {
         const t = p.tokoh.get(m.dari);
         const st = labelStatus(m);
+        const chat = m.kanal === 'chat';
         return (
           <li key={m.id} className={`${m.id === p.dipilih ? 'dipilih' : ''}${m.status === 'baru' ? ' belum-dibaca' : ''}`} onClick={() => p.onPilih(m.id)}>
             <Avatar nama={t?.nama ?? m.dari} />
@@ -27,10 +28,10 @@ export function KotakMasuk(p: { pesan: PesanTampil[]; tokoh: Map<string, Tokoh>;
               </div>
               <div className="daftar-judul">
                 {m.penting && <span className="label penting">PENTING</span>}
-                {m.judul.id}
+                {chat ? `Percakapan dengan ${t?.nama ?? m.dari}` : m.judul.id}
                 {m.lampiran?.length ? ' 📎' : ''}
               </div>
-              <div className="daftar-potong redup">{m.isi.id}</div>
+              <div className={`daftar-potong redup${chat ? ' transkrip' : ''}`}>{chat ? 'Lihat transkrip lengkap' : m.isi.id}</div>
             </div>
             {st && <span className={`label ${st.kelas}`}>{st.teks}</span>}
           </li>

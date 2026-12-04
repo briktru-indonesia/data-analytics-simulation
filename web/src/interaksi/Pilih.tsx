@@ -1,12 +1,14 @@
 // Pilih balasan / pilih grafik: kartu berdampingan, ketuk lalu konfirmasi.
 import { useState } from 'react';
+import { useLaporDraf } from './draf.ts';
 import { Grafik } from '../grafik/Grafik.tsx';
 import type { InteraksiTampil, Jawaban } from '../tipe.ts';
 
 type IPilih = Extract<InteraksiTampil, { jenis: 'pilih' | 'grafik' }>;
 
-export function Pilih({ i, onJawab, sibuk }: { i: IPilih; onJawab(j: Jawaban): void; sibuk: boolean }) {
+export function Pilih({ i, onJawab, sibuk, onDraf }: { i: IPilih; onJawab(j: Jawaban): void; sibuk: boolean; onDraf?(ada: boolean): void }) {
   const [pilih, setPilih] = useState<string | null>(null);
+  useLaporDraf(pilih !== null, onDraf);
   return (
     <div className="interaksi">
       <div className="interaksi-judul">{i.jenis === 'grafik' ? 'Pilih grafik yang akan kamu kirim:' : 'Pilih balasanmu:'}</div>

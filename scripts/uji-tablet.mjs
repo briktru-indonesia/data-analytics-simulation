@@ -1,6 +1,6 @@
 // Uji ujung-ke-ujung tablet (Playwright; tidak ikut npm test).
 // Menyalakan server di dalam proses dengan jam palsu, memainkan Ritel lewat UI di 2 tablet
-// (tablet 1 jawaban terbaik, tablet 2 jawaban terburuk), lalu menyimpan tangkapan layar di uji-tablet/.
+// (tablet 1 jawaban terbaik, tablet 2 jawaban terburuk; chat dijawab lewat kartu "Balas Sekarang"), lalu menyimpan tangkapan layar di uji-tablet/.
 // Pakai: npm run build, lalu node scripts/uji-tablet.mjs
 
 import { existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
@@ -90,41 +90,38 @@ try {
   await foto(t1, '01-lobi');
   await gm('/api/gm/timer', { op: 'mulai' });
 
-  /** Membuka pesan p: lewat kartu chat baru bila muncul, atau dari daftar di tab yang sesuai. */
-  async function buka(page, p, rekam) {
-    const nama = tokoh.get(p.dari) ?? p.dari;
-    const batas = Date.now() + 15000;
-    while (Date.now() < batas) {
-      const kartu = page.locator('.kartu-chat');
-      if (await kartu.isVisible()) {
-        const judul = await kartu.locator('.kartu-chat-judul').innerText();
-        if (p.kanal === 'chat' && judul.includes(nama)) {
-          if (rekam) await fotoSekali(page, '03-chat-baru');
-          await kartu.getByRole('button', { name: 'Balas Sekarang' }).click();
-          await page.locator('.jendela-chat').waitFor();
-          return;
-        }
-        await kartu.getByRole('button', { name: 'Nanti' }).click();
-        continue;
-      }
-      await klik(page, page.locator('.tab button', { hasText: p.kanal === 'chat' ? 'Percakapan' : 'Kotak Masuk' }));
-      const item = page.locator('.daftar-pesan li', { hasText: p.judul.id }).first();
-      if (await item.isVisible()) {
-        if (rekam && p.kanal === 'email') await fotoSekali(page, '02-kotak-masuk');
-        await klik(page, item);
-        await page.locator('.buka-judul, .jendela-chat').first().waitFor();
-        return;
-      }
-      await page.waitForTimeout(200);
-    }
-    throw new Error(`Pesan ${p.id} tidak muncul di tablet.`);
+  const dijawab = new Map(); // page → Set id pesan
+  const sudah = (page) => dijawab.get(page) ?? dijawab.set(page, new Set()).get(page);
+
+  /**
+   * Kartu "Percakapan Baru" hanya punya "Balas Sekarang": chat dijawab saat itu juga di jendela modal,
+   * seperti peserta sungguhan. Mengembalikan true bila ada kartu yang ditangani.
+   */
+  async function tanganiKartu(page, terbaik, rekam) {
+    const kartu = page.locator('.kartu-chat');
+    if (!(await kartu.isVisible())) return false;
+    if (rekam) await fotoSekali(page, '03-chat-baru');
+    await kartu.getByRole('button', { name: 'Balas Sekarang' }).click();
+    const modal = page.locator('.chat-modal');
+    await modal.waitFor();
+    const teks = await modal.locator('.utas .gelembung.tokoh').first().innerText();
+    const p = sk.pesan.find((x) => x.kanal === 'chat' && x.interaksi && teks.includes(x.isi.id.slice(0, 40)));
+    if (!p) throw new Error(`Chat tidak dikenali: ${teks.slice(0, 80)}`);
+    if (rekam) await fotoSekali(page, '03b-chat-modal');
+    periksa((await page.locator('.chat-modal').getByRole('button', { name: 'Tutup' }).count()) === 0, `chat ${p.id} modal tanpa tombol Tutup sebelum dijawab`);
+    await isi(page, modal, p, terbaik, rekam);
+    await modal.locator('.gelembung.saya').waitFor({ timeout: 5000 });
+    if (rekam) await fotoSekali(page, `05-${p.id}-balasan`);
+    await modal.getByRole('button', { name: 'Tutup' }).click();
+    await modal.waitFor({ state: 'detached' });
+    sudah(page).add(p.id);
+    return true;
   }
 
-  /** Chat yang datang saat sedang menjawab ditunda dulu ("Nanti"), seperti peserta sungguhan. */
-  async function klik(page, loc) {
-    const kartu = page.locator('.kartu-chat');
+  /** Klik; bila kartu chat muncul dan menghalangi, chat dijawab dulu lalu klik diulang. */
+  async function klik(page, loc, terbaik) {
     for (let coba = 0; ; coba++) {
-      if (await kartu.isVisible()) await kartu.getByRole('button', { name: 'Nanti' }).click();
+      await tanganiKartu(page, terbaik, false);
       try {
         return await loc.click({ timeout: 2000 });
       } catch (e) {
@@ -133,39 +130,65 @@ try {
     }
   }
 
-  async function jawab(page, p, terbaik, rekam) {
-    await buka(page, p, rekam);
+  async function isi(page, area, p, terbaik, rekam) {
     const i = p.interaksi;
-    const area = page.locator('.kolom-baca');
     await area.locator('.interaksi').waitFor();
     const nama = `04-${p.id}-${i.jenis}`;
+    const k = (loc) => klik(page, loc, terbaik);
     if (i.jenis === 'pilih' || i.jenis === 'grafik') {
       const h = terbaik ? hasilTerbaik(i) : i.pilihan.map((x) => x.hasil).find((x) => totalPoin(x) === 0);
-      await klik(page, area.locator('button.pilihan').nth(i.pilihan.findIndex((x) => x.hasil === h)));
+      await k(area.locator('button.pilihan').nth(i.pilihan.findIndex((x) => x.hasil === h)));
       if (rekam) await fotoSekali(page, nama);
-      await klik(page, area.locator('.konfirmasi').getByRole('button', { name: 'Kirim' }));
+      await k(area.locator('.konfirmasi').getByRole('button', { name: 'Kirim' }));
     } else if (i.jenis === 'angka') {
-      await klik(page, area.locator('input[inputmode=decimal]'));
+      await k(area.locator('input[inputmode=decimal]'));
       await area.locator('input[inputmode=decimal]').fill(terbaik ? String(i.benar).replace('.', ',') : '8');
       if (rekam) await fotoSekali(page, nama);
-      await klik(page, area.getByRole('button', { name: 'Kirim' }));
+      await k(area.getByRole('button', { name: 'Kirim' }));
     } else if (i.jenis === 'tandai') {
       const baris = terbaik ? i.barisBenar : [sk.lampiran[i.lampiran].baris.findIndex((_, n) => !i.barisBenar.includes(n))];
-      for (const b of baris) await klik(page, area.locator('tr.bisa-ketuk').nth(b));
+      for (const b of baris) await k(area.locator('tr.bisa-ketuk').nth(b));
       if (rekam) await fotoSekali(page, nama);
-      await klik(page, area.locator('.konfirmasi').getByRole('button', { name: 'Kirim' }));
+      await k(area.locator('.konfirmasi').getByRole('button', { name: 'Kirim' }));
     } else if (i.jenis === 'urutkan') {
       const target = terbaik ? [...i.urutanBenar] : [...i.urutanBenar].reverse();
       const teks = new Map(i.item.map((x) => [x.teks.id, x.id]));
       for (let pos = 0; pos < target.length; pos++) {
         const sekarang = (await area.locator('.urut-teks').allInnerTexts()).map((t) => teks.get(t));
-        for (let j = sekarang.indexOf(target[pos]); j > pos; j--) await klik(page, area.locator('.urutkan li').nth(j).getByRole('button', { name: 'Naik' }));
+        for (let j = sekarang.indexOf(target[pos]); j > pos; j--) await k(area.locator('.urutkan li').nth(j).getByRole('button', { name: 'Naik' }));
       }
       if (rekam) await fotoSekali(page, nama);
-      await klik(page, area.getByRole('button', { name: 'Kirim urutan ini' }));
+      await k(area.getByRole('button', { name: 'Kirim urutan ini' }));
     }
+  }
+
+  async function jawab(page, p, terbaik, rekam) {
+    const batas = Date.now() + 15000;
+    if (p.kanal === 'chat') {
+      // Chat hanya bisa dibuka lewat kartu.
+      while (!sudah(page).has(p.id)) {
+        if (Date.now() > batas) throw new Error(`Kartu chat ${p.id} tidak muncul di tablet.`);
+        if (!(await tanganiKartu(page, terbaik, rekam))) await page.waitForTimeout(200);
+      }
+      return;
+    }
+    for (;;) {
+      if (Date.now() > batas) throw new Error(`Pesan ${p.id} tidak muncul di tablet.`);
+      await tanganiKartu(page, terbaik, false);
+      const item = page.locator('.daftar-pesan li', { hasText: p.judul.id }).first();
+      if (await item.isVisible()) {
+        if (rekam) await fotoSekali(page, '02-kotak-masuk');
+        await klik(page, item, terbaik);
+        break;
+      }
+      await page.waitForTimeout(200);
+    }
+    const area = page.locator('.kolom-baca');
+    await area.locator('.buka-judul').waitFor();
+    await isi(page, area, p, terbaik, rekam);
     await area.locator('.gelembung.saya').waitFor({ timeout: 5000 });
     if (rekam) await fotoSekali(page, `05-${p.id}-balasan`);
+    sudah(page).add(p.id);
   }
 
   let menit = 0;
@@ -178,6 +201,12 @@ try {
     await jawab(t2, p, false, false);
     console.log(`     ${p.id} (menit ${p.menit}, ${p.interaksi.jenis}) dijawab di kedua tablet`);
   }
+  // Transkrip percakapan di Kotak Masuk.
+  const transkrip = t1.locator('.daftar-pesan li', { hasText: 'Percakapan dengan' }).first();
+  periksa(await transkrip.isVisible(), 'percakapan yang selesai tampil di Kotak Masuk sebagai transkrip');
+  await transkrip.click();
+  await t1.locator('.kolom-baca .jendela-chat').waitFor();
+  await foto(t1, '05c-transkrip-di-kotak-masuk');
   await fotoSekali(t1, '06-header-akhir-main');
 
   now += 2 * 60_000;

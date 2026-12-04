@@ -1,12 +1,14 @@
 // Urutkan: tombol ▲/▼ per item (ramah sentuh, tanpa seret).
 import { useState } from 'react';
+import { useLaporDraf } from './draf.ts';
 import type { InteraksiTampil, Jawaban } from '../tipe.ts';
 import { pindah } from './angka.ts';
 
 type IUrut = Extract<InteraksiTampil, { jenis: 'urutkan' }>;
 
-export function Urutkan({ i, onJawab, sibuk }: { i: IUrut; onJawab(j: Jawaban): void; sibuk: boolean }) {
+export function Urutkan({ i, onJawab, sibuk, onDraf }: { i: IUrut; onJawab(j: Jawaban): void; sibuk: boolean; onDraf?(ada: boolean): void }) {
   const [urut, setUrut] = useState(i.item);
+  useLaporDraf(urut !== i.item, onDraf);
   return (
     <div className="interaksi">
       <div className="interaksi-judul">Urutkan dari yang paling penting:</div>

@@ -1,12 +1,14 @@
-// Chat langsung: kartu "Percakapan Baru" di tengah layar dan jendela percakapan.
+// Chat langsung: kartu "Percakapan Baru" (hanya "Balas Sekarang") dan jendela percakapan.
+// Chat yang belum dijawab bersifat modal: tidak ada tombol Tutup sampai peserta menjawab.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { mmss } from '../format.ts';
 import type { PesanTampil, Tokoh } from '../tipe.ts';
 import { Avatar } from './Avatar.tsx';
 import { Lampiran } from './Lampiran.tsx';
+import { chatMenunggu } from './chatBaru.ts';
 import { useDetak } from './detak.ts';
 
-export function KartuChatBaru(p: { pesan: PesanTampil; tokoh?: Tokoh; onBalas(): void; onNanti(): void }) {
+export function KartuChatBaru(p: { pesan: PesanTampil; tokoh?: Tokoh; onBalas(): void }) {
   const nama = p.tokoh?.nama ?? p.pesan.dari;
   return (
     <div className="lapisan">
@@ -16,9 +18,6 @@ export function KartuChatBaru(p: { pesan: PesanTampil; tokoh?: Tokoh; onBalas():
         {p.tokoh && <div className="redup">{p.tokoh.jabatan.id}</div>}
         <div className="kartu-chat-potong">“{p.pesan.isi.id.length > 90 ? p.pesan.isi.id.slice(0, 90) + '…' : p.pesan.isi.id}”</div>
         <div className="kartu-chat-tombol">
-          <button className="sekunder" onClick={p.onNanti}>
-            Nanti
-          </button>
           <button onClick={p.onBalas}>Balas Sekarang</button>
         </div>
       </div>
@@ -38,7 +37,7 @@ export function JendelaChat(p: { pesan: PesanTampil; tokoh?: Tokoh; onBaca(id: s
       p.onBaca(m.id);
     }
   }, [m.id, m.status, p]);
-  const selesai = m.status === 'dijawab';
+  const selesai = !chatMenunggu(m);
   const lampiranInteraksi = m.interaksi?.jenis === 'tandai' && !selesai ? m.interaksi.lampiran : null;
   return (
     <article className="jendela-chat">

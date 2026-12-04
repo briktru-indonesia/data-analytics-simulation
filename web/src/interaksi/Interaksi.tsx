@@ -33,7 +33,7 @@ function JawabanKu({ pesan }: { pesan: PesanTampil }) {
   return null;
 }
 
-export function Interaksi(p: { pesan: PesanTampil; onJawab(j: Jawaban): void; sibuk: boolean; namaPengirim?: string }) {
+export function Interaksi(p: { pesan: PesanTampil; onJawab(j: Jawaban): void; sibuk: boolean; namaPengirim?: string; onDraf?(ada: boolean): void }) {
   const m = p.pesan;
   const i = m.interaksi;
   if (!i) return null;
@@ -57,12 +57,12 @@ export function Interaksi(p: { pesan: PesanTampil; onJawab(j: Jawaban): void; si
   switch (i.jenis) {
     case 'pilih':
     case 'grafik':
-      return <Pilih key={m.id} i={i} onJawab={p.onJawab} sibuk={p.sibuk} />;
+      return <Pilih key={m.id} i={i} onJawab={p.onJawab} sibuk={p.sibuk} onDraf={p.onDraf} />;
     case 'angka':
-      return <Angka key={m.id} onJawab={p.onJawab} sibuk={p.sibuk} />;
+      return <Angka key={m.id} onJawab={p.onJawab} sibuk={p.sibuk} onDraf={p.onDraf} />;
     case 'tandai':
-      return <Tandai key={m.id} lampiran={m.lampiran?.find((l) => l.id === i.lampiran)} onJawab={p.onJawab} sibuk={p.sibuk} />;
+      return <Tandai key={m.id} lampiran={m.lampiran?.find((l) => l.id === i.lampiran)} onJawab={p.onJawab} sibuk={p.sibuk} onDraf={p.onDraf} />;
     case 'urutkan':
-      return <Urutkan key={m.id} i={i} onJawab={p.onJawab} sibuk={p.sibuk} />;
+      return <Urutkan key={m.id} i={i} onJawab={p.onJawab} sibuk={p.sibuk} onDraf={p.onDraf} />;
   }
 }

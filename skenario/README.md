@@ -38,6 +38,12 @@ debrief:
 
 **Hasil** setiap jawaban: `poin` (terbaik 3, cukup 1, keliru 0), `kepercayaan` (perubahan Kepercayaan Pimpinan), `balasan` (opsional), `susulan` (opsional: id pesan yang langsung muncul).
 
+## Aturan chat langsung
+Chat langsung muncul sebagai kartu "Percakapan Baru" dengan satu tombol, **Balas Sekarang**. Selama chat belum dijawab, jendelanya menutup kotak masuk.
+- **Setiap chat harus bisa dijawab dari isinya sendiri, lampirannya sendiri, atau ingatan atas pesan sebelumnya; peserta tidak bisa membuka kotak masuk selama chat berlangsung.**
+- Bila jawaban membutuhkan angka dari email sebelumnya, sebutkan di chat atau lampirkan datanya lagi, kecuali memang sengaja menguji ingatan.
+- Setelah dijawab, chat masuk ke Kotak Masuk sebagai "Percakapan dengan {nama}" (transkrip).
+
 ## Satu pesan per jenis interaksi
 
 **Pilih balasan** (`pilih`) dan **pilih grafik** (`grafik`, tiap pilihan membawa `grafik`):

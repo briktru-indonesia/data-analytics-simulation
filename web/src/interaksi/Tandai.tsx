@@ -1,10 +1,12 @@
 // Tandai data: ketuk baris tabel lampiran, lalu kirim.
 import { useState } from 'react';
+import { useLaporDraf } from './draf.ts';
 import { TabelData } from '../grafik/Grafik.tsx';
 import type { Jawaban, Lampiran } from '../tipe.ts';
 
-export function Tandai({ lampiran, onJawab, sibuk }: { lampiran: Lampiran | undefined; onJawab(j: Jawaban): void; sibuk: boolean }) {
+export function Tandai({ lampiran, onJawab, sibuk, onDraf }: { lampiran: Lampiran | undefined; onJawab(j: Jawaban): void; sibuk: boolean; onDraf?(ada: boolean): void }) {
   const [tandai, setTandai] = useState<Set<number>>(new Set());
+  useLaporDraf(tandai.size > 0, onDraf);
   if (!lampiran || lampiran.jenis !== 'tabel') return <div className="redup">Lampiran tidak ditemukan.</div>;
   const ketuk = (i: number) =>
     setTandai((t) => {
