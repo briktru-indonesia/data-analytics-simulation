@@ -1,8 +1,8 @@
-// Notifikasi di kanan bawah, di atas taskbar. Beberapa notifikasi bertumpuk vertikal di dalam <TumpukanNotifikasi>.
+// Notifikasi di kanan bawah (di atas taskbar) atau kanan atas (`atas`). Beberapa notifikasi bertumpuk vertikal di dalam <TumpukanNotifikasi>.
 import type { ReactNode } from 'react';
 
-export function TumpukanNotifikasi({ children }: { children?: ReactNode }) {
-  return <div className="tumpukan-notifikasi">{children}</div>;
+export function TumpukanNotifikasi({ children, atas }: { children?: ReactNode; atas?: boolean }) {
+  return <div className={`tumpukan-notifikasi${atas ? ' atas' : ''}`}>{children}</div>;
 }
 
 export function Notifikasi(p: { kelas?: string; ikon?: ReactNode; judul?: ReactNode; children?: ReactNode; aksi?: ReactNode; peran?: 'status' | 'alert' | 'dialog'; label?: string }) {

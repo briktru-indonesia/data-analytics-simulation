@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { useLaporDraf } from './draf.ts';
 import { TabelData } from '../grafik/Grafik.tsx';
+import { Ikon } from '../desktop/Ikon.tsx';
 import type { Jawaban, Lampiran } from '../tipe.ts';
 
 export function Tandai({ lampiran, onJawab, sibuk, onDraf }: { lampiran: Lampiran | undefined; onJawab(j: Jawaban): void; sibuk: boolean; onDraf?(ada: boolean): void }) {
@@ -17,8 +18,12 @@ export function Tandai({ lampiran, onJawab, sibuk, onDraf }: { lampiran: Lampira
     });
   return (
     <div className="interaksi">
-      <div className="interaksi-judul">📎 {lampiran.nama}: ketuk baris yang bermasalah.</div>
-      <TabelData data={{ kolom: lampiran.kolom, baris: lampiran.baris }} tandai={tandai} onKetuk={sibuk ? undefined : ketuk} />
+      <div className="interaksi-judul">
+        <Ikon nama="tabel" ukuran={18} /> {lampiran.nama}: ketuk baris yang bermasalah.
+      </div>
+      <div className="berkas-ss">
+        <TabelData data={{ kolom: lampiran.kolom, baris: lampiran.baris }} tandai={tandai} onKetuk={sibuk ? undefined : ketuk} gaya="spreadsheet" />
+      </div>
       <div className="konfirmasi">
         <span>{tandai.size} baris ditandai</span>
         <button disabled={tandai.size === 0 || sibuk} onClick={() => onJawab({ baris: [...tandai].sort((a, b) => a - b) })}>

@@ -222,6 +222,18 @@ try {
   await transkrip.click();
   await t1.locator('.kolom-baca .jendela-chat').waitFor();
   await foto(t1, '05c-transkrip-di-percakapan');
+  // Aplikasi File: lampiran yang sudah diterima, buka satu sebagai lembar kerja.
+  await t1.locator('.taskbar .tb-app', { hasText: 'File' }).click();
+  await t1.locator('.jendela-file .daftar-berkas li').first().waitFor();
+  periksa((await t1.locator('.jendela-file .daftar-berkas li').count()) >= 2, 'aplikasi File menampilkan lampiran yang sudah diterima');
+  await foto(t1, '16-file');
+  await t1.locator('.jendela-file .daftar-berkas li', { hasText: '.xlsx' }).first().click();
+  await t1.locator('.jendela-berkas .spreadsheet').waitFor();
+  periksa((await t1.locator('.jendela-berkas .ss-huruf th').nth(1).innerText()) === 'A', 'lembar kerja berkepala huruf kolom');
+  await foto(t1, '17-lampiran-spreadsheet');
+  await t1.locator('.jendela-berkas').getByRole('button', { name: 'Tutup' }).click();
+  await t1.locator('.jendela-file').getByRole('button', { name: 'Tutup' }).click();
+  await t1.locator('.jendela-file').waitFor({ state: 'detached' });
   await fotoSekali(t1, '06-header-akhir-main');
 
   now += 2 * 60_000;

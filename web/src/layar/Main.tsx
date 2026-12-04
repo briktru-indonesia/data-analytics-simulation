@@ -13,6 +13,7 @@ import { useDetak } from './detak.ts';
 import { KotakMasuk } from './KotakMasuk.tsx';
 import { Jendela } from '../desktop/Jendela.tsx';
 import { Ikon } from '../desktop/Ikon.tsx';
+import { AplikasiFile } from '../desktop/AplikasiFile.tsx';
 import { Notifikasi, TumpukanNotifikasi } from '../desktop/Notifikasi.tsx';
 import { isiFolder, lencana, type Folder } from '../desktop/desktop.ts';
 import { Taskbar, type TombolTaskbar } from '../desktop/Taskbar.tsx';
@@ -135,6 +136,7 @@ export function Main(p: { state: StateTablet; kirim(m: Keluar): boolean; tersamb
             </section>
           </div>
         </Jendela>
+        {aktif === 'file' && <AplikasiFile pesan={t.pesan} tokoh={tokoh} onTutup={() => setAktif(folder === 'masuk' ? 'surat' : 'chat')} />}
         {pesanModal && (
           <div className="chat-modal" role="dialog" aria-modal="true" aria-label="Percakapan">
             <JendelaChat key={pesanModal.id} pesan={pesanModal} tokoh={tokoh.get(pesanModal.dari)} onBaca={baca} onTutup={() => setModal(null)}>
@@ -163,6 +165,9 @@ export function Main(p: { state: StateTablet; kirim(m: Keluar): boolean; tersamb
             }}
           />
         )}
+      </TumpukanNotifikasi>
+      {/* Skor dan galat di kanan atas supaya tidak menutupi tombol Kirim di kanan bawah panel baca. */}
+      <TumpukanNotifikasi atas>
         <PopSkor hasil={p.hasilTerakhir} />
         {gagalKirim > 0 && (
           <Notifikasi kelas="toast" peran="alert">

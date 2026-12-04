@@ -1,4 +1,5 @@
 // Penggambar grafik SVG (tanpa pustaka luar, berfungsi offline).
+import { hurufKolom } from '../desktop/berkas.ts';
 import type { DataKartu, DataPie, DataSeri, DataTabel, SpekGrafik } from '../tipe.ts';
 import { angkaId, PALET, rentangSumbu, sudutPie, warnaSeri } from './skala.ts';
 
@@ -43,22 +44,32 @@ export function Grafik({ spek, kecil }: { spek: SpekGrafik; kecil?: boolean }) {
   );
 }
 
-export function TabelData({ data, tandai, onKetuk }: { data: DataTabel; tandai?: Set<number>; onKetuk?: (i: number) => void }) {
+export function TabelData({ data, tandai, onKetuk, gaya }: { data: DataTabel; tandai?: Set<number>; onKetuk?: (i: number) => void; gaya?: 'spreadsheet' }) {
+  const ss = gaya === 'spreadsheet';
+  const noBaris = ss || !!onKetuk;
   return (
-    <div className="tabel-gulir">
+    <div className={`tabel-gulir${ss ? ' spreadsheet' : ''}`}>
       <table>
         <thead>
-          <tr>
-            {onKetuk && <th className="kolom-no">#</th>}
-            {data.kolom.map((k) => (
-              <th key={k}>{k}</th>
+          {ss && (
+            <tr className="ss-huruf">
+              <th className="kolom-no ss-sudut" aria-hidden="true" />
+              {data.kolom.map((k, j) => (
+                <th key={k + j}>{hurufKolom(j)}</th>
+              ))}
+            </tr>
+          )}
+          <tr className={ss ? 'ss-kepala' : undefined}>
+            {noBaris && <th className="kolom-no">{ss ? '' : '#'}</th>}
+            {data.kolom.map((k, j) => (
+              <th key={k + j}>{k}</th>
             ))}
           </tr>
         </thead>
         <tbody>
           {data.baris.map((b, i) => (
             <tr key={i} className={`${onKetuk ? 'bisa-ketuk' : ''}${tandai?.has(i) ? ' ditandai' : ''}`} onClick={onKetuk ? () => onKetuk(i) : undefined}>
-              {onKetuk && <td className="kolom-no">{tandai?.has(i) ? '✔' : i + 1}</td>}
+              {noBaris && <td className="kolom-no">{tandai?.has(i) ? '✔' : i + 1}</td>}
               {b.map((v, j) => (
                 <td key={j} className={typeof v === 'number' ? 'angka' : ''}>
                   {typeof v === 'number' ? angkaId(v) : v}
