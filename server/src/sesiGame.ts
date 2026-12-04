@@ -12,11 +12,25 @@ export const MAKS_PESERTA = 28;
 
 export type StatusSesi = 'LOBI' | 'MAIN' | 'SELESAI';
 
+export type ModeProyektor = 'sepuluh' | 'semua';
+
 export interface MetaSesiGame {
   id: string;
   status: StatusSesi;
   skenario: string;
   createdAt: string;
+  /** Tampilan papan skor proyektor (bukan state permainan; tidak lewat act). */
+  modeProyektor?: ModeProyektor;
+}
+
+export interface BarisPeserta {
+  tablet: string;
+  nama: string;
+  grup: string | null;
+  skor: number;
+  persen: number;
+  dijawab: number;
+  detikTerakhir: number | null;
 }
 
 interface StateGame {
@@ -54,6 +68,8 @@ function penerap(store: SessionStore<MetaSesiGame>, dirSkenario: string): Penera
           const a = args as ArgsDaftar;
           if (typeof a?.tablet !== 'string' || a.tablet.trim() === '')
             throw new GameError('TANPA_TABLET', 'Buka Data Analytics dari tombol Kiosk di tablet.');
+          if (!s.pemain.has(a.tablet) && s.timer.status(t) === 'habis')
+            throw new GameError('SESI_SELESAI', 'Permainan sudah selesai. Tunggu sesi berikutnya.');
           const r = s.registri.daftar(a, t);
           if (!r.ok) throw new GameError(r.kode, r.pesan);
           if (!s.pemain.has(a.tablet)) s.pemain.set(a.tablet, new Permainan(s.skenario, s.timer.detik(t)));
@@ -83,6 +99,9 @@ function penerap(store: SessionStore<MetaSesiGame>, dirSkenario: string): Penera
     },
   };
 }
+
+/** Urut nomor tablet secara angka ("2" sebelum "10"); selain angka urut teks. */
+export const urutTablet = (a: string, b: string) => a.localeCompare(b, 'id', { numeric: true });
 
 export class SesiGame {
   private constructor(private readonly sesi: Sesi<MetaSesiGame, StateGame>) {}
@@ -185,6 +204,42 @@ export class SesiGame {
       peserta: this.state.registri.semua().length,
       sisaDetik: this.state.timer.sisa(nowMs),
     };
+  }
+
+  get skenarioId(): string {
+    return this.sesi.meta.skenario;
+  }
+
+  get modeProyektor(): ModeProyektor {
+    return this.sesi.meta.modeProyektor ?? 'sepuluh';
+  }
+
+  setModeProyektor(mode: ModeProyektor) {
+    if (mode !== 'sepuluh' && mode !== 'semua') throw new GameError('MODE_TIDAK_SAH', 'Mode proyektor tidak dikenal.');
+    this.sesi.meta = { ...this.sesi.meta, modeProyektor: mode };
+    this.sesi.simpanMeta();
+  }
+
+  /** Satu baris per peserta terdaftar, urut nomor tablet. */
+  barisPeserta(nowMs = Date.now()): BarisPeserta[] {
+    const d = this.state.timer.detik(nowMs);
+    return this.state.registri
+      .semua()
+      .filter((t) => this.state.pemain.has(t.tablet))
+      .map((t) => {
+        const p = this.state.pemain.get(t.tablet)!;
+        const tp = p.tampilan(d);
+        return {
+          tablet: t.tablet,
+          nama: t.nama,
+          grup: t.grup,
+          skor: tp.skor,
+          persen: p.laporan(d).persen,
+          dijawab: p.jumlahDijawab(),
+          detikTerakhir: p.detikJawabTerakhir(),
+        };
+      })
+      .sort((a, b) => urutTablet(a.tablet, b.tablet));
   }
 
   close() {

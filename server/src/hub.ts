@@ -1,28 +1,35 @@
-// Hub WebSocket tablet: tablet mengirim `halo` (parameter Kiosk), `baca`, `jawab`; server mengirim `state`
-// segera setelah aksi, setelah perintah GM, dan setiap `siaranMs` (pesan baru muncul tanpa tablet bertanya).
+// Hub WebSocket. Setiap layar mengirim `halo` dengan perannya:
+// - tablet (parameter Kiosk): `baca`, `jawab`;
+// - gm (PIN): perintah `gm` (PIN diperiksa di setiap perintah);
+// Server mengirim `state` yang disaring per peran segera setelah aksi/perintah dan setiap `siaranMs`.
 
 import type { WebSocket } from 'ws';
 import { bacaParamKiosk, type ParamKiosk } from '@briktru-play/core/server';
 import type { Jawaban } from '@data-analytics/engine';
-import type { SesiGame } from './sesiGame.ts';
+import { jalankanGm, type KonteksGame, type PerintahGm } from './gm.ts';
+import { MAKS_PESERTA } from './sesiGame.ts';
+import { stateGm } from './stateGm.ts';
 import { stateTablet } from './stateTablet.ts';
 
 export const INTERVAL_SIARAN_MS = 2000;
 
-export interface KonteksHub {
-  sesi: SesiGame | null;
-  jam: () => number;
+export interface KonteksHub extends KonteksGame {
+  gmPin: string;
 }
+
+type Peran = 'tablet' | 'gm';
 
 interface Koneksi {
   socket: WebSocket;
+  peran: Peran | null;
   kiosk: (ParamKiosk & { tablet: string }) | null;
   /** Terdaftar di sesi aktif (atau menunggu sesi dibuat). */
   aktif: boolean;
 }
 
 type MasukTablet =
-  | { type: 'halo'; peran?: string; kiosk?: Record<string, unknown> }
+  | { type: 'halo'; peran?: string; kiosk?: Record<string, unknown>; pin?: unknown }
+  | { type: 'gm'; pin?: unknown; perintah: PerintahGm }
   | { type: 'baca'; pesan: string }
   | { type: 'jawab'; pesan: string; jawaban: Jawaban };
 
@@ -44,9 +51,13 @@ export class Hub {
   constructor(private readonly ctx: KonteksHub) {}
 
   attach(socket: WebSocket) {
-    const k: Koneksi = { socket, kiosk: null, aktif: false };
+    const k: Koneksi = { socket, peran: null, kiosk: null, aktif: false };
     this.koneksi.add(k);
-    socket.on('close', () => this.koneksi.delete(k));
+    socket.on('close', () => {
+      this.koneksi.delete(k);
+      // Konsol GM melihat status online/offline peserta.
+      if (k.peran === 'tablet' && k.aktif) this.siarkanGm();
+    });
     socket.on('message', (data) => {
       // Frame apa pun dari jaringan tidak boleh mematikan server (28 peserta ikut terputus).
       try {
@@ -60,8 +71,11 @@ export class Hub {
   }
 
   private terima(k: Koneksi, m: MasukTablet) {
+    if (m.type === 'halo' && m.peran === 'gm') return this.haloGm(k, m.pin);
+    if (m.type === 'gm') return this.perintahGm(k, m.pin, m.perintah);
     const sesi = this.ctx.sesi;
     if (m.type === 'halo') {
+      k.peran = 'tablet';
       const p = bacaParamKiosk((m.kiosk ?? {}) as Record<string, unknown>);
       if (!p.tablet) {
         k.kiosk = null;
@@ -69,12 +83,20 @@ export class Hub {
         kirim(k.socket, { type: 'error', error: { kode: 'TANPA_TABLET', pesan: 'Buka Data Analytics dari tombol Kiosk di tablet.' } });
         return;
       }
+      if (p.mode === 'trainer') {
+        // Tablet trainer membuka konsol GM, tidak memakai kursi peserta.
+        k.kiosk = null;
+        k.aktif = false;
+        kirim(k.socket, { type: 'error', error: { kode: 'TRAINER', pesan: 'Tablet trainer membuka konsol GM.' } });
+        return;
+      }
       k.kiosk = { ...p, tablet: p.tablet, nama: p.nama ?? `Tablet ${p.tablet}` };
       this.daftarkan(k);
       this.kirimState(k);
+      this.siarkanGm();
       return;
     }
-    if (!k.aktif || !k.kiosk || !sesi) return;
+    if (k.peran !== 'tablet' || !k.aktif || !k.kiosk || !sesi) return;
     const tablet = k.kiosk.tablet;
     const now = this.ctx.jam();
     if (m.type === 'baca') {
@@ -92,6 +114,40 @@ export class Hub {
       }
     }
     this.kirimState(k);
+    if (m.type === 'jawab') this.siarkanGm();
+  }
+
+  private haloGm(k: Koneksi, pin: unknown) {
+    if (pin !== this.ctx.gmPin) {
+      k.peran = null;
+      kirim(k.socket, { type: 'error', error: { kode: 'PIN', pesan: 'PIN salah.' } });
+      return;
+    }
+    k.peran = 'gm';
+    k.kiosk = null;
+    k.aktif = false;
+    this.kirimState(k);
+  }
+
+  private perintahGm(k: Koneksi, pin: unknown, p: PerintahGm) {
+    if (pin !== this.ctx.gmPin) {
+      kirim(k.socket, { type: 'hasilGm', ok: false, error: { kode: 'PIN', pesan: 'PIN salah.' } });
+      return;
+    }
+    try {
+      this.jalankan(p);
+      kirim(k.socket, { type: 'hasilGm', ok: true });
+    } catch (e) {
+      kirim(k.socket, { type: 'hasilGm', ok: false, error: galat(e) });
+    }
+  }
+
+  /** Menjalankan perintah GM lalu menyiarkan ke semua layar (dipakai juga oleh rute HTTP). */
+  jalankan(p: PerintahGm) {
+    const sebelum = this.ctx.sesi;
+    jalankanGm(this.ctx, p);
+    if (this.ctx.sesi !== sebelum) this.daftarkanSemua();
+    this.siarkan();
   }
 
   /** Mendaftarkan koneksi ke sesi aktif. Tanpa sesi: menunggu (aktif) sampai sesi dibuat. */
@@ -113,20 +169,39 @@ export class Hub {
 
   /** Dipanggil setelah sesi baru dibuat: tablet yang sudah tersambung langsung terdaftar. */
   daftarkanSemua() {
-    for (const k of this.koneksi) if (k.kiosk) this.daftarkan(k);
+    for (const k of this.koneksi) if (k.peran === 'tablet' && k.kiosk) this.daftarkan(k);
   }
 
-  private kirimState(k: Koneksi) {
-    if (!k.aktif) return;
+  /** Nomor tablet peserta yang koneksinya sedang terbuka. */
+  private online(): Set<string> {
+    const o = new Set<string>();
+    for (const k of this.koneksi) if (k.peran === 'tablet' && k.aktif && k.kiosk) o.add(k.kiosk.tablet);
+    return o;
+  }
+
+  private kirimState(k: Koneksi, cacheGm?: { v?: unknown }) {
+    const now = this.ctx.jam();
     try {
-      kirim(k.socket, { type: 'state', state: stateTablet(this.ctx.sesi, k.kiosk?.tablet ?? null, this.ctx.jam()) });
+      if (k.peran === 'gm') {
+        const c = cacheGm ?? {};
+        c.v ??= stateGm(this.ctx, this.online(), MAKS_PESERTA, now);
+        kirim(k.socket, { type: 'state', state: c.v });
+      } else if (k.peran === 'tablet' && k.aktif) {
+        kirim(k.socket, { type: 'state', state: stateTablet(this.ctx.sesi, k.kiosk?.tablet ?? null, now) });
+      }
     } catch (e) {
       kirim(k.socket, { type: 'error', error: galat(e) });
     }
   }
 
   siarkan() {
-    for (const k of this.koneksi) this.kirimState(k);
+    const cacheGm = {};
+    for (const k of this.koneksi) this.kirimState(k, cacheGm);
+  }
+
+  private siarkanGm() {
+    const cacheGm = {};
+    for (const k of this.koneksi) if (k.peran === 'gm') this.kirimState(k, cacheGm);
   }
 
   mulaiInterval(ms = INTERVAL_SIARAN_MS) {

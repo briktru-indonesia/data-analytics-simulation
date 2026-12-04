@@ -171,3 +171,13 @@ test('tanda penting diteruskan ke tampilan', () => {
   assert.equal(p1.penting, true);
   assert.ok(t.pesan.filter((p) => p.id !== 'p1').every((p) => !('penting' in p)));
 });
+
+test('detikJawabTerakhir dan jumlahDijawab', () => {
+  const g = baru();
+  assert.equal(g.detikJawabTerakhir(), null);
+  assert.equal(g.jumlahDijawab(), 0);
+  g.jawab('p1', { pilihan: 'B' }, 30);
+  g.jawab('p3', { pilihan: 'A' }, 400);
+  assert.equal(g.detikJawabTerakhir(), 400);
+  assert.equal(g.jumlahDijawab(), 2);
+});

@@ -157,6 +157,17 @@ export class Permainan {
     return p;
   }
 
+  /** Detik permainan jawaban terakhir (penentu seri papan skor); null bila belum menjawab. */
+  detikJawabTerakhir(): number | null {
+    let d: number | null = null;
+    for (const t of this.terjawab.values()) if (d === null || t.detik > d) d = t.detik;
+    return d;
+  }
+
+  jumlahDijawab(): number {
+    return this.terjawab.size;
+  }
+
   baca(pesanId: string, detik: number): void {
     this.ambil(pesanId, detik);
     this.dibaca.add(pesanId);

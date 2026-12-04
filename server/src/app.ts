@@ -1,15 +1,16 @@
 // Rute HTTP + WebSocket server Data Analytics Simulation.
-// Tablet: /ws (lihat hub.ts). GM sementara (sebelum konsol GM di M4): /api/gm/* dengan header x-pin.
+// /ws untuk tablet dan konsol GM (lihat hub.ts). /api/gm/* (header x-pin) untuk `npm run mulai-uji`.
 
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import Fastify, { type FastifyInstance } from 'fastify';
+import Fastify, { type FastifyInstance, type FastifyReply } from 'fastify';
 import fastifyStatic from '@fastify/static';
 import websocket from '@fastify/websocket';
 import type { OpTimer, SessionStore } from '@briktru-play/core/server';
+import { KODE_KONFLIK, type PerintahGm } from './gm.ts';
 import { galat, Hub, INTERVAL_SIARAN_MS } from './hub.ts';
 import { daftarSkenario } from './skenario.ts';
-import { SesiGame, type MetaSesiGame } from './sesiGame.ts';
+import type { SesiGame, MetaSesiGame } from './sesiGame.ts';
 
 export const NAMA_PRODUK = 'Briktru Play!: Data Analytics Simulation';
 
@@ -30,7 +31,7 @@ export function buildApp(opsi: OpsiApp): FastifyInstance {
   const app = Fastify({ logger: false });
   const jam = opsi.jam ?? Date.now;
   const gmPin = opsi.gmPin ?? (process.env.GM_PIN || '2468');
-  const ctx = { sesi: opsi.sesi ?? null, jam };
+  const ctx = { sesi: opsi.sesi ?? null, jam, store: opsi.store, dirSkenario: opsi.dirSkenario, gmPin };
   const hub = new Hub(ctx);
 
   app.register(websocket);
@@ -61,49 +62,19 @@ export function buildApp(opsi: OpsiApp): FastifyInstance {
     if (req.headers['x-pin'] !== gmPin) return reply.code(403).send({ kode: 'PIN', pesan: 'PIN salah.' });
   });
 
-  app.post('/api/gm/sesi', async (req, reply) => {
-    const { skenario } = (req.body ?? {}) as { skenario?: string };
-    const lama = ctx.sesi;
-    if (lama && lama.status(jam()) !== 'LOBI')
-      return reply.code(409).send({ kode: 'SESI_AKTIF', pesan: 'Masih ada sesi yang berjalan. Reset dulu sebelum membuat sesi baru.' });
-    let baru: SesiGame;
+  // Rute HTTP GM (dipakai `npm run mulai-uji`); aturannya sama persis dengan perintah GM lewat WebSocket.
+  const lewatHttp = (p: PerintahGm) => async (_req: unknown, reply: FastifyReply) => {
     try {
-      baru = SesiGame.buat(opsi.store, opsi.dirSkenario, String(skenario ?? ''), jam());
+      hub.jalankan(p);
     } catch (e) {
-      return reply.code(400).send(galat(e));
+      const g = galat(e);
+      return reply.code(KODE_KONFLIK.has(g.kode) ? 409 : 400).send(g);
     }
-    if (lama) {
-      lama.close();
-      opsi.store.remove(lama.id);
-      opsi.store.setActive(baru.id);
-    }
-    ctx.sesi = baru;
-    hub.daftarkanSemua();
-    hub.siarkan();
-    return baru.ringkasan(jam());
-  });
-
-  app.post('/api/gm/timer', async (req, reply) => {
-    if (!ctx.sesi) return reply.code(400).send({ kode: 'TANPA_SESI', pesan: 'Belum ada sesi. Buat sesi dulu.' });
-    try {
-      ctx.sesi.timer(req.body as OpTimer, 'gm', jam());
-    } catch (e) {
-      return reply.code(400).send(galat(e));
-    }
-    hub.siarkan();
-    return ctx.sesi.ringkasan(jam());
-  });
-
-  app.post('/api/gm/reset', async () => {
-    const s = ctx.sesi;
-    if (s) {
-      s.close(); // tutup log dulu (Windows tidak bisa menghapus berkas yang masih terbuka)
-      opsi.store.remove(s.id);
-    }
-    ctx.sesi = null;
-    hub.siarkan();
-    return ringkasanKosong;
-  });
+    return ctx.sesi ? ctx.sesi.ringkasan(jam()) : ringkasanKosong;
+  };
+  app.post('/api/gm/sesi', (req, reply) => lewatHttp({ op: 'sesi', skenario: String((req.body as { skenario?: unknown } | null)?.skenario ?? '') })(req, reply));
+  app.post('/api/gm/timer', (req, reply) => lewatHttp({ op: 'timer', timer: req.body as OpTimer })(req, reply));
+  app.post('/api/gm/reset', (req, reply) => lewatHttp({ op: 'reset' })(req, reply));
 
   return app;
 }

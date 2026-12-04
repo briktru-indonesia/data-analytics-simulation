@@ -11,13 +11,15 @@ export const T0 = 1_000_000;
 export async function nyalakan(opsi: Partial<OpsiApp> = {}) {
   let now = T0;
   const store = opsi.store ?? storeUji();
-  const app = buildApp({ store, dirSkenario: opsi.dirSkenario ?? dirSkenarioUji(), jam: () => now, gmPin: PIN, siaranMs: 40, ...opsi });
+  const dirSkenario = opsi.dirSkenario ?? dirSkenarioUji();
+  const app = buildApp({ store, dirSkenario, jam: () => now, gmPin: PIN, siaranMs: 40, ...opsi });
   await app.listen({ port: 0, host: '127.0.0.1' });
   const port = (app.server.address() as AddressInfo).port;
   const base = `http://127.0.0.1:${port}`;
   return {
     app,
     store,
+    dirSkenario,
     base,
     ws: `ws://127.0.0.1:${port}/ws`,
     maju: (ms: number) => void (now += ms),
