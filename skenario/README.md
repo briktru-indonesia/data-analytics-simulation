@@ -38,6 +38,9 @@ debrief:
 
 **Hasil** setiap jawaban: `poin` (terbaik 3, cukup 1, keliru 0), `kepercayaan` (perubahan Kepercayaan Pimpinan), `balasan` (opsional), `susulan` (opsional: id pesan yang langsung muncul).
 
+## Menyunting teks lewat Excel
+Untuk proofreading, tidak perlu membuka file ini: `npm run naskah -- ekspor <id>` membuat `naskah/<id>.xlsx`, lalu `npm run naskah -- impor <id>` menerapkan kolom "Teks perbaikan" (lihat README utama). Kunci baris memakai id (`pesan.k1.judul`, `pesan.k1.pilihan.B.teks`), jadi **jangan mengganti id** pesan, pilihan, atau item di antara ekspor dan impor.
+
 ## Aturan chat langsung
 Chat langsung muncul sebagai kartu "Percakapan Baru" dengan satu tombol, **Balas Sekarang**. Selama chat belum dijawab, jendelanya menutup kotak masuk.
 - **Setiap chat harus bisa dijawab dari isinya sendiri, lampirannya sendiri, atau ingatan atas pesan sebelumnya; peserta tidak bisa membuka kotak masuk selama chat berlangsung.**

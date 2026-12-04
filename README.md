@@ -47,6 +47,16 @@ Uji di browser laptop tanpa tablet: buka `http://127.0.0.1:3001/?tablet=1&nama_l
 
 `node scripts/uji-tablet.mjs` (butuh Playwright terpasang dan `npm run build`) memainkan Ritel di dua tablet maya dengan jam dipercepat (satu jawaban terbaik, satu terburuk) dan menyimpan tangkapan layar di `uji-tablet/`.
 
+## Menyunting teks skenario lewat Excel (QC dan proofreading)
+Tim bisa memperbaiki semua teks skenario (email, chat, pilihan, balasan, email penutup, pembahasan) tanpa menyentuh file YAML.
+
+1. Ekspor naskah: `npm run naskah -- ekspor ritel` → `naskah/ritel.xlsx` (satu baris per teks).
+2. Buka di Excel. Isi kolom **Teks perbaikan** (kuning) hanya untuk teks yang diubah; kolom **Catatan** bebas untuk diskusi tim. Kolom "Teks sekarang" dan "Kunci" dikunci supaya tidak tertimpa.
+3. Impor: `npm run naskah -- impor ritel`. Semua perbaikan diterapkan sekaligus, atau tidak sama sekali bila ada masalah (mis. "Baris 12: teks di file skenario sudah berubah sejak naskah diekspor. Ekspor ulang naskahnya.").
+4. Jalankan `npm test`, lalu commit `skenario/ritel/skenario.yaml`. Folder `naskah/` tidak ikut git.
+
+Impor hanya mengganti teks yang diperbaiki; komentar dan susunan file skenario tetap sama.
+
 ## Struktur repo
 
 ```

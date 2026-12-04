@@ -16,9 +16,11 @@
     "typecheck": "npm run typecheck -w packages/core && npm run typecheck -w engine && npm run typecheck -w server && npm run typecheck -w web",
     "cek-skenario": "tsx scripts/cek-skenario.ts",
     "build": "npm run build -w web",
-    "mulai-uji": "node scripts/mulai-uji.mjs"
+    "mulai-uji": "node scripts/mulai-uji.mjs",
+    "naskah": "tsx scripts/naskah.ts"
   },
   "devDependencies": {
+    "exceljs": "^4.4.0",
     "tsx": "^4.23.15"
   }
 }
