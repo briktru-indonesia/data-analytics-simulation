@@ -7,13 +7,15 @@
   "workspaces": [
     "packages/core",
     "engine",
-    "server"
+    "server",
+    "web"
   ],
   "scripts": {
     "start": "npm start -w server",
-    "test": "npm test -w packages/core && npm test -w engine && npm test -w server && npm run cek-skenario",
-    "typecheck": "npm run typecheck -w packages/core && npm run typecheck -w engine && npm run typecheck -w server",
-    "cek-skenario": "tsx scripts/cek-skenario.ts"
+    "test": "npm test -w packages/core && npm test -w engine && npm test -w server && npm test -w web && npm run cek-skenario",
+    "typecheck": "npm run typecheck -w packages/core && npm run typecheck -w engine && npm run typecheck -w server && npm run typecheck -w web",
+    "cek-skenario": "tsx scripts/cek-skenario.ts",
+    "build": "npm run build -w web"
   },
   "devDependencies": {
     "tsx": "^4.23.15"
