@@ -10,9 +10,9 @@ test('mmss', () => {
 });
 
 test('sisaSekarang turun hanya saat jalan', () => {
-  assert.equal(sisaSekarang({ status: 'jalan', sisaDetik: 100, durasiDetik: 1800 }, 0, 5000), 95);
-  assert.equal(sisaSekarang({ status: 'jeda', sisaDetik: 100, durasiDetik: 1800 }, 0, 5000), 100);
-  assert.equal(sisaSekarang({ status: 'jalan', sisaDetik: 3, durasiDetik: 1800 }, 0, 9000), 0);
+  assert.equal(sisaSekarang({ status: 'jalan', sisaDetik: 100 }, 0, 5000), 95);
+  assert.equal(sisaSekarang({ status: 'jeda', sisaDetik: 100 }, 0, 5000), 100);
+  assert.equal(sisaSekarang({ status: 'jalan', sisaDetik: 3 }, 0, 9000), 0);
   assert.equal(sisaSekarang(null, 0, 0), 0);
 });
 

@@ -8,7 +8,7 @@ export function mmss(detik: number): string {
 }
 
 /** Sisa detik saat ini dari state terakhir; hanya berkurang ketika timer berjalan. */
-export function sisaSekarang(t: StateTablet['timer'], diterimaMs: number, nowMs: number): number {
+export function sisaSekarang(t: Pick<NonNullable<StateTablet['timer']>, 'status' | 'sisaDetik'> | null, diterimaMs: number, nowMs: number): number {
   if (!t) return 0;
   const lewat = t.status === 'jalan' ? (nowMs - diterimaMs) / 1000 : 0;
   return Math.max(0, t.sisaDetik - lewat);

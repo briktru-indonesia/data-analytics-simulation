@@ -1,0 +1,47 @@
+/* Layar proyektor 1920×1080: terbaca dari belakang kelas (nama ≥ 32 px, timer ≥ 48 px). */
+.proyektor { position: fixed; inset: 0; background: #12263a; color: #fff; font-size: 32px; overflow: hidden; display: flex; flex-direction: column; }
+.proyektor h1 { font-size: 56px; margin: 0; }
+.proyektor h2 { font-size: 34px; margin: 0 0 16px; color: #b9cde0; }
+.pr-logo { position: absolute; top: 24px; left: 32px; display: flex; gap: 16px; z-index: 2; }
+.pr-logo img { height: 72px; max-width: 260px; object-fit: contain; background: #fff; border-radius: 10px; padding: 6px; }
+.pr-tengah { flex: 1; display: grid; place-content: center; text-align: center; gap: 18px; }
+.pr-tengah .pr-logo { position: static; justify-content: center; }
+.pr-ajak { font-size: 44px; margin: 24px 0 0; }
+.pr-hitung { font-size: 200px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; color: #ffd43b; }
+.pr-main { flex: 1; display: flex; flex-direction: column; padding: 28px 40px 24px; min-height: 0; }
+.pr-kepala { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-left: 320px; min-height: 90px; }
+.pr-judul-kecil { color: #b9cde0; }
+.pr-timer { font-size: 64px; font-weight: 800; font-variant-numeric: tabular-nums; background: #ffffff14; border-radius: 16px; padding: 4px 24px; }
+.pr-timer.kritis { color: #ff6b6b; }
+.pr-timer.jeda { font-size: 48px; color: #ffd43b; }
+.pr-badan { flex: 1; min-height: 0; display: flex; gap: 32px; margin-top: 20px; }
+.pr-papan { flex: 1; list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; gap: 10px 32px; align-content: start; }
+.pr-papan.kolom-1 { grid-template-columns: 1fr; }
+.pr-papan.kolom-2 { grid-template-columns: 1fr 1fr; }
+.pr-papan li { display: grid; grid-template-columns: 70px 1fr 120px 100px; align-items: center; gap: 16px; background: #ffffff10; border-radius: 12px; padding: 8px 20px; font-size: 34px; }
+.pr-papan.kolom-2 li { font-size: 32px; padding: 6px 18px; }
+.pr-papan li.atas-1 { background: #ffd43b33; }
+.pr-papan li.atas-2, .pr-papan li.atas-3 { background: #ffffff22; }
+.pr-peringkat { font-weight: 800; color: #ffd43b; text-align: center; }
+.pr-nama { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.pr-skor { text-align: right; font-weight: 800; font-variant-numeric: tabular-nums; }
+.pr-persen { text-align: right; color: #b9cde0; font-variant-numeric: tabular-nums; }
+.pr-grup { width: 360px; background: #ffffff10; border-radius: 16px; padding: 20px; align-self: start; }
+.pr-grup div { display: flex; justify-content: space-between; padding: 6px 0; }
+.pr-catatan, .pr-kosong { color: #b9cde0; text-align: center; margin: 12px 0 0; }
+.pr-akhir { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; padding-bottom: 20px; }
+.pr-podium { display: flex; align-items: flex-end; justify-content: center; gap: 18px; height: 100%; }
+.pr-podium > div { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 240px; }
+.pr-podium-nama { font-weight: 700; text-align: center; }
+.pr-podium-skor { color: #ffd43b; font-weight: 800; }
+.pr-podium-tiang { width: 100%; display: grid; place-items: center; background: #ffffff22; border-radius: 12px 12px 0 0; font-size: 64px; font-weight: 800; }
+.tingkat-1 .pr-podium-tiang { height: 300px; background: #ffd43b; color: #12263a; }
+.tingkat-2 .pr-podium-tiang { height: 220px; }
+.tingkat-3 .pr-podium-tiang { height: 160px; }
+.pr-kompetensi { align-self: center; }
+.pr-batang { display: grid; grid-template-columns: 340px 1fr 100px; align-items: center; gap: 16px; margin: 18px 0; }
+.pr-batang-latar { height: 36px; background: #ffffff18; border-radius: 10px; overflow: hidden; }
+.pr-batang-latar span { display: block; height: 100%; background: #4dabf7; border-radius: 10px; }
+.pr-batang strong { text-align: right; }
+.pr-putus { position: fixed; bottom: 16px; right: 24px; background: #c92a2a; padding: 8px 16px; border-radius: 10px; font-size: 24px; }
+.pr-kepala h1 { font-size: 44px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
