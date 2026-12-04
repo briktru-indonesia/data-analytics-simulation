@@ -1,4 +1,4 @@
-// Chat langsung: kartu "Percakapan Baru" (hanya "Balas Sekarang") dan jendela percakapan.
+// Chat langsung: notifikasi "Percakapan Baru" (hanya "Balas Sekarang") dan jendela percakapan bergaya messenger.
 // Chat yang belum dijawab bersifat modal: tidak ada tombol Tutup sampai peserta menjawab.
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { mmss } from '../format.ts';
@@ -7,21 +7,31 @@ import { Avatar } from './Avatar.tsx';
 import { Lampiran } from './Lampiran.tsx';
 import { chatMenunggu } from './chatBaru.ts';
 import { useDetak } from './detak.ts';
+import { Ikon } from '../desktop/Ikon.tsx';
+import { Notifikasi } from '../desktop/Notifikasi.tsx';
 
 export function KartuChatBaru(p: { pesan: PesanTampil; tokoh?: Tokoh; onBalas(): void }) {
   const nama = p.tokoh?.nama ?? p.pesan.dari;
+  const isi = p.pesan.isi.id;
   return (
-    <div className="lapisan">
-      <div className="kartu-chat" role="dialog" aria-label="Percakapan Baru">
-        <Avatar nama={nama} foto={p.tokoh?.foto} besar />
-        <div className="kartu-chat-judul">Percakapan Baru · {nama}</div>
-        {p.tokoh && <div className="redup">{p.tokoh.jabatan.id}</div>}
-        <div className="kartu-chat-potong">“{p.pesan.isi.id.length > 90 ? p.pesan.isi.id.slice(0, 90) + '…' : p.pesan.isi.id}”</div>
-        <div className="kartu-chat-tombol">
-          <button onClick={p.onBalas}>Balas Sekarang</button>
-        </div>
-      </div>
-    </div>
+    <Notifikasi
+      kelas="kartu-chat"
+      peran="dialog"
+      label="Percakapan Baru"
+      ikon={<Avatar nama={nama} foto={p.tokoh?.foto} />}
+      judul={
+        <>
+          <span className="kartu-chat-app">
+            <Ikon nama="chat" ukuran={14} /> Chat · Percakapan Baru
+          </span>
+          <span className="kartu-chat-judul">{nama}</span>
+        </>
+      }
+      aksi={<button onClick={p.onBalas}>Balas Sekarang</button>}
+    >
+      {p.tokoh && <div className="redup kecil">{p.tokoh.jabatan.id}</div>}
+      <div className="kartu-chat-potong">{isi.length > 90 ? isi.slice(0, 90) + '…' : isi}</div>
+    </Notifikasi>
   );
 }
 
@@ -41,7 +51,7 @@ export function JendelaChat(p: { pesan: PesanTampil; tokoh?: Tokoh; onBaca(id: s
   const lampiranInteraksi = m.interaksi?.jenis === 'tandai' && !selesai ? m.interaksi.lampiran : null;
   return (
     <article className="jendela-chat">
-      <header className="buka-kepala">
+      <header className="buka-kepala chat-kepala">
         <Avatar nama={nama} foto={p.tokoh?.foto} />
         <div>
           <b>{nama}</b> <span className="redup">· {p.tokoh?.jabatan.id}</span>

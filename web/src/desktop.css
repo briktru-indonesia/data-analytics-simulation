@@ -114,3 +114,61 @@
 /* Di desktop, titik koneksi pindah ke baki taskbar. */
 .koneksi-titik:has(~ .desktop) { display: none; }
 .jendela-surat .main-isi { height: 100%; }
+
+/* ---------- Jendela Surat ---------- */
+.jendela-surat .main-isi { display: grid; grid-template-columns: 190px minmax(280px, 2fr) 5fr; background: var(--jendela); }
+.kolom-folder { background: #f5f7f9; border-right: 1px solid var(--jendela-garis); padding: 10px 8px; display: flex; flex-direction: column; gap: 4px; }
+.folder {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 10px; border-radius: 6px;
+  background: transparent; color: #34414b; font-size: .95rem; font-weight: 600; text-align: left;
+}
+.folder span:nth-of-type(1) { flex: 1; }
+.folder:hover { background: #e8edf1; }
+.folder.aktif { background: var(--aksen-muda); color: var(--aksen); }
+.folder .hitung { background: var(--oranye); margin-left: 0; }
+.jendela-surat .kolom-daftar { background: var(--jendela); border-right: 1px solid var(--jendela-garis); }
+.jendela-surat .daftar-pesan li { border-bottom-color: #e8ecef; padding: 12px; }
+.jendela-surat .daftar-pesan li:hover { background: #f4f7fa; }
+.jendela-surat .daftar-pesan li.dipilih { background: var(--aksen-muda); box-shadow: inset 3px 0 0 var(--aksen); }
+.jendela-surat .daftar-judul { display: flex; align-items: center; gap: 4px; }
+.jendela-surat .daftar-judul .ikon { color: var(--redup-desktop); }
+.jendela-surat .daftar-baris .redup.kecil { font-variant-numeric: tabular-nums; }
+.jendela-surat .kolom-baca { background: var(--jendela); }
+.baca-kosong { display: grid; justify-items: center; gap: 10px; color: #8a959e; padding-top: 90px; }
+.label.baru { background: var(--aksen); }
+
+/* ---------- Notifikasi chat, skor, galat ---------- */
+.lapisan-notifikasi { position: fixed; inset: 0 0 56px 0; background: rgba(8, 20, 28, .35); z-index: 50; }
+.notifikasi.kartu-chat {
+  border-radius: 8px; padding: 14px 16px; width: min(400px, 92vw); text-align: left; align-items: flex-start;
+  flex-direction: row; gap: 12px; background: rgba(250, 251, 252, .98); animation: geser-masuk .25s ease-out;
+}
+.kartu-chat .notifikasi-judul { display: grid; gap: 2px; }
+.kartu-chat-app { display: flex; align-items: center; gap: 5px; font-size: .75rem; font-weight: 600; color: var(--redup-desktop); text-transform: uppercase; letter-spacing: .04em; }
+.kartu-chat .kartu-chat-judul { font-size: 1.05rem; font-weight: 800; }
+.kartu-chat .kartu-chat-potong { font-style: normal; margin: 4px 0 0; color: #34414b; }
+.notifikasi.pop-skor { position: static; transform: none; flex-direction: row; animation: geser-masuk .25s ease-out; }
+.pop-skor-label { display: flex; flex-wrap: wrap; gap: 6px; }
+.pop-skor-label span { padding: 5px 10px; border-radius: 99px; font-weight: 700; color: #fff; font-size: .9rem; }
+.pop-skor-label .naik { background: var(--ok); }
+.pop-skor-label .turun { background: var(--bahaya); }
+.notifikasi.toast { position: static; transform: none; background: #fff5f5; color: #a61e1e; border-color: #ffc9c9; font-size: 1rem; }
+
+/* ---------- Jeda: layar kunci tipis di atas jendela ---------- */
+.desktop .pita-jeda {
+  position: absolute; inset: 0; z-index: 45; display: grid; place-content: center; justify-items: center; gap: 12px;
+  background: rgba(10, 30, 40, .72); backdrop-filter: blur(3px); color: #fff; font-size: 1.3rem; font-weight: 700; padding: 0;
+}
+
+/* ---------- Jendela chat (messenger) ---------- */
+.desktop .chat-modal { position: absolute; inset: 0; z-index: 40; background: rgba(8, 20, 28, .45); display: grid; place-items: stretch center; padding: 18px; }
+.desktop .chat-modal .jendela-chat {
+  background: #f3f5f7; border-radius: 8px; width: min(900px, 100%); padding: 0 0 30px; overflow-y: auto;
+  border: 1px solid rgba(0, 0, 0, .25); box-shadow: 0 16px 40px rgba(0, 0, 0, .45);
+}
+.chat-kepala { position: sticky; top: 0; z-index: 2; background: var(--jendela-judul); border-bottom: 1px solid var(--jendela-garis); padding: 10px 14px; }
+.chat-modal .jendela-chat > :not(.chat-kepala) { margin-left: 22px; margin-right: 22px; }
+.chat-modal .utas { margin-top: 18px; }
+.desktop .gelembung.tokoh { background: #fff; border-color: #dde3e8; }
+.desktop .gelembung.saya { background: #d7ebf7; }
+.kolom-baca .jendela-chat .chat-kepala { position: static; background: transparent; border: 0; padding: 0; }

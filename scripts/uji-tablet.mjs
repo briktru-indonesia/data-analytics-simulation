@@ -215,12 +215,13 @@ try {
     await jawab(t2, p, false, false);
     console.log(`     ${p.id} (menit ${p.menit}, ${p.interaksi.jenis}) dijawab di kedua tablet`);
   }
-  // Transkrip percakapan di Kotak Masuk.
+  // Transkrip percakapan di folder Percakapan jendela Surat.
+  await t1.locator('.kolom-folder button', { hasText: 'Percakapan' }).click();
   const transkrip = t1.locator('.daftar-pesan li', { hasText: 'Percakapan dengan' }).first();
-  periksa(await transkrip.isVisible(), 'percakapan yang selesai tampil di Kotak Masuk sebagai transkrip');
+  periksa(await transkrip.isVisible(), 'percakapan yang selesai tampil di folder Percakapan sebagai transkrip');
   await transkrip.click();
   await t1.locator('.kolom-baca .jendela-chat').waitFor();
-  await foto(t1, '05c-transkrip-di-kotak-masuk');
+  await foto(t1, '05c-transkrip-di-percakapan');
   await fotoSekali(t1, '06-header-akhir-main');
 
   now += 2 * 60_000;

@@ -3,9 +3,9 @@ import { useEffect, useRef, type ReactNode } from 'react';
 import type { PesanTampil, Tokoh } from '../tipe.ts';
 import { Avatar } from './Avatar.tsx';
 import { Lampiran } from './Lampiran.tsx';
-import { waktuRelatif } from './waktu.ts';
+import { jamKantor, TANGGAL_KANTOR } from '../desktop/desktop.ts';
 
-export function BukaPesan(p: { pesan: PesanTampil; tokoh: Map<string, Tokoh>; detik: number; onBaca(id: string): void; children?: ReactNode }) {
+export function BukaPesan(p: { pesan: PesanTampil; tokoh: Map<string, Tokoh>; durasi: number; onBaca(id: string): void; children?: ReactNode }) {
   const m = p.pesan;
   const t = p.tokoh.get(m.dari);
   const sudah = useRef(new Set<string>());
@@ -25,7 +25,7 @@ export function BukaPesan(p: { pesan: PesanTampil; tokoh: Map<string, Tokoh>; de
         <div>
           <b>{t?.nama ?? m.dari}</b> <span className="redup">· {t?.jabatan.id}</span>
           <div className="redup kecil">
-            {m.kanal === 'chat' ? 'Chat' : 'Email'} · {waktuRelatif(m.munculDetik, p.detik)}
+            Kepada: kamu · {TANGGAL_KANTOR}, {jamKantor(m.munculDetik, p.durasi)}
           </div>
         </div>
       </header>

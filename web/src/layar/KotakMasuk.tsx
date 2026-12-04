@@ -1,7 +1,8 @@
-// Daftar pesan: pengirim, judul, potongan isi, waktu, label status.
+// Daftar pesan: foto pengirim, judul, potongan isi, jam kantor saat masuk, label status.
 import type { PesanTampil, Tokoh } from '../tipe.ts';
 import { Avatar } from './Avatar.tsx';
-import { waktuRelatif } from './waktu.ts';
+import { jamKantor } from '../desktop/desktop.ts';
+import { Ikon } from '../desktop/Ikon.tsx';
 
 export function labelStatus(p: PesanTampil): { teks: string; kelas: string } | null {
   if (p.status === 'dijawab') return { teks: '✓ Dijawab', kelas: 'dijawab' };
@@ -9,7 +10,7 @@ export function labelStatus(p: PesanTampil): { teks: string; kelas: string } | n
   return p.status === 'baru' ? { teks: 'Baru', kelas: 'baru' } : { teks: 'menunggu', kelas: 'menunggu' };
 }
 
-export function KotakMasuk(p: { pesan: PesanTampil[]; tokoh: Map<string, Tokoh>; detik: number; dipilih: string | null; onPilih(id: string): void; kosong: string }) {
+export function KotakMasuk(p: { pesan: PesanTampil[]; tokoh: Map<string, Tokoh>; durasi: number; dipilih: string | null; onPilih(id: string): void; kosong: string }) {
   const urut = [...p.pesan].sort((a, b) => b.munculDetik - a.munculDetik);
   if (!urut.length) return <div className="daftar-kosong redup">{p.kosong}</div>;
   return (
@@ -24,12 +25,12 @@ export function KotakMasuk(p: { pesan: PesanTampil[]; tokoh: Map<string, Tokoh>;
             <div className="daftar-isi">
               <div className="daftar-baris">
                 <b className="daftar-nama">{t?.nama ?? m.dari}</b>
-                <span className="redup kecil">{waktuRelatif(m.munculDetik, p.detik)}</span>
+                <span className="redup kecil">{jamKantor(m.munculDetik, p.durasi)}</span>
               </div>
               <div className="daftar-judul">
                 {m.penting && <span className="label penting">PENTING</span>}
                 {chat ? `Percakapan dengan ${t?.nama ?? m.dari}` : m.judul.id}
-                {m.lampiran?.length ? ' 📎' : ''}
+                {m.lampiran?.length ? <Ikon nama="lampiran" ukuran={15} /> : null}
               </div>
               <div className={`daftar-potong redup${chat ? ' transkrip' : ''}`}>{chat ? 'Lihat transkrip lengkap' : m.isi.id}</div>
             </div>
