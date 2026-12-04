@@ -22,6 +22,17 @@ if errorlevel 1 (
   )
 )
 
+node scripts\perlu-build.mjs
+if errorlevel 1 (
+  echo Menyiapkan tampilan. Tanpa internet, sekitar setengah menit.
+  call npm run build
+  if errorlevel 1 (
+    echo [!] Gagal menyiapkan tampilan. Hubungi tim teknis.
+    pause
+    exit /b 1
+  )
+)
+
 call npm start
 echo.
 echo Server berhenti.

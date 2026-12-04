@@ -186,3 +186,10 @@ button.besar { align-self: center; font-size: 1.2rem; padding: 14px 32px; }
 .tanda-ok .bahas-tanda { background: var(--ok); }
 .tanda-sebagian .bahas-tanda { background: var(--awas); }
 .tanda-salah .bahas-tanda { background: var(--bahaya); }
+
+/* ---------- perbaikan dari uji tablet ---------- */
+.gelembung.tokoh, .gelembung.saya { display: block; } /* .tokoh juga dipakai kartu tokoh di lobi */
+.pop-skor { top: auto; bottom: 28px; pointer-events: none; }
+@keyframes muncul { from { opacity: 0; transform: translate(-50%, 10px); } }
+.daftar-baris .redup.kecil { white-space: nowrap; }
+.interaksi table thead th { position: sticky; top: 0; background: #f7f5ef; z-index: 1; }
