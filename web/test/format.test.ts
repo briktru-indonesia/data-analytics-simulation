@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mmss, paramKiosk, sisaSekarang } from '../src/format.ts';
+import { mmss, paramHash, paramQuery, sisaSekarang } from '../src/format.ts';
 
 test('mmss', () => {
   assert.equal(mmss(1805), '30:05');
@@ -16,7 +16,9 @@ test('sisaSekarang turun hanya saat jalan', () => {
   assert.equal(sisaSekarang(null, 0, 0), 0);
 });
 
-test('paramKiosk menggabung query dan hash', () => {
-  assert.deepEqual(paramKiosk('?tablet=7&nama_lengkap=Ani%20Lestari', '#logo_klien=x'), { tablet: '7', nama_lengkap: 'Ani Lestari', logo_klien: 'x' });
-  assert.deepEqual(paramKiosk('', ''), {});
+test('paramQuery hanya query; paramHash hanya hash (logo, khusus trainer)', () => {
+  assert.deepEqual(paramQuery('?tablet=7&nama_lengkap=Ani%20Lestari'), { tablet: '7', nama_lengkap: 'Ani Lestari' });
+  assert.deepEqual(paramHash('#logo_klien=x&logo_briktru=y'), { logo_klien: 'x', logo_briktru: 'y' });
+  assert.deepEqual(paramQuery(''), {});
+  assert.deepEqual(paramHash(''), {});
 });

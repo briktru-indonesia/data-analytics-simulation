@@ -180,4 +180,5 @@ test('detikJawabTerakhir dan jumlahDijawab', () => {
   g.jawab('p3', { pilihan: 'A' }, 400);
   assert.equal(g.detikJawabTerakhir(), 400);
   assert.equal(g.jumlahDijawab(), 2);
+  assert.equal(g.jumlahDijawab(new Set(['p3', 'pX'])), 1);
 });

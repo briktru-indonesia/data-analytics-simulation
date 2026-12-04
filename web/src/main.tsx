@@ -1,10 +1,10 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './gaya.css';
-import { Tablet } from './Tablet.tsx';
+import { Halaman } from './Halaman.tsx';
 
 createRoot(document.getElementById('app')!).render(
   <StrictMode>
-    <Tablet />
+    <Halaman />
   </StrictMode>,
 );

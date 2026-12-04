@@ -174,8 +174,12 @@ export class Permainan {
     return d;
   }
 
-  jumlahDijawab(): number {
-    return this.terjawab.size;
+  /** Jumlah pesan yang sudah dijawab; dengan `hanya`, hanya pesan dengan id di himpunan itu. */
+  jumlahDijawab(hanya?: ReadonlySet<string>): number {
+    if (!hanya) return this.terjawab.size;
+    let n = 0;
+    for (const id of this.terjawab.keys()) if (hanya.has(id)) n++;
+    return n;
   }
 
   baca(pesanId: string, detik: number): void {

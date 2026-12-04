@@ -194,3 +194,28 @@ button.besar { align-self: center; font-size: 1.2rem; padding: 14px 32px; }
 .daftar-baris .redup.kecil { white-space: nowrap; }
 .interaksi table thead th { position: sticky; top: 0; background: #f7f5ef; z-index: 1; }
 .pita-jeda { background: var(--awas); color: #fff; text-align: center; padding: 8px; font-weight: 700; }
+
+/* ------------------------------------------------------------ konsol GM */
+.gm { min-height: 100%; display: flex; flex-direction: column; }
+.gm-isi { width: 100%; max-width: 1100px; margin: 0 auto; padding: 18px; display: grid; gap: 16px; box-sizing: border-box; }
+.gm h2 { margin: 0 0 12px; font-size: 1.2rem; }
+.gm-pin { display: grid; gap: 12px; min-width: 300px; }
+.gm-pin input { font: inherit; font-size: 1.6rem; letter-spacing: .3em; text-align: center; padding: 10px; border: 2px solid var(--garis); border-radius: 12px; }
+.gm-galat { color: var(--bahaya); font-weight: 600; margin: 0; }
+.gm-skenario { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.gm-bintang { color: #f59f00; letter-spacing: .1em; }
+.gm-label { align-self: flex-start; background: var(--utama-muda); color: var(--utama); border-radius: 999px; padding: 2px 10px; font-size: .85rem; font-weight: 700; }
+.gm-mulai { display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; }
+.gm-kendali { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.gm-timer { font-size: 4.5rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.gm-tombol { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.gm-baris { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.gm-baris h2 { margin: 0; }
+.gm-sakelar { display: inline-flex; gap: 6px; }
+.gm-yakin { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #fff4e6; border-radius: 12px; padding: 6px 10px; font-weight: 600; }
+button.bahaya { background: var(--bahaya); color: #fff; }
+.gm-tabel { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.gm-tabel th, .gm-tabel td { padding: 8px 10px; border-bottom: 1px solid var(--garis); text-align: left; }
+.gm-tabel .angka { text-align: right; }
+.gm-online { color: #2b8a3e; font-weight: 600; }
+.gm-offline { color: var(--redup); }

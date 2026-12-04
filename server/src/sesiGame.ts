@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { RegistriTablet, Sesi, TimerPermainan, type OpTimer, type ParamKiosk, type Penerap, type SessionStore, type StatusTimer } from '@briktru-play/core/server';
 import { GameError, KOMPETENSI, Permainan, type Kompetensi, type HasilJawab, type Jawaban, type JenisAkhir, type Laporan, type Skenario, type TampilanPemain, type Tokoh } from '@data-analytics/engine';
 import { muatSkenarioDariFolder } from './skenario.ts';
+import { keputusanUtama } from '@data-analytics/engine';
 
 export const MAKS_PESERTA = 28;
 
@@ -31,6 +32,7 @@ export interface BarisPeserta {
   /** Bonus kecepatan (papan skor saja). */
   bonus: number;
   persen: number;
+  /** Keputusan utama yang sudah dijawab (pesan susulan tidak dihitung). */
   dijawab: number;
   detikTerakhir: number | null;
 }
@@ -222,9 +224,20 @@ export class SesiGame {
     this.sesi.simpanMeta();
   }
 
+  private utamaCache?: Set<string>;
+  private get idKeputusanUtama(): Set<string> {
+    return (this.utamaCache ??= new Set(keputusanUtama(this.state.skenario).map((p) => p.id)));
+  }
+
+  /** Jumlah keputusan utama skenario (penyebut "dijawab n/10" di konsol GM). */
+  get jumlahKeputusan(): number {
+    return this.idKeputusanUtama.size;
+  }
+
   /** Satu baris per peserta terdaftar, urut nomor tablet. */
   barisPeserta(nowMs = Date.now()): BarisPeserta[] {
     const d = this.state.timer.detik(nowMs);
+    const utama = this.idKeputusanUtama;
     return this.state.registri
       .semua()
       .filter((t) => this.state.pemain.has(t.tablet))
@@ -238,7 +251,7 @@ export class SesiGame {
           skor: tp.skor,
           bonus: tp.bonus,
           persen: p.laporan(d).persen,
-          dijawab: p.jumlahDijawab(),
+          dijawab: p.jumlahDijawab(utama),
           detikTerakhir: p.detikJawabTerakhir(),
         };
       })

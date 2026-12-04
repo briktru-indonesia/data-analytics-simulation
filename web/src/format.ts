@@ -14,9 +14,14 @@ export function sisaSekarang(t: StateTablet['timer'], diterimaMs: number, nowMs:
   return Math.max(0, t.sisaDetik - lewat);
 }
 
-/** Parameter Kiosk: query (?tablet=..) + hash (#logo_klien=..). */
-export function paramKiosk(search: string, hash: string): Record<string, string> {
-  const out: Record<string, string> = {};
-  for (const s of [search.replace(/^\?/, ''), hash.replace(/^#/, '')]) for (const [k, v] of new URLSearchParams(s)) out[k] = v;
-  return out;
+const baca = (s: string): Record<string, string> => Object.fromEntries(new URLSearchParams(s));
+
+/** Parameter Kiosk dari query (?tablet=..&nama_lengkap=..): inilah yang dikirim ke server. */
+export function paramQuery(search: string): Record<string, string> {
+  return baca(search.replace(/^\?/, ''));
+}
+
+/** Parameter Kiosk dari hash (#logo_klien=..): tidak pernah dikirim lewat WebSocket; logo dikirim tablet trainer saja. */
+export function paramHash(hash: string): Record<string, string> {
+  return baca(hash.replace(/^#/, ''));
 }

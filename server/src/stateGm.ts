@@ -7,7 +7,7 @@ import type { BarisPeserta, ModeProyektor, StatusSesi } from './sesiGame.ts';
 
 export interface StateGm {
   status: 'TANPA_SESI' | StatusSesi;
-  sesi: { id: string; skenario: InfoSkenario } | null;
+  sesi: { id: string; skenario: InfoSkenario; jumlahKeputusan: number } | null;
   skenario: InfoSkenario[];
   timer: { status: StatusTimer; sisaDetik: number; durasiDetik: number } | null;
   peserta: (BarisPeserta & { online: boolean })[];
@@ -30,7 +30,7 @@ export function stateGm(ctx: KonteksGame, online: Set<string>, maksPeserta: numb
   const info = skenario.find((x) => x.id === s.skenarioId) ?? { id: s.skenarioId, judul: s.pembuka().judul, industri: s.pembuka().industri, tingkat: 1 as const };
   return {
     status: s.status(nowMs),
-    sesi: { id: s.id, skenario: info },
+    sesi: { id: s.id, skenario: info, jumlahKeputusan: s.jumlahKeputusan },
     skenario,
     timer: { status: s.statusTimer(nowMs), sisaDetik: s.ringkasan(nowMs).sisaDetik, durasiDetik: s.durasiDetik },
     peserta: s.barisPeserta(nowMs).map((p) => ({ ...p, online: online.has(p.tablet) })),
