@@ -1,0 +1,34 @@
+// Pop-up skor setelah menjawab (3 detik) dan toast galat.
+import { useEffect, useState } from 'react';
+import { KOMPETENSI, NAMA_KOMPETENSI } from '../../../engine/src/types.ts';
+import type { HasilTerakhir } from '../server.ts';
+
+export function labelSkor(h: NonNullable<HasilTerakhir['hasil']>): { teks: string; naik: boolean }[] {
+  const out: { teks: string; naik: boolean }[] = [];
+  for (const k of KOMPETENSI) if ((h.poin[k] ?? 0) > 0) out.push({ teks: `+${h.poin[k]} ${NAMA_KOMPETENSI[k]}`, naik: true });
+  if (h.kepercayaan) out.push({ teks: `Kepercayaan ${h.kepercayaan > 0 ? '+' : '−'}${Math.abs(h.kepercayaan)}`, naik: h.kepercayaan > 0 });
+  return out;
+}
+
+export function PopSkor({ hasil }: { hasil: HasilTerakhir | null }) {
+  const [tampil, setTampil] = useState<HasilTerakhir | null>(null);
+  useEffect(() => {
+    if (!hasil) return;
+    setTampil(hasil);
+    const t = setTimeout(() => setTampil(null), hasil.ok ? 3000 : 4000);
+    return () => clearTimeout(t);
+  }, [hasil?.n]); // eslint-disable-line react-hooks/exhaustive-deps
+  if (!tampil) return null;
+  if (!tampil.ok) return <div className="toast">{tampil.error?.pesan ?? 'Jawaban tidak terkirim.'}</div>;
+  const label = labelSkor(tampil.hasil!);
+  if (!label.length) return null;
+  return (
+    <div className="pop-skor">
+      {label.map((l) => (
+        <span key={l.teks} className={l.naik ? 'naik' : 'turun'}>
+          {l.teks}
+        </span>
+      ))}
+    </div>
+  );
+}

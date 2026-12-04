@@ -3,7 +3,7 @@
 
 import { akhir, bintang, type Bintang } from './skor.ts';
 import { hasilTerbaik, idSusulan, keputusanUtama, totalPoin } from './struktur.ts';
-import { GameError, KOMPETENSI, type Hasil, type Interaksi, type JenisAkhir, type Jawaban, type Kompetensi, type Lampiran, type Pesan, type Poin, type Skenario, type Teks } from './types.ts';
+import { GameError, KOMPETENSI, type Hasil, type Interaksi, type JenisAkhir, type Jawaban, type Kompetensi, type Lampiran, type Pesan, type Poin, type Skenario, type SpekGrafik, type Teks } from './types.ts';
 
 export const KEPERCAYAAN_AWAL = 50;
 
@@ -18,7 +18,7 @@ export interface HasilJawab {
 
 /** Interaksi tanpa kunci jawaban: hanya yang perlu dilihat peserta. */
 export type InteraksiTampil =
-  | { jenis: 'pilih' | 'grafik'; pilihan: { id: string; teks: Teks; grafik?: unknown }[] }
+  | { jenis: 'pilih' | 'grafik'; pilihan: { id: string; teks: Teks; grafik?: SpekGrafik }[] }
   | { jenis: 'angka' }
   | { jenis: 'tandai'; lampiran: string }
   | { jenis: 'urutkan'; item: { id: string; teks: Teks }[] };
