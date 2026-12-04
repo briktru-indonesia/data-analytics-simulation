@@ -3,11 +3,11 @@
 Game simulasi Data Analytics **satu pemain** untuk training korporat Briktru. Peserta memakai Tablet Workbook (Chrome lewat Briktru Kiosk), laptop menjadi server, proyektor menampilkan timer dan papan peringkat.
 
 ## Status
-- **Storyboard M0** 5 skenario di `docs/storyboard/` (ikhtisar di `00_Ikhtisar.md`): sudah direvisi ke 4 kompetensi, 30 menit, 10 keputusan; menunggu tinjauan pemilik.
+- **Storyboard M0** 5 skenario di `docs/storyboard/` (ikhtisar di `00_Ikhtisar.md`): 4 kompetensi, 30 menit, 10 keputusan, tanpa batas waktu per pesan. **Disetujui pemilik (4 Des 2026).**
 - **Desain (disetujui):** `docs/superpowers/specs/2026-12-03-briktru-play-data-analytics-design.md`. Judul "Briktru Play!: Data Analytics Simulation", solo, 30 menit, 4 kompetensi, port 3001, inti bersama Briktru Play! di `packages/core` (sumber utama; Team Trading menerima salinan setelah overhaul-nya).
 - **M1 selesai:** inti bersama (`packages/core`), server dasar di `0.0.0.0:3001`, file Kiosk `kiosk/6. Data Analytics.txt`, sesi + log aksi + pemulihan, `start.bat`, `setup-firewall.bat` (port 3001). Rencana: `docs/superpowers/plans/2026-12-03-m1-m2-fondasi-inti-mesin.md`.
 - **Mesin M2 selesai:** format skenario YAML + pemeriksaan, permainan satu peserta, skor, laporan. Skenario Ritel sebagai file menyusul setelah revisi storyboard (M0) disetujui.
-- Berikutnya: M0 revisi storyboard, lalu M3 tablet peserta, M4 GM + proyektor.
+- Berikutnya: skenario Ritel sebagai file + M3 tablet peserta (rencana: `docs/superpowers/plans/2026-12-04-m2-ritel-m3-tablet.md`, menunggu persetujuan), lalu M4 GM + proyektor.
 
 ## Acuan dari Team Trading
 Game ini mengikuti infrastruktur `briktru-indonesia/team-trading-game` (lihat `CLAUDE.md` dan `docs/SPEC_PEMBANGUNAN.md` di repo itu): Laptop Server di `192.168.137.1` (port WAN router + ICS), kontrak URL Kiosk (`{TABLET}`, `{NAMA_LENGKAP}`, `{GRUP}`, `{MODE}`, logo setelah `#`), konsol GM dengan PIN admin Kiosk, proyektor di Laptop Presentasi, ekspor lalu reset.

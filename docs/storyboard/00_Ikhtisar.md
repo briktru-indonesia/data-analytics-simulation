@@ -1,6 +1,6 @@
 # Briktru Play!: Data Analytics Simulation: Ikhtisar Storyboard
 
-> **Status:** REVISI M0 kedua, sudah memuat keputusan pemilik produk (4 Desember 2026), menunggu persetujuan akhir. Sudah disesuaikan dengan desain yang disetujui (`docs/superpowers/specs/2026-12-03-briktru-play-data-analytics-design.md`): 4 kompetensi, 30 menit, 10 keputusan per skenario.
+> **Status:** DISETUJUI pemilik produk (4 Desember 2026). Sudah disesuaikan dengan desain yang disetujui (`docs/superpowers/specs/2026-12-03-briktru-play-data-analytics-design.md`): 4 kompetensi, 30 menit, 10 keputusan per skenario.
 > Nama perusahaan, tokoh, dan data di semua storyboard adalah **fiktif dan orisinal** buatan Briktru. Kemiripan dengan perusahaan atau orang nyata tidak disengaja.
 
 ## 1. Konsep singkat
