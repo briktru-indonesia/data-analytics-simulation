@@ -3,7 +3,7 @@
 import type { StatusTimer } from '@briktru-play/core/server';
 import type { KonteksGame } from './gm.ts';
 import { daftarSkenario, type InfoSkenario } from './skenario.ts';
-import type { BarisPeserta, ModeProyektor, StatusSesi } from './sesiGame.ts';
+import type { BarisPeserta, InfoEkspor, ModeProyektor, StatusSesi } from './sesiGame.ts';
 
 export interface StateGm {
   status: 'TANPA_SESI' | StatusSesi;
@@ -13,6 +13,8 @@ export interface StateGm {
   peserta: (BarisPeserta & { online: boolean })[];
   modeProyektor: ModeProyektor;
   maksPeserta: number;
+  /** Ekspor terakhir (path folder di Laptop Server); null bila belum. */
+  ekspor: InfoEkspor | null;
 }
 
 /** Daftar skenario dibaca sekali per folder (membaca YAML tiap siaran terlalu mahal). */
@@ -26,7 +28,7 @@ export function infoSkenario(dir: string): InfoSkenario[] {
 export function stateGm(ctx: KonteksGame, online: Set<string>, maksPeserta: number, nowMs: number): StateGm {
   const skenario = infoSkenario(ctx.dirSkenario);
   const s = ctx.sesi;
-  if (!s) return { status: 'TANPA_SESI', sesi: null, skenario, timer: null, peserta: [], modeProyektor: 'sepuluh', maksPeserta };
+  if (!s) return { status: 'TANPA_SESI', sesi: null, skenario, timer: null, peserta: [], modeProyektor: 'sepuluh', maksPeserta, ekspor: null };
   const info = skenario.find((x) => x.id === s.skenarioId) ?? { id: s.skenarioId, judul: s.pembuka().judul, industri: s.pembuka().industri, tingkat: 1 as const };
   return {
     status: s.status(nowMs),
@@ -36,5 +38,6 @@ export function stateGm(ctx: KonteksGame, online: Set<string>, maksPeserta: numb
     peserta: s.barisPeserta(nowMs).map((p) => ({ ...p, online: online.has(p.tablet) })),
     modeProyektor: s.modeProyektor,
     maksPeserta,
+    ekspor: s.ekspor,
   };
 }

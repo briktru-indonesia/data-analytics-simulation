@@ -4,6 +4,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { nyalakan } from './wsHelpers.ts';
+import { dirSkenarioUji, storeUji } from './helpers.ts';
+import { SesiGame } from '../src/sesiGame.ts';
 
 test('PIN salah → 403', async () => {
   const s = await nyalakan();
@@ -71,5 +73,30 @@ test('+menit ditolak setelah waktu habis (laporan sudah tampil), tetap bisa saat
   assert.equal(r.status, 400);
   assert.equal(r.body.kode, 'SUDAH_SELESAI');
   assert.equal((await s.gm('/api/gm/sesi', {})).status, 409);
+  await s.tutup();
+});
+
+test('reset sesi SELESAI sebelum ekspor → 409 BELUM_EKSPOR; setelah ekspor → 200', async () => {
+  const store = storeUji();
+  const dirSkenario = dirSkenarioUji();
+  const sesi = SesiGame.buat(store, dirSkenario, 'mini', 1_000);
+  sesi.timer({ op: 'mulai' }, 'gm', 1_000);
+  sesi.timer({ op: 'akhiri' }, 'gm', 2_000);
+  const s = await nyalakan({ store, dirSkenario, sesi });
+  const r = await s.gm('/api/gm/reset');
+  assert.equal(r.status, 409);
+  assert.deepEqual(r.body, { kode: 'BELUM_EKSPOR', pesan: 'Ekspor hasil dulu sebelum menghapus sesi.' });
+  assert.ok(existsSync(store.dir(sesi.id)));
+  sesi.tandaiEkspor({ folder: '/tmp/x', pada: new Date().toISOString(), jumlah: 2 });
+  assert.equal((await s.gm('/api/gm/reset')).status, 200);
+  assert.equal(existsSync(store.dir(sesi.id)), false);
+  await s.tutup();
+});
+
+test('reset saat MAIN tetap boleh (membatalkan kelas bermasalah)', async () => {
+  const s = await nyalakan();
+  await s.gm('/api/gm/sesi', { skenario: 'mini' });
+  await s.gm('/api/gm/timer', { op: 'mulai' });
+  assert.equal((await s.gm('/api/gm/reset')).status, 200);
   await s.tutup();
 });

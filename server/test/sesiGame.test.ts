@@ -101,3 +101,18 @@ test('daftar tanpa nomor tablet ditolak TANPA_TABLET', () => {
   assert.equal(s.ringkasan(T0).peserta, 0);
   s.close();
 });
+
+test('status ekspor tersimpan di meta dan bertahan saat sesi dipulihkan', () => {
+  const store = storeUji();
+  const dir = dirSkenarioUji();
+  const s = SesiGame.buat(store, dir, 'mini', T0);
+  assert.equal(s.ekspor, null);
+  const info = { folder: 'C:\\Ekspor\\2026-12-07 0930 Mini', pada: '2026-12-07T09:30:00.000Z', jumlah: 3 };
+  s.tandaiEkspor(info);
+  assert.deepEqual(s.ekspor, info);
+  assert.equal(s.skenarioLengkap.id, 'mini');
+  s.close();
+  const p = SesiGame.pulihkan(store, dir, s.id).sesi;
+  assert.deepEqual(p.ekspor, info);
+  p.close();
+});

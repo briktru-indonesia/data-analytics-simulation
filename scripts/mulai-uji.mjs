@@ -1,5 +1,6 @@
 // Kendali cepat kelas uji dari terminal (tanpa konsol GM).
-// Pakai: npm run mulai-uji -- <skenario> [buat|mulai|jeda|lanjut|akhiri|reset]
+// Pakai: npm run mulai-uji -- <skenario> [buat|mulai|jeda|lanjut|akhiri|ekspor|reset]
+// Sesi yang sudah selesai harus diekspor dulu sebelum reset.
 // Server harus sudah jalan (start.bat). PIN dari env GM_PIN (bawaan 2468).
 
 const BASE = process.env.SERVER_UJI ?? 'http://127.0.0.1:3001';
@@ -41,12 +42,16 @@ if (aksi === 'buat') {
   if (h.status !== 200) gagal(h);
   const pesan = { mulai: 'Permainan dimulai. Timer 30 menit berjalan.', jeda: 'Permainan dijeda.', lanjut: 'Permainan dilanjutkan.', akhiri: 'Permainan diakhiri. Laporan tampil di tablet.' };
   console.log(pesan[aksi]);
-  if (aksi === 'akhiri') console.log(`Setelah selesai, hapus sesi: ${lanjutan('reset')}`);
+  if (aksi === 'akhiri') console.log(`Simpan hasil: ${lanjutan('ekspor')}; lalu hapus sesi: ${lanjutan('reset')}`);
+} else if (aksi === 'ekspor') {
+  const h = await gm('/api/gm/ekspor');
+  if (h.status !== 200) gagal(h);
+  console.log(`Hasil tersimpan (${h.isi.jumlah} file) di: ${h.isi.folder}`);
 } else if (aksi === 'reset') {
   const h = await gm('/api/gm/reset');
   if (h.status !== 200) gagal(h);
   console.log('Sesi dihapus.');
 } else {
-  console.error(`[!] Aksi tidak dikenal: ${aksi}. Pilihan: buat, mulai, jeda, lanjut, akhiri, reset.`);
+  console.error(`[!] Aksi tidak dikenal: ${aksi}. Pilihan: buat, mulai, jeda, lanjut, akhiri, ekspor, reset.`);
   process.exit(1);
 }

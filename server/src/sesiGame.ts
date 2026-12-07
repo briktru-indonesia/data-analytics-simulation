@@ -22,6 +22,15 @@ export interface MetaSesiGame {
   createdAt: string;
   /** Tampilan papan skor proyektor (bukan state permainan; tidak lewat act). */
   modeProyektor?: ModeProyektor;
+  /** Ekspor terakhir yang berhasil (bukan state permainan; tidak lewat act). Reset sesi SELESAI menunggu ini. */
+  ekspor?: InfoEkspor;
+}
+
+export interface InfoEkspor {
+  folder: string;
+  /** Waktu ISO. */
+  pada: string;
+  jumlah: number;
 }
 
 export interface BarisPeserta {
@@ -212,6 +221,20 @@ export class SesiGame {
 
   get skenarioId(): string {
     return this.sesi.meta.skenario;
+  }
+
+  get ekspor(): InfoEkspor | null {
+    return this.sesi.meta.ekspor ?? null;
+  }
+
+  tandaiEkspor(info: InfoEkspor) {
+    this.sesi.meta = { ...this.sesi.meta, ekspor: info };
+    this.sesi.simpanMeta();
+  }
+
+  /** Salinan skenario sesi (lengkap dengan kunci; hanya untuk ekspor di server). */
+  get skenarioLengkap(): Skenario {
+    return this.state.skenario;
   }
 
   get modeProyektor(): ModeProyektor {

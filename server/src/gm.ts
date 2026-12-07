@@ -8,7 +8,9 @@ export type PerintahGm =
   | { op: 'sesi'; skenario: string }
   | { op: 'timer'; timer: OpTimer }
   | { op: 'proyektor'; mode: ModeProyektor }
-  | { op: 'reset' };
+  | { op: 'reset' }
+  /** Async; dijalankan hub/rute HTTP lewat eksporSesi (bukan jalankanGm). */
+  | { op: 'ekspor' };
 
 export interface KonteksGame {
   sesi: SesiGame | null;
@@ -18,7 +20,7 @@ export interface KonteksGame {
 }
 
 /** Kode yang berarti "keadaan sesi tidak mengizinkan" (HTTP 409); galat lain = permintaan salah (400). */
-export const KODE_KONFLIK = new Set(['SESI_AKTIF', 'SESI_SELESAI']);
+export const KODE_KONFLIK = new Set(['SESI_AKTIF', 'SESI_SELESAI', 'BELUM_EKSPOR', 'BELUM_SELESAI', 'EKSPOR_BERJALAN']);
 
 /** Menjalankan satu perintah GM. Melempar GameError (pesan Indonesia) bila ditolak. */
 export function jalankanGm(ctx: KonteksGame, p: PerintahGm): void {
@@ -49,6 +51,7 @@ export function jalankanGm(ctx: KonteksGame, p: PerintahGm): void {
       return;
     case 'reset': {
       const s = ctx.sesi;
+      if (s && s.status(now) === 'SELESAI' && !s.ekspor) throw new GameError('BELUM_EKSPOR', 'Ekspor hasil dulu sebelum menghapus sesi.');
       if (s) {
         s.close(); // tutup log dulu (Windows tidak bisa menghapus berkas yang masih terbuka)
         ctx.store.remove(s.id);
