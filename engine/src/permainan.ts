@@ -348,3 +348,26 @@ export function uraianTerbaik(i: Interaksi): string {
       return i.urutanBenar.map((id) => i.item.find((x) => x.id === id)!.teks.id).join(' → ');
   }
 }
+
+const HURUF = 'ABCDEFGH';
+
+/** Uraian jawaban peserta untuk laporan/ekspor (mis. "B. <teks opsi>", "12,5", "Baris 1, 4"). */
+export function uraianJawaban(i: Interaksi, j: Jawaban | undefined): string {
+  if (!j) return 'Tidak dijawab';
+  if ('pilihan' in j) {
+    const n = i.jenis === 'pilih' || i.jenis === 'grafik' ? i.pilihan.findIndex((p) => p.id === j.pilihan) : -1;
+    return n >= 0 && (i.jenis === 'pilih' || i.jenis === 'grafik') ? `${HURUF[n]}. ${i.pilihan[n].teks.id}` : `Pilihan ${j.pilihan}`;
+  }
+  if ('angka' in j) return String(j.angka).replace('.', ',');
+  if ('baris' in j) return `Baris ${j.baris.map((b) => b + 1).join(', ')}`;
+  const nama = (id: string) => (i.jenis === 'urutkan' ? (i.item.find((x) => x.id === id)?.teks.id ?? id) : id);
+  return j.urutan.map(nama).join(' → ');
+}
+
+/** Seperti uraianTerbaik, tetapi opsi pilih/grafik diberi huruf ("B. <teks>"). */
+export function uraianTerbaikBerhuruf(i: Interaksi): string {
+  if (i.jenis !== 'pilih' && i.jenis !== 'grafik') return uraianTerbaik(i);
+  const h = hasilTerbaik(i);
+  const n = i.pilihan.findIndex((p) => p.hasil === h);
+  return `${HURUF[n]}. ${i.pilihan[n].teks.id}`;
+}
