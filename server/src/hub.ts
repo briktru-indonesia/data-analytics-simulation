@@ -7,7 +7,10 @@
 import type { WebSocket } from 'ws';
 import { bacaParamKiosk, type ParamKiosk } from '@briktru-play/core/server';
 import type { Jawaban } from '@data-analytics/engine';
+import { GameError } from '@data-analytics/engine';
+import { eksporSesi } from './ekspor/ekspor.ts';
 import { jalankanGm, type KonteksGame, type PerintahGm } from './gm.ts';
+import type { InfoEkspor } from './sesiGame.ts';
 import { MAKS_PESERTA } from './sesiGame.ts';
 import { stateGm } from './stateGm.ts';
 import { stateProyektor } from './stateProyektor.ts';
@@ -142,11 +145,32 @@ export class Hub {
       kirim(k.socket, { type: 'hasilGm', ok: false, error: { kode: 'PIN', pesan: 'PIN salah.' } });
       return;
     }
+    if (p?.op === 'ekspor') {
+      this.ekspor().then(
+        () => kirim(k.socket, { type: 'hasilGm', ok: true }),
+        (e) => kirim(k.socket, { type: 'hasilGm', ok: false, error: galat(e) }),
+      );
+      return;
+    }
     try {
       this.jalankan(p);
       kirim(k.socket, { type: 'hasilGm', ok: true });
     } catch (e) {
       kirim(k.socket, { type: 'hasilGm', ok: false, error: galat(e) });
+    }
+  }
+
+  private sedangEkspor = false;
+
+  /** Ekspor hasil (async, satu per satu) lalu menyiarkan state GM berisi folder ekspor. Dipakai WS dan HTTP. */
+  async ekspor(): Promise<InfoEkspor> {
+    if (this.sedangEkspor) throw new GameError('EKSPOR_BERJALAN', 'Ekspor sedang berjalan. Tunggu sebentar.');
+    this.sedangEkspor = true;
+    try {
+      return await eksporSesi(this.ctx);
+    } finally {
+      this.sedangEkspor = false;
+      this.siarkan();
     }
   }
 

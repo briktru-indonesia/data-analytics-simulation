@@ -1,6 +1,9 @@
 // Bantuan tes WebSocket: server di port acak dengan jam palsu, klien tablet dengan antrean pesan.
 
+import { mkdtempSync } from 'node:fs';
 import type { AddressInfo } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import WebSocket from 'ws';
 import { buildApp, type OpsiApp } from '../src/app.ts';
 import { dirSkenarioUji, storeUji } from './helpers.ts';
@@ -12,7 +15,8 @@ export async function nyalakan(opsi: Partial<OpsiApp> = {}) {
   let now = T0;
   const store = opsi.store ?? storeUji();
   const dirSkenario = opsi.dirSkenario ?? dirSkenarioUji();
-  const app = buildApp({ store, dirSkenario, jam: () => now, gmPin: PIN, siaranMs: 40, ...opsi });
+  const dirEkspor = opsi.dirEkspor ?? join(mkdtempSync(join(tmpdir(), 'ekspor-')), 'Briktru Ekspor');
+  const app = buildApp({ store, dirSkenario, jam: () => now, gmPin: PIN, siaranMs: 40, ...opsi, dirEkspor });
   await app.listen({ port: 0, host: '127.0.0.1' });
   const port = (app.server.address() as AddressInfo).port;
   const base = `http://127.0.0.1:${port}`;
@@ -20,6 +24,7 @@ export async function nyalakan(opsi: Partial<OpsiApp> = {}) {
     app,
     store,
     dirSkenario,
+    dirEkspor,
     base,
     ws: `ws://127.0.0.1:${port}/ws`,
     maju: (ms: number) => void (now += ms),

@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { kioskUrl, pickHostIp, SessionStore, writeKioskFile } from '@briktru-play/core/server';
 import { buildApp, NAMA_PRODUK } from './app.ts';
+import { dirEksporBawaan } from './ekspor/ekspor.ts';
 import { SesiGame, type MetaSesiGame } from './sesiGame.ts';
 
 export const PORT = Number(process.env.PORT ?? 3001);
@@ -25,7 +26,8 @@ if (aktif) {
   }
 }
 
-const app = buildApp({ store, dirSkenario, sesi, webDir: join(ROOT, 'web', 'dist') });
+const dirEkspor = process.env.EKSPOR_DIR || dirEksporBawaan();
+const app = buildApp({ store, dirSkenario, sesi, webDir: join(ROOT, 'web', 'dist'), dirEkspor });
 await app.listen({ host: '0.0.0.0', port: PORT });
 
 const ip = pickHostIp()?.address ?? '127.0.0.1';
@@ -34,3 +36,4 @@ console.log(`${NAMA_PRODUK}`);
 console.log(`Server menyala di http://${ip}:${PORT}/`);
 console.log(`File tombol Kiosk: ${file}`);
 console.log(`Isi: ${kioskUrl(ip, PORT)}`);
+console.log(`Hasil ekspor disimpan di: ${dirEkspor}`);

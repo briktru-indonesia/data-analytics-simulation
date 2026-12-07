@@ -12,8 +12,15 @@ export type PerintahGm =
   /** Async; dijalankan hub/rute HTTP lewat eksporSesi (bukan jalankanGm). */
   | { op: 'ekspor' };
 
+export const JENIS_LOGO = ['klien', 'briktru'] as const;
+export type JenisLogo = (typeof JENIS_LOGO)[number];
+
 export interface KonteksGame {
   sesi: SesiGame | null;
+  /** Logo dari tablet trainer (memori saja); dipakai proyektor dan laporan PDF. */
+  logo: Map<JenisLogo, string>;
+  /** Folder akar ekspor di Laptop Server. */
+  dirEkspor: string;
   jam: () => number;
   store: SessionStore<MetaSesiGame>;
   dirSkenario: string;

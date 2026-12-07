@@ -7,7 +7,8 @@ import Fastify, { type FastifyInstance, type FastifyReply } from 'fastify';
 import fastifyStatic from '@fastify/static';
 import websocket from '@fastify/websocket';
 import type { OpTimer, SessionStore } from '@briktru-play/core/server';
-import { KODE_KONFLIK, type PerintahGm } from './gm.ts';
+import { JENIS_LOGO, KODE_KONFLIK, type JenisLogo, type PerintahGm } from './gm.ts';
+import { dirEksporBawaan } from './ekspor/ekspor.ts';
 import { galat, Hub, INTERVAL_SIARAN_MS } from './hub.ts';
 import { daftarSkenario } from './skenario.ts';
 import type { SesiGame, MetaSesiGame } from './sesiGame.ts';
@@ -25,13 +26,16 @@ export interface OpsiApp {
   /** Jam (ms). Bawaan Date.now; tes dan uji ujung-ke-ujung memajukannya. */
   jam?: () => number;
   siaranMs?: number;
+  /** Folder akar ekspor. Bawaan: Dokumen\\Briktru Ekspor. */
+  dirEkspor?: string;
 }
 
 export function buildApp(opsi: OpsiApp): FastifyInstance {
   const app = Fastify({ logger: false });
   const jam = opsi.jam ?? Date.now;
   const gmPin = opsi.gmPin ?? (process.env.GM_PIN || '2468');
-  const ctx = { sesi: opsi.sesi ?? null, jam, store: opsi.store, dirSkenario: opsi.dirSkenario, gmPin };
+  const logo = new Map<JenisLogo, string>();
+  const ctx = { sesi: opsi.sesi ?? null, jam, store: opsi.store, dirSkenario: opsi.dirSkenario, gmPin, logo, dirEkspor: opsi.dirEkspor ?? dirEksporBawaan() };
   const hub = new Hub(ctx);
 
   app.register(websocket);
@@ -78,11 +82,18 @@ export function buildApp(opsi: OpsiApp): FastifyInstance {
   app.post('/api/gm/sesi', (req, reply) => lewatHttp({ op: 'sesi', skenario: String((req.body as { skenario?: unknown } | null)?.skenario ?? '') })(req, reply));
   app.post('/api/gm/timer', (req, reply) => lewatHttp({ op: 'timer', timer: req.body as OpTimer })(req, reply));
   app.post('/api/gm/reset', (req, reply) => lewatHttp({ op: 'reset' })(req, reply));
+  app.post('/api/gm/ekspor', async (_req, reply) => {
+    try {
+      return await hub.ekspor();
+    } catch (e) {
+      const g = galat(e);
+      return reply.code(KODE_KONFLIK.has(g.kode) ? 409 : 400).send(g);
+    }
+  });
 
   // ------------------------------------------------------------ logo
   // Tablet trainer mengirim logo dari hash URL Kiosk (#logo_klien, #logo_briktru); proyektor memintanya di sini.
   // Disimpan di memori saja: setelah server dinyalakan ulang, trainer cukup membuka konsol GM lagi.
-  const logo = new Map<JenisLogo, string>();
   app.post('/api/logo', { bodyLimit: 3 * 1024 * 1024 }, async (req, reply) => {
     const b = (req.body ?? {}) as Record<string, unknown>;
     for (const jenis of JENIS_LOGO) {
@@ -105,7 +116,5 @@ export function buildApp(opsi: OpsiApp): FastifyInstance {
   return app;
 }
 
-const JENIS_LOGO = ['klien', 'briktru'] as const;
-type JenisLogo = (typeof JENIS_LOGO)[number];
 /** 2 MB gambar ≈ 2,7 juta karakter base64. */
 const BATAS_LOGO = Math.ceil((2 * 1024 * 1024 * 4) / 3) + 100;
