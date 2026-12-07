@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import ExcelJS from 'exceljs';
 import { bangunDataEkspor } from '../src/ekspor/data.ts';
-import { tulisLaporanPdf } from '../src/ekspor/pdf.ts';
+import { aturHalaman2, tulisLaporanPdf } from '../src/ekspor/pdf.ts';
 import { tulisRekapXlsx } from '../src/ekspor/xlsx.ts';
 import { tulisArsip } from '../src/ekspor/arsip.ts';
 import { sesiSelesai, T_SELESAI } from './helpers.ts';
@@ -70,4 +70,18 @@ test('arsip JSON: peserta dan skenario, tanpa email', async () => {
   assert.equal(j.peserta.length, 3);
   assert.equal(j.skenario.id, 'mini');
   assert.equal(/email/i.test(teks), false);
+});
+
+test('aturHalaman2: keputusan yang digambar muat di ruang; mode lega dipakai bila cukup', () => {
+  const RUANG = 841.89 - 56 - 92;
+  // Tinggi terburuk: 3 isian, masing-masing setinggi batas mode.
+  const terburuk = (n: number) => (m: { fs: number; tinggiIsi: number }) => Array(n).fill(Math.max(30, 15 + 3 * (m.tinggiIsi + 1) + 6));
+  for (const n of [10, 11, 14, 20]) {
+    const a = aturHalaman2(terburuk(n), RUANG);
+    const total = a.tinggi.slice(0, a.n).reduce((x, y) => x + y, 0) + (a.n < n ? 14 : 0);
+    assert.ok(total <= RUANG, `${n}: ${total} > ${RUANG}`);
+    assert.ok(a.n >= Math.min(n, 11), `${n}: hanya ${a.n}`);
+  }
+  assert.equal(aturHalaman2(() => Array(10).fill(50), RUANG).fs, 8.5);
+  assert.equal(aturHalaman2(terburuk(10), RUANG).fs, 7.5);
 });

@@ -87,3 +87,16 @@ test('WS: dua ekspor beruntun → satu berhasil, satu EKSPOR_BERJALAN; StateGm m
 test('dirEksporBawaan berada di Dokumen (atau home) dengan folder Briktru Ekspor', () => {
   assert.match(dirEksporBawaan(), /Briktru Ekspor$/);
 });
+
+test('penulisan gagal di tengah → folder setengah jadi dihapus, pesan netral, meta tidak ditandai', async () => {
+  const { s, sesi } = await selesai();
+  const { eksporSesi } = await import('../src/ekspor/ekspor.ts');
+  const ctx = { sesi, jam: s.jam, store: s.store, dirSkenario: s.dirSkenario, logo: new Map(), dirEkspor: s.dirEkspor };
+  await assert.rejects(
+    eksporSesi(ctx as any, { xlsx: async () => { throw new Error('ENOSPC: disk penuh'); } }),
+    (e: any) => e.kode === 'EKSPOR_GAGAL' && /saat menulis berkas/.test(e.message) && /ruang disk/.test(e.message),
+  );
+  assert.deepEqual(existsSync(s.dirEkspor) ? readdirSync(s.dirEkspor) : [], []);
+  assert.equal(sesi.ekspor, null);
+  await s.tutup();
+});

@@ -125,39 +125,64 @@ function halaman2(doc: Doc, p: DataPeserta) {
     .fillColor(REDUP)
     .text(`${p.keputusan.filter((k) => k.tepat).length} dari ${p.keputusan.length} keputusan sudah tepat.`, L, 70, { lineBreak: false });
   let y = 92;
-  const batas = doc.page.height - 56;
   const n = p.keputusan.length;
-  const ruang = n ? (batas - y) / n : 0;
-  const fs = ruang < 58 ? 7.5 : 8.5;
-  const tinggiIsi = ruang < 58 ? fs * 1.3 : fs * 2.6; // satu baris bila sempit, dua baris bila lega
+  const x = L + 24;
+  const w = lebar - 24;
+  const isian = (k: DataPeserta['keputusan'][number]) =>
+    [['Jawabanmu', k.jawaban], ...(k.tepat ? [] : [['Jawaban terbaik', k.terbaik]]), ...(k.tanggapan ? [['Tanggapan', k.tanggapan]] : [])] as [string, string][];
+  // Tinggi satu isian = tinggi teks sebenarnya, dibatasi tinggiIsi (sisanya elipsis).
+  const tinggiIsian = (isi: string, m: ModeHal2) => Math.min(m.tinggiIsi, doc.font('Helvetica').fontSize(m.fs).heightOfString(t(isi), { width: w - 82 })) + 1;
+  const tinggiItem = (k: DataPeserta['keputusan'][number], m: ModeHal2) => Math.max(30, 15 + isian(k).reduce((a, [, isi]) => a + tinggiIsian(isi, m), 0) + 6);
+  const atur = aturHalaman2((m) => p.keputusan.map((k) => tinggiItem(k, m)), doc.page.height - 56 - y);
   for (const [i, k] of p.keputusan.entries()) {
-    if (y + 30 > batas) {
-      doc.font('Helvetica-Oblique').fontSize(8.5).fillColor(REDUP).text(`... ${n - i} keputusan lain ada di Rekap kelas.`, L + 24, y, { lineBreak: false });
+    if (i >= atur.n) {
+      doc.font('Helvetica-Oblique').fontSize(8.5).fillColor(REDUP).text(`... ${n - i} keputusan lain ada di Rekap kelas.`, x, y, { lineBreak: false });
       break;
     }
     const warna = k.tepat ? HIJAU : k.dijawab ? ORANYE : REDUP;
     doc.circle(L + 8, y + 7, 8).fillColor(warna).fill();
     doc.font('Helvetica-Bold').fontSize(8).fillColor('#ffffff').text(String(i + 1), L, y + 3.5, { width: 16, align: 'center', lineBreak: false });
-    const x = L + 24;
-    const w = lebar - 24;
     doc.font('Helvetica-Bold').fontSize(9.5).fillColor(TEKS).text(t(k.judul), x, y, { width: w - 80, lineBreak: false, ellipsis: true });
     doc
       .font('Helvetica-Bold')
       .fontSize(8)
       .fillColor(warna)
       .text(k.tepat ? 'TEPAT' : k.dijawab ? 'BELUM TEPAT' : 'TIDAK DIJAWAB', x, y + 1, { width: w, align: 'right', lineBreak: false });
-    const baris = (lbl: string, isi: string, yy: number) => {
-      doc.font('Helvetica-Bold').fontSize(fs).fillColor(REDUP).text(lbl, x, yy, { width: 80, lineBreak: false });
-      doc.font('Helvetica').fontSize(fs).fillColor(TEKS).text(t(isi), x + 82, yy, { width: w - 82, height: tinggiIsi, ellipsis: true });
-      return Math.min(doc.y, yy + tinggiIsi) + 1;
-    };
-    let yy = baris('Jawabanmu', k.jawaban, y + 15);
-    if (!k.tepat) yy = baris('Jawaban terbaik', k.terbaik, yy);
-    if (k.tanggapan) yy = baris('Tanggapan', k.tanggapan, yy);
-    y = Math.max(yy + 6, y + 30);
+    let yy = y + 15;
+    for (const [lbl, isi] of isian(k)) {
+      const h = tinggiIsian(isi, atur);
+      doc.font('Helvetica-Bold').fontSize(atur.fs).fillColor(REDUP).text(lbl, x, yy, { width: 80, lineBreak: false });
+      doc.font('Helvetica').fontSize(atur.fs).fillColor(TEKS).text(t(isi), x + 82, yy, { width: w - 82, height: atur.tinggiIsi, ellipsis: true });
+      yy += h;
+    }
+    y += atur.tinggi[i];
     if (i < n - 1) doc.moveTo(x, y - 3).lineTo(R, y - 3).lineWidth(0.5).strokeColor(GARIS).stroke();
   }
   kaki(doc, p.nama, 2);
+}
+
+export type ModeHal2 = { fs: number; tinggiIsi: number };
+/** Dua baris per isian (8,5 pt), lalu satu baris (7,5 pt). */
+export const MODE_HAL2: ModeHal2[] = [
+  { fs: 8.5, tinggiIsi: 8.5 * 2.6 },
+  { fs: 7.5, tinggiIsi: 7.5 * 1.3 },
+];
+const BARIS_SISA = 14;
+
+/**
+ * Tata letak halaman 2: mode pertama yang membuat semua keputusan muat (tinggi tiap keputusan diukur per mode);
+ * bila tetap tidak muat, mode terakhir dan hanya `n` keputusan pertama (sisa ruang untuk baris "... keputusan lain").
+ */
+export function aturHalaman2(ukur: (m: ModeHal2) => number[], ruang: number) {
+  for (const m of MODE_HAL2) {
+    const tinggi = ukur(m);
+    if (tinggi.reduce((a, b) => a + b, 0) <= ruang) return { ...m, tinggi, n: tinggi.length };
+  }
+  const m = MODE_HAL2[MODE_HAL2.length - 1];
+  const tinggi = ukur(m);
+  let n = 0;
+  for (let t = 0; n < tinggi.length && t + tinggi[n] + BARIS_SISA <= ruang; n++) t += tinggi[n];
+  return { ...m, tinggi, n };
 }
 
 export async function tulisLaporanPdf(d: DataEkspor, p: DataPeserta, lg: Logo, file: string): Promise<void> {
