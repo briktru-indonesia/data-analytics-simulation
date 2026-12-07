@@ -210,6 +210,10 @@ button.besar { align-self: center; font-size: 1.2rem; padding: 14px 32px; }
 .gm-baris { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
 .gm-baris h2 { margin: 0; }
 .gm-sakelar { display: inline-flex; gap: 6px; }
+.gm-ekspor { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.gm-ekspor > div { min-width: 0; flex: 1; }
+.gm-ok { color: #2b8a3e; font-weight: 700; }
+.gm-folder { font-family: Consolas, 'Courier New', monospace; font-size: .9rem; background: #f1f3f5; border-radius: 8px; padding: 6px 10px; margin-top: 6px; word-break: break-all; user-select: all; }
 .gm-yakin { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; background: #fff4e6; border-radius: 12px; padding: 6px 10px; font-weight: 600; }
 button.bahaya { background: var(--bahaya); color: #fff; }
 .gm-tabel { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }

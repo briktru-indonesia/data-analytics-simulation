@@ -4,7 +4,7 @@
 // (tablet 1 jawaban terbaik, tablet 2 jawaban terburuk; chat dijawab lewat kartu "Balas Sekarang"), lalu menyimpan tangkapan layar di uji-tablet/.
 // Pakai: npm run build, lalu node scripts/uji-tablet.mjs
 
-import { existsSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
@@ -37,7 +37,7 @@ const { hasilTerbaik, keputusanUtama, totalPoin } = await import('../engine/src/
 const PIN = '9999';
 let now = Date.UTC(2026, 11, 4, 2, 0, 0);
 const dataDir = mkdtempSync(join(tmpdir(), 'uji-tablet-'));
-const app = buildApp({ store: new SessionStore(dataDir), dirSkenario: join(ROOT, 'skenario'), webDir: WEB, gmPin: PIN, jam: () => now, siaranMs: 150 });
+const app = buildApp({ store: new SessionStore(dataDir), dirSkenario: join(ROOT, 'skenario'), webDir: WEB, gmPin: PIN, jam: () => now, siaranMs: 150, dirEkspor: join(dataDir, 'Briktru Ekspor') });
 await app.listen({ port: 0, host: '127.0.0.1' });
 const BASE = `http://127.0.0.1:${app.server.address().port}`;
 
@@ -286,6 +286,18 @@ try {
     await page.locator('.laporan-bahas').scrollIntoViewIfNeeded();
     await foto(page, `09-${nama}-pembahasan`);
   }
+  // ---- ekspor hasil lalu reset (M5)
+  const tombolReset = konsol.getByRole('button', { name: 'Reset sesi' });
+  periksa(await tombolReset.isDisabled(), 'Reset sesi terkunci sebelum ekspor');
+  await konsol.getByRole('button', { name: 'Ekspor hasil' }).click();
+  await konsol.locator('.gm-ekspor .gm-ok').waitFor({ timeout: 15000 });
+  const folder = (await konsol.locator('.gm-folder').innerText()).trim();
+  const isiEkspor = existsSync(folder) ? readdirSync(folder) : [];
+  periksa(isiEkspor.filter((f) => f.endsWith('.pdf')).length === 2 && isiEkspor.includes('Rekap kelas.xlsx') && isiEkspor.includes('arsip.json'), `folder ekspor berisi 2 PDF + rekap + arsip (${isiEkspor.join(', ')})`);
+  periksa(!(await tombolReset.isDisabled()), 'Reset sesi aktif setelah ekspor');
+  await foto(konsol, '12-gm-ekspor');
+  await konsol.setViewportSize({ width: 1024, height: 768 });
+  await foto(konsol, '12b-gm-ekspor-1024x768');
   periksa(galat.length === 0, `tanpa galat JavaScript di halaman${galat.length ? ': ' + galat.join(' | ') : ''}`);
 } catch (e) {
   gagal = true;

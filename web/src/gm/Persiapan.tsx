@@ -45,7 +45,7 @@ export function Persiapan({ state, perintah, sibuk }: { state: StateGm; perintah
         <button className="besar" disabled={sibuk || !lobi} onClick={() => perintah({ op: 'timer', timer: { op: 'mulai' } })}>
           Mulai permainan
         </button>
-        {lobi && <TombolYakin label="Reset sesi" tanya="Hapus sesi ini? Hasil peserta akan hilang (ekspor tersedia di M5)." ya="Ya, hapus" disabled={sibuk} bahaya onYa={() => perintah({ op: 'reset' })} />}
+        {lobi && <TombolYakin label="Reset sesi" tanya="Hapus sesi ini? Peserta yang sudah masuk perlu masuk ulang." ya="Ya, hapus" disabled={sibuk} bahaya onYa={() => perintah({ op: 'reset' })} />}
       </section>
     </div>
   );

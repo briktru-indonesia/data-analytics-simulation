@@ -15,7 +15,8 @@ Bagian dari keluarga produk **Briktru Play!** bersama Team Trading (`briktru-ind
 | M3: tablet peserta (lobi, kotak masuk, chat langsung, 4 jenis interaksi, grafik, laporan akhir) | Selesai |
 | M4: konsol GM (`/gm`), layar proyektor (`/proyektor`), chat modal, bonus kecepatan, naskah Excel | Selesai |
 | Tampilan desktop kantor: layar masuk, taskbar, jendela Surat/Chat/File, lampiran bergaya lembar kerja, foto wajah AI tokoh, jam kantor fiktif 08.00–17.00 | Selesai |
-| M5–M8: laporan & ekspor, skenario 2–5, uji beban, sinkron ke Team Trading | Belum |
+| M5: ekspor hasil (laporan PDF per peserta, rekap kelas Excel, arsip JSON) ke Laptop Server; Reset setelah ekspor | Selesai |
+| M6–M8: skenario 2–5, uji beban, sinkron ke Team Trading | Belum |
 
 ## Cara menjalankan
 
@@ -36,11 +37,22 @@ Di Laptop Server (Windows): jalankan `setup-firewall.bat` **sekali** sebagai Adm
 3. **Proyektor:** di Laptop Presentasi buka `http://192.168.137.1:3001/proyektor`, lalu tekan **F11** untuk layar penuh. Proyektor hanya menampilkan papan skor (tanpa PIN dan tanpa tombol): jumlah peserta saat lobi, papan skor dengan timer kecil saat bermain, lalu podium dan rata-rata kelas per kompetensi.
 4. Di konsol: pilih skenario → **Siapkan sesi**. Peserta mengetuk tombol Kiosk **Data Analytics**; nama mereka muncul di konsol dan hitungan `n/28` di proyektor.
 5. **Mulai permainan.** Selama bermain tersedia **Jeda/Lanjutkan**, **+1 menit** (hanya sebelum waktu habis), **Akhiri** (laporan langsung tampil di tablet), serta sakelar proyektor **10 besar / Semua nama**.
-6. Setelah selesai: **Reset sesi** (konfirmasi dua langkah; hasil peserta terhapus; ekspor hadir di M5).
+6. Setelah selesai: **Ekspor hasil** di konsol. File tersimpan di Laptop Server (lihat bagian berikut) dan konsol menampilkan foldernya.
+7. Baru setelah ekspor berhasil, **Reset sesi** bisa ditekan (konfirmasi dua langkah). Reset sebelum mulai atau di tengah permainan tetap bisa langsung.
+
+### Ekspor hasil
+
+Folder: `Dokumen\Briktru Ekspor\<tanggal> <jam> <perusahaan>\`, misalnya `Dokumen\Briktru Ekspor\2026-12-07 0930 Sentosa Mart\` (bila folder Dokumen tidak ada: `Briktru Ekspor` di folder pengguna; ubah lewat variabel lingkungan `EKSPOR_DIR`). Isinya:
+
+- `Laporan - <Nama>.pdf`: satu per peserta, 2 halaman, **tanpa peringkat**. Halaman 1: logo, skor, bintang, Kepercayaan Pimpinan, grafik 4 kompetensi dibanding rata-rata kelas, akhir cerita. Halaman 2: pembahasan tiap keputusan (jawaban, jawaban terbaik, tanggapan pimpinan). Logo diambil dari tablet trainer (PNG/JPEG); bila tidak ada atau berupa SVG, diganti teks. Nama peserta kembar diberi nomor tablet.
+- `Rekap kelas.xlsx`: sheet Peserta, Jawaban per keputusan, Rata-rata per grup, Debrief (persentase tiap pilihan per keputusan; hijau = jawaban terbaik).
+- `arsip.json`: data lengkap sesi (tanpa email).
+
+Ekspor boleh diulang; setiap ekspor membuat folder baru (berakhiran ` (2)` bila namanya sama). Status "sudah diekspor" tetap tercatat meski server dinyalakan ulang.
 
 Papan skor memakai skor + **bonus kecepatan** kecil: +0,1 per keputusan bila jawabannya terbaik dan dikirim dalam 2 menit sejak pesan muncul (maks. +1,0). Bonus hanya untuk papan skor; laporan kompetensi, bintang, dan akhir cerita tidak berubah.
 
-Cadangan tanpa konsol (terminal): `npm run mulai-uji -- ritel` lalu `npm run mulai-uji -- ritel mulai|jeda|lanjut|akhiri|reset`.
+Cadangan tanpa konsol (terminal): `npm run mulai-uji -- ritel` lalu `npm run mulai-uji -- ritel mulai|jeda|lanjut|akhiri|ekspor|reset`.
 
 Uji di browser laptop tanpa tablet: buka `http://127.0.0.1:3001/?tablet=1&nama_lengkap=Peserta%20Uji`.
 
