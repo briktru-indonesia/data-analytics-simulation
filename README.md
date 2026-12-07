@@ -42,7 +42,7 @@ Di Laptop Server (Windows): jalankan `setup-firewall.bat` **sekali** sebagai Adm
 
 ### Ekspor hasil
 
-Folder: `Dokumen\Briktru Ekspor\<tanggal> <jam> <perusahaan>\`, misalnya `Dokumen\Briktru Ekspor\2026-12-07 0930 Sentosa Mart\` (bila folder Dokumen tidak ada: `Briktru Ekspor` di folder pengguna; ubah lewat variabel lingkungan `EKSPOR_DIR`). Isinya:
+Folder: `Dokumen\Briktru Ekspor\<tanggal> <jam> <perusahaan>\`, misalnya `Dokumen\Briktru Ekspor\2026-12-07 0930 Sentosa Mart\` (juga Dokumen yang dipindah ke OneDrive; bila tidak ada: `Briktru Ekspor` di folder pengguna). **Mengganti folder ekspor:** salin `pengaturan.contoh.bat` menjadi `pengaturan.bat`, ubah baris `set EKSPOR_DIR=...` (tanpa tanda kutip), lalu jalankan ulang `start.bat`. `pengaturan.bat` khusus laptop itu dan tidak ikut git. Jendela server menulis folder yang dipakai: "Hasil ekspor disimpan di: ...". Isinya:
 
 - `Laporan - <Nama>.pdf`: satu per peserta, 2 halaman, **tanpa peringkat**. Halaman 1: logo, skor, bintang, Kepercayaan Pimpinan, grafik 4 kompetensi dibanding rata-rata kelas, akhir cerita. Halaman 2: pembahasan tiap keputusan (jawaban, jawaban terbaik, tanggapan pimpinan). Logo diambil dari tablet trainer (PNG/JPEG); bila tidak ada atau berupa SVG, diganti teks. Nama peserta kembar diberi nomor tablet.
 - `Rekap kelas.xlsx`: sheet Peserta, Jawaban per keputusan, Rata-rata per grup, Debrief (persentase tiap pilihan per keputusan; hijau = jawaban terbaik).

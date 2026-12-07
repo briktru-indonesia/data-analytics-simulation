@@ -2,7 +2,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readdirSync, writeFileSync, mkdtempSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { dirEksporBawaan } from '../src/ekspor/ekspor.ts';
@@ -99,4 +99,13 @@ test('penulisan gagal di tengah → folder setengah jadi dihapus, pesan netral, 
   assert.deepEqual(existsSync(s.dirEkspor) ? readdirSync(s.dirEkspor) : [], []);
   assert.equal(sesi.ekspor, null);
   await s.tutup();
+});
+
+test('dirEksporBawaan: Documents, lalu Documents di OneDrive, lalu folder pengguna', () => {
+  const home = mkdtempSync(join(tmpdir(), 'home-'));
+  assert.equal(dirEksporBawaan(home), join(home, 'Briktru Ekspor'));
+  mkdirSync(join(home, 'OneDrive - Briktru', 'Documents'), { recursive: true });
+  assert.equal(dirEksporBawaan(home), join(home, 'OneDrive - Briktru', 'Documents', 'Briktru Ekspor'));
+  mkdirSync(join(home, 'Documents'));
+  assert.equal(dirEksporBawaan(home), join(home, 'Documents', 'Briktru Ekspor'));
 });

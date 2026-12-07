@@ -1,7 +1,7 @@
 // Ekspor hasil sesi SELESAI ke satu folder di Laptop Server (Dokumen\Briktru Ekspor\<tanggal jam perusahaan>).
 // Berhasil → status ekspor ditandai di meta sesi (Reset sesi SELESAI menunggu ini).
 
-import { existsSync, mkdirSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { GameError } from '@data-analytics/engine';
@@ -12,10 +12,18 @@ import { bangunDataEkspor, berkasLaporan, namaFolderEkspor } from './data.ts';
 import { tulisLaporanPdf } from './pdf.ts';
 import { tulisRekapXlsx } from './xlsx.ts';
 
-/** `~/Documents/Briktru Ekspor` bila folder Dokumen ada, selain itu `~/Briktru Ekspor`. */
-export function dirEksporBawaan(): string {
-  const dok = join(homedir(), 'Documents');
-  return join(existsSync(dok) ? dok : homedir(), 'Briktru Ekspor');
+/**
+ * Folder Dokumen + `Briktru Ekspor`: `~/Documents`, atau `~/OneDrive.../Documents` (Dokumen yang dipindah ke OneDrive),
+ * selain itu folder pengguna. Bisa ditimpa EKSPOR_DIR (mis. lewat pengaturan.bat).
+ */
+export function dirEksporBawaan(home = homedir()): string {
+  const kandidat = [join(home, 'Documents')];
+  try {
+    for (const d of readdirSync(home)) if (/^OneDrive/i.test(d)) kandidat.push(join(home, d, 'Documents'));
+  } catch {
+    /* folder pengguna tidak terbaca: pakai home */
+  }
+  return join(kandidat.find((d) => existsSync(d)) ?? home, 'Briktru Ekspor');
 }
 
 /** Membuat folder baru yang belum ada: "<nama>", lalu "<nama> (2)", "<nama> (3)", ... */

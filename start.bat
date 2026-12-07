@@ -33,6 +33,9 @@ if errorlevel 1 (
   )
 )
 
+rem Pengaturan khusus laptop ini (tidak ikut git): lihat pengaturan.contoh.bat
+if exist pengaturan.bat call pengaturan.bat
+
 call npm start
 echo.
 echo Server berhenti.
