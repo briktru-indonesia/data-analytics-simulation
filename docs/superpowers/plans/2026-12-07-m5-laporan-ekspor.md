@@ -4,7 +4,7 @@
 
 **Goal:** Tombol Ekspor di konsol GM menulis laporan PDF per peserta, `Rekap kelas.xlsx`, dan `arsip.json` ke folder di Laptop Server; Reset sesi SELESAI hanya boleh setelah ekspor.
 
-**Architecture:** Mesin mendapat dua fungsi bantu murni (uraian jawaban, alasan terbaik). Server mendapat modul `server/src/ekspor/`: `data.ts` (SesiGame → `DataEkspor`, murni), `pdf.ts` (pdfkit), `xlsx.ts` (exceljs), `ekspor.ts` (tulis folder + tandai meta). Perintah GM `ekspor` berjalan async di hub dan rute HTTP; status ekspor tersimpan di meta sesi dan ikut `StateGm`.
+**Architecture:** Mesin mendapat dua fungsi bantu murni (uraian jawaban, jawaban terbaik berhuruf). Server mendapat modul `server/src/ekspor/`: `data.ts` (SesiGame → `DataEkspor`, murni), `pdf.ts` (pdfkit), `xlsx.ts` (exceljs), `ekspor.ts` (tulis folder + tandai meta). Perintah GM `ekspor` berjalan async di hub dan rute HTTP; status ekspor tersimpan di meta sesi dan ikut `StateGm`.
 
 **Tech Stack:** Node 22 + TypeScript (tsx), node --test, Fastify 5, pdfkit (baru), exceljs (pindah ke dependensi server), React 18.
 
@@ -29,14 +29,14 @@
 
 ---
 
-### Task 1: Uraian jawaban dan alasan terbaik di mesin
+### Task 1: Uraian jawaban untuk laporan di mesin
 
 **Files:**
 - Modify: `engine/src/struktur.ts`
 - Test: `engine/test/struktur.test.ts` (buat bila belum ada; ikuti gaya tes mesin yang ada)
 
 **Interfaces:**
-- Produces: `uraianJawaban(i: Interaksi, j: Jawaban | undefined): string`, `alasanTerbaik(i: Interaksi): string | null`
+- Produces: `uraianJawaban(i: Interaksi, j: Jawaban | undefined): string`, `uraianTerbaikBerhuruf(i: Interaksi): string` (pilih/grafik: `'B. ' + teks`; jenis lain = `uraianTerbaik(i)`)
 
 - [ ] **Step 1: Tes gagal** — memakai fixture `engine/test/fixture/mini` (muat dengan fungsi muat yang dipakai tes mesin lain):
   - `uraianJawaban(pilih, undefined) === 'Tidak dijawab'`
@@ -44,11 +44,11 @@
   - angka: `{ angka: 12.5 }` → `'12,5'`
   - tandai: `{ baris: [0, 3] }` → `'Baris 1, 4'`
   - urutkan: → teks item digabung `' → '`
-  - `alasanTerbaik(i) === hasilTerbaik(i).balasan?.id ?? null`
+  - `uraianTerbaikBerhuruf(pilih)` = huruf + teks opsi terbaik; angka = `uraianTerbaik(i)`
 - [ ] **Step 2:** `npm test -w engine` → FAIL (fungsi belum ada).
 - [ ] **Step 3:** Implementasi di `struktur.ts` (diekspor lewat `engine/src/index.ts` yang sudah `export *`).
 - [ ] **Step 4:** `npm test -w engine` → PASS.
-- [ ] **Step 5:** Commit `Mesin: uraian jawaban dan alasan terbaik untuk laporan`.
+- [ ] **Step 5:** Commit `Mesin: uraian jawaban dan jawaban terbaik berhuruf untuk laporan`.
 
 ### Task 2: Status ekspor di meta sesi dan Reset berpagar
 
@@ -82,10 +82,10 @@
 - Test: `server/test/eksporData.test.ts`
 
 **Interfaces:**
-- Consumes: `uraianJawaban`, `alasanTerbaik` (Task 1); `SesiGame.skenarioLengkap`, `barisPeserta`, `laporan`, `akhirCerita`, `rataKompetensi`, `pembuka` (ada).
+- Consumes: `uraianJawaban`, `uraianTerbaikBerhuruf` (Task 1); `SesiGame.skenarioLengkap`, `barisPeserta`, `laporan`, `akhirCerita`, `rataKompetensi`, `pembuka` (ada).
 - Produces:
 ```ts
-export interface BarisKeputusan { pesan: string; judul: string; jawaban: string; terbaik: string; alasan: string | null; tepat: boolean; dijawab: boolean; pilihan?: string /* id opsi dipilih, untuk debrief */ }
+export interface BarisKeputusan { pesan: string; judul: string; jawaban: string; terbaik: string; tanggapan: string | null /* hasil.balasan jawaban peserta */; tepat: boolean; dijawab: boolean; pilihan?: string /* id opsi dipilih, untuk debrief */ }
 export interface DataPeserta { tablet: string; nama: string; grup: string | null; laporan: Laporan; akhir: { judul: string; isi: string; dari: string }; keputusan: BarisKeputusan[] }
 export interface StatDebrief { pesan: string; judul: string; jenis: Interaksi['jenis']; ditampilkan: number; opsi: { huruf: string; teks: string; persen: number; terbaik: boolean }[]; persenTepat: number }
 export interface DataEkspor { sesiId: string; skenario: { id: string; judul: string; perusahaan: string }; tanggal: Date; durasiMenit: number; peserta: DataPeserta[]; rataKelas: Record<Kompetensi, number>; rataPersen: number; grup: { grup: string; jumlah: number; rataPersen: number; kompetensi: Record<Kompetensi, number> }[]; debrief: StatDebrief[] }
@@ -104,7 +104,7 @@ export function tanggalId(d: Date): string;           // '7 Desember 2026'
   - `peserta.map(p => p.tablet)` urut `['01','02','03']`; peserta tanpa jawaban: semua `jawaban === 'Tidak dijawab'`, `dijawab === false`.
   - `grup` berisi `A` (jumlah 2) dan `(tanpa grup)` (jumlah 1); `rataPersen` cocok dengan rata `laporan.persen`.
   - debrief pesan pilih pertama: jumlah `opsi[].persen` dari yang menjawab sesuai pilihan yang dibuat di tes.
-  - `teksPdf('A → B ★ “x” — y 😀') === 'A -> B * "x" - y ?'`; huruf Latin beraksen (`é`) dipertahankan.
+  - `teksPdf('A → B ★ “x” — y − z × 2 … 😀') === 'A -> B * "x" - y - z x 2 ... ?'`; huruf Latin beraksen (`é`) dipertahankan.
   - `namaBerkas('Budi/Ani: "A" ') === 'Budi-Ani- -A-'` (karakter terlarang → `-`, ujung spasi/titik dibuang); string kosong → `'Tanpa nama'`.
   - `namaFolderEkspor(new Date(2026, 11, 7, 9, 30), 'Sentosa Mart') === '2026-12-07 0930 Sentosa Mart'`.
   - `berkasLaporan` dua peserta bernama `Ani` → `Laporan - Ani (Tablet 01).pdf`, `Laporan - Ani (Tablet 02).pdf`.
@@ -132,7 +132,7 @@ export function tulisArsip(data: DataEkspor, file: string): Promise<void>; // JS
 ```
 - PDF A4, 2 halaman tepat (`autoFirstPage` + satu `addPage`; teks panjang dipotong/diperkecil agar tidak meluber ke halaman 3):
   - Hal. 1: logo kiri-kanan (data URL `image/png` atau `image/jpeg` → gambar; lainnya → teks "Briktru" / `perusahaan`), judul "Laporan Hasil Simulasi", nama, grup, tanggal (`tanggalId`), skenario, bintang (digambar sebagai bentuk, bukan karakter), skor `skor/skorMaks (persen%)`, grafik batang horizontal 4 kompetensi (`NAMA_KOMPETENSI`) peserta vs penanda rata kelas, Kepercayaan Pimpinan, judul + isi akhir cerita. Tidak ada peringkat.
-  - Hal. 2: "Pembahasan Keputusan": per baris keputusan: judul, "Jawabanmu", "Jawaban terbaik", "Alasan" (bila ada), tanda tepat/belum.
+  - Hal. 2: "Pembahasan keputusan" + "N dari M keputusan sudah tepat.": per keputusan: nomor berwarna, judul, status TEPAT / BELUM TEPAT / TIDAK DIJAWAB, "Jawabanmu", "Jawaban terbaik" (hanya bila belum tepat), "Tanggapan" (bila ada). Kaki halaman "Halaman n dari 2" ditulis dengan `margins.bottom = 0` dulu (tanpa itu pdfkit membuat halaman kosong). Tata letak acuan: contoh yang disetujui pemilik, `docs/superpowers/contoh/m5-mock-laporan.mts` (skrip sekali pakai; salin ukuran, warna, dan posisinya).
   - Semua teks lewat `teksPdf`. Warna dari palet desktop kantor (`web/src/desktop.css`).
 - XLSX sheet (nama persis): `Peserta`, `Jawaban per keputusan`, `Rata-rata per grup`, `Debrief`. Baris judul tebal + freeze baris 1. Kolom `Peserta`: Tablet, Nama, Grup, Skor, Skor maks, Persen, Bintang, 4 nama kompetensi (%), Kepercayaan, Akhir. `Jawaban per keputusan`: Tablet, Nama, lalu per keputusan dua kolom `<judul>` (uraian jawaban) dan `<judul> ✓` (Ya/Tidak). `Debrief`: Keputusan, Jenis, Ditampilkan, A, B, C, D (persen, kosong bila tak ada), % tepat.
 

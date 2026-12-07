@@ -28,7 +28,7 @@ Setelah kelas selesai, trainer menyimpan hasil semua peserta dalam satu langkah,
 ## File
 1. **`Laporan - <Nama>.pdf`**, satu per peserta, 2 halaman A4:
    - Hal. 1: logo Briktru dan klien (atau teks bila tidak ada/SVG), nama, grup, tanggal, skenario, bintang, skor, grafik batang 4 kompetensi peserta vs rata-rata kelas, Kepercayaan Pimpinan, kalimat akhir cerita. **Tanpa peringkat.**
-   - Hal. 2: pembahasan tiap keputusan: pertanyaan singkat, jawaban peserta, jawaban terbaik, alasan singkat (teks `balasan` untuk jawaban terbaik di skenario; bila tidak ada, baris alasan dihilangkan).
+   - Hal. 2: pembahasan tiap keputusan: judul keputusan, status (Tepat / Belum tepat / Tidak dijawab), jawaban peserta, jawaban terbaik (hanya bila belum tepat), dan **Tanggapan**: balasan pimpinan atas jawaban peserta sendiri (`hasil.balasan`); dihilangkan bila tidak ada. Diputuskan pemilik setelah melihat contoh (7 Des 2026): balasan untuk jawaban terbaik sering tidak menjelaskan apa-apa.
    - Nama sama dalam satu kelas → akhiran nomor tablet.
 2. **`Rekap kelas.xlsx`**, sheet:
    - Peserta: tablet, nama, grup, skor, persen, bintang, 4 kompetensi, kepercayaan, akhir.
