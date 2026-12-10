@@ -28,9 +28,15 @@ export function daftarSkenario(dir: string): InfoSkenario[] {
   if (!existsSync(dir)) return [];
   return readdirSync(dir, { withFileTypes: true })
     .filter((d) => d.isDirectory() && ID_SAH.test(d.name) && existsSync(join(dir, d.name, 'skenario.yaml')))
-    .map((d) => {
-      const s = muatSkenarioDariFolder(dir, d.name);
-      return { id: s.id, judul: s.judul.id, industri: s.industri.id, tingkat: s.tingkat };
+    .flatMap((d) => {
+      // Satu skenario rusak tidak boleh membuat konsol GM kosong: lewati dan catat di jendela server.
+      try {
+        const s = muatSkenarioDariFolder(dir, d.name);
+        return [{ id: s.id, judul: s.judul.id, industri: s.industri.id, tingkat: s.tingkat }];
+      } catch (e) {
+        console.error(`[!] Skenario "${d.name}" dilewati karena rusak: ${(e as Error).message}`);
+        return [];
+      }
     })
     .sort((a, b) => a.tingkat - b.tingkat || a.id.localeCompare(b.id));
 }

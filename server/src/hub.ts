@@ -65,12 +65,19 @@ export class Hub {
     });
     socket.on('message', (data) => {
       // Frame apa pun dari jaringan tidak boleh mematikan server (28 peserta ikut terputus).
+      let m: MasukTablet;
       try {
-        const m = JSON.parse(String(data)) as MasukTablet;
-        if (!m || typeof m !== 'object' || typeof m.type !== 'string') return;
-        this.terima(k, m);
+        m = JSON.parse(String(data)) as MasukTablet;
       } catch {
-        return;
+        return; // bukan JSON: abaikan
+      }
+      if (!m || typeof m !== 'object' || typeof m.type !== 'string') return;
+      try {
+        this.terima(k, m);
+      } catch (e) {
+        // Jangan diam: catat di jendela server dan beri tahu layar yang mengirim.
+        console.error(`[!] Gagal memproses pesan "${m.type}": ${(e as Error)?.stack ?? e}`);
+        kirim(k.socket, { type: 'error', error: { kode: 'GALAT_SERVER', pesan: `Server mengalami galat: ${(e as Error)?.message ?? e}. Lihat jendela server.` } });
       }
     });
   }

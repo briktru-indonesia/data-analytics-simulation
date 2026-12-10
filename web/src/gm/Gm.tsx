@@ -67,7 +67,7 @@ export function Gm() {
   };
 
   if (!pin) return <Pin salah={pinSalah} onPin={(p) => (setPinSalah(false), setPin(p))} />;
-  if (!state) return <LayarPesan judul="Konsol GM" teks="Menyambungkan ke server…" />;
+  if (!state) return <LayarPesan judul="Konsol GM" teks={galat && galat.kode !== 'PIN' ? galat.pesan : 'Menyambungkan ke server…'} />;
 
   const main = state.status === 'MAIN' || state.status === 'SELESAI';
   return (

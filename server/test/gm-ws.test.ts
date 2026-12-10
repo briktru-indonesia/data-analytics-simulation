@@ -2,7 +2,10 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { SesiGame } from '../src/sesiGame.ts';
+import { dirSkenarioUji } from './helpers.ts';
 import { Klien, kioskUji, nyalakan, PIN } from './wsHelpers.ts';
 
 type S = Awaited<ReturnType<typeof nyalakan>>;
@@ -173,3 +176,16 @@ test('mode proyektor disimpan dan bertahan setelah server dipulihkan', async () 
   assert.equal(sesi.modeProyektor, 'semua');
   sesi.close();
 });
+
+test('skenario rusak dilewati (dicatat), konsol GM tetap menerima state', async () => {
+  const dir = dirSkenarioUji();
+  mkdirSync(join(dir, 'rusak'));
+  writeFileSync(join(dir, 'rusak', 'skenario.yaml'), 'id: rusak\njudul: [tidak: valid');
+  const s = await nyalakan({ dirSkenario: dir });
+  const k = await gm(s);
+  const st = await k.state();
+  assert.deepEqual(st.skenario.map((x: any) => x.id), ['mini']);
+  k.tutup();
+  await s.tutup();
+});
+
