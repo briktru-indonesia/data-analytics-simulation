@@ -36,7 +36,7 @@ export function Persiapan({ state, perintah, sibuk }: { state: StateGm; perintah
         <h2>
           2. Peserta bergabung{' '}
           <span className="redup">
-            ({state.peserta.length}/{state.maksPeserta})
+            ({state.peserta.length})
           </span>
         </h2>
         {lobi ? <Peserta state={state} jumlahKeputusan={null} /> : <p className="redup">Siapkan sesi dulu. Peserta yang sudah membuka tablet otomatis bergabung.</p>}
